@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  /* Deep club palette — cool, athletic, no warm tints */
+  --color-navy: #08182f;
+  --color-surface: #102b52;
+  --color-surface-light: #163560;
+  --color-club-blue: #1e55a5;
+  --color-club-blue-dark: #174484;
+  --color-light-blue: #4d85d4;
+  --color-white: #ffffff;
+  --color-cool-white: #eef4fb;
+  --color-club-tint: #e4eef9;
+  --color-line: #c8d9ec;
+  --color-ink: #111827;
+  --color-muted: #5a6b82;
+
+  /* Legacy alias — always pure white on dark surfaces */
+  --color-off-white: #ffffff;
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-navy font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-club-blue text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-club-blue;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 7.2vw, 5.4rem);
+    line-height: 0.96;
+    letter-spacing: 0.01em;
+  }
+
+  .text-display-lg {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 1.05;
+  }
+
+  .text-display-md {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.5vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .text-label {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .section-padding {
+    @apply py-14 md:py-20;
+  }
+
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Light sections — pure white */
+  .section-light {
+    @apply bg-white text-navy;
+  }
+
+  /* Alternate content bands — club blue tint */
+  .section-muted {
+    @apply bg-club-tint text-navy;
+  }
+
+  /* Dark immersive sections */
+  .section-dark {
+    @apply bg-navy text-white;
+  }
+
+  /* Card on light backgrounds */
+  .card-light {
+    @apply border border-line border-t-2 border-t-club-blue bg-white transition-colors hover:border-club-blue/50;
+  }
+
+  /* Club accent stripe */
+  .club-accent-bar {
+    @apply h-1.5 w-full bg-club-blue;
+  }
+
+  /* Blue rule under section headings */
+  .heading-accent {
+    @apply mt-3 h-1 w-14 bg-club-blue;
+  }
+}
