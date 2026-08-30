@@ -1,15 +1,20 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { Resend } from "resend";
-
-const DEFAULT_CONTACT_EMAIL = "geschaeftsstelle.Arminia-Tegel77@outlook.com";
-const DEFAULT_FROM = "F.C. Arminia Tegel <onboarding@resend.dev>";
+import {
+  CLUB_WEBSITE_DOMAIN,
+  getContactEmail,
+  getResendFromAddress,
+} from "@/lib/email/config";
 
 const contactSchema = z.object({
-  name: z.string().min(2, "Bitte geben Sie Ihren Namen ein."),
-  email: z.string().email("Bitte geben Sie eine gültige E-Mail-Adresse ein."),
-  subject: z.string().min(3, "Bitte geben Sie einen Betreff ein."),
-  message: z.string().min(10, "Bitte geben Sie eine Nachricht ein (mindestens 10 Zeichen)."),
+  name: z.string().trim().min(2, "Bitte geben Sie Ihren Namen ein."),
+  email: z.string().trim().email("Bitte geben Sie eine gültige E-Mail-Adresse ein."),
+  subject: z.string().trim().min(3, "Bitte geben Sie einen Betreff ein."),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Bitte geben Sie eine Nachricht ein (mindestens 10 Zeichen)."),
   privacy: z.boolean().refine((val) => val === true, {
     message: "Bitte stimmen Sie der Datenschutzerklärung zu.",
   }),
@@ -42,8 +47,8 @@ export async function POST(request: Request) {
     }
 
     const { name, email, subject, message } = result.data;
-    const contactEmail = process.env.CONTACT_EMAIL ?? DEFAULT_CONTACT_EMAIL;
-    const fromEmail = process.env.RESEND_FROM ?? DEFAULT_FROM;
+    const contactEmail = getContactEmail();
+    const fromEmail = getResendFromAddress();
 
     const resend = new Resend(resendApiKey);
     const { data, error } = await resend.emails.send({
@@ -52,12 +57,13 @@ export async function POST(request: Request) {
       replyTo: email,
       subject: `[Kontaktformular] ${subject}`,
       text: [
-        "Neue Nachricht über das Kontaktformular auf arminia-tegel.de",
+        `Neue Nachricht über das Kontaktformular auf ${CLUB_WEBSITE_DOMAIN}`,
         "",
         `Name: ${name}`,
         `E-Mail: ${email}`,
         `Betreff: ${subject}`,
         "",
+        "Nachricht:",
         message,
       ].join("\n"),
     });

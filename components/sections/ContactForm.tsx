@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
@@ -8,9 +8,12 @@ import { Button } from "@/components/ui/Button";
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const isSubmitting = useRef(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (isSubmitting.current) return;
+    isSubmitting.current = true;
     setStatus("loading");
     setErrors({});
 
@@ -47,6 +50,8 @@ export function ContactForm() {
       form.reset();
     } catch {
       setStatus("error");
+    } finally {
+      isSubmitting.current = false;
     }
   }
 

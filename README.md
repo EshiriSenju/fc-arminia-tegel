@@ -50,15 +50,15 @@ Das Formular auf `/kontakt` sendet E-Mails über [Resend](https://resend.com) an
 
 ### 2. Domain verifizieren (für Produktion)
 
-Ohne verifizierte Domain funktioniert der Test-Absender `onboarding@resend.dev` nur an die E-Mail-Adresse, mit der du bei Resend registriert bist — **nicht** an die Outlook-Geschäftsstelle.
+Domain **`arminia-tegel77.de`** muss in Resend verifiziert sein (DKIM + send-CNAME).
 
-1. Resend → **Domains** → Add Domain → `arminia-tegel.de`
-2. Die angezeigten DNS-Einträge (SPF, DKIM) bei deinem Domain-Anbieter eintragen
-3. Warten bis Status „Verified“ (meist wenige Minuten bis 48 h)
-4. In `.env.local` ergänzen:
-   ```env
-   RESEND_FROM=F.C. Arminia Tegel <kontakt@arminia-tegel.de>
-   ```
+Vercel-Umgebungsvariablen (Production):
+
+```env
+RESEND_API_KEY=re_xxxxxxxx
+CONTACT_EMAIL=geschaeftsstelle.Arminia-Tegel77@outlook.com
+RESEND_FROM=F.C. Arminia Tegel <website@arminia-tegel77.de>
+```
 
 ### 3. Lokal testen
 
