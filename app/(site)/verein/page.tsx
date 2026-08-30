@@ -14,11 +14,11 @@ export async function generateMetadata() {
 
 const sections = [
   { href: "/verein/ueber-uns", label: "Über Arminia", text: "Identität, Tegel und der Verein seit 1977." },
-  { href: "/verein/geschichte", label: "Unsere Geschichte", text: "Vom Gründungstag 1977 bis heute — die Chronik des Vereins." },
+  { href: "/verein/geschichte", label: "Unsere Geschichte", text: "Vom Gründungstag 1977 bis heute. Die Chronik des Vereins." },
   { href: "/verein/vorstand", label: "Unser Vorstand", text: "Der gewählte Vorstand des Vereins." },
-  { href: "/verein/mitgliedschaft", label: "Mitgliedschaft", text: "So wirst du Teil von Arminia Tegel." },
+  { href: "/verein/mitgliedschaft", label: "Mitgliedschaft", text: "Eintrittsmappe, Probetraining und Antrag." },
   { href: "/verein/dokumente", label: "Dokumente", text: "Formulare, Satzung und Downloads." },
-  { href: "/mitmachen", label: "Vereinsleben", text: "Mitmachen, helfen, dazugehören." },
+  { href: "/mitmachen", label: "Vereinsleben", text: "Spielen, trainieren, helfen, mitmachen." },
 ];
 
 export default function VereinPage() {
@@ -29,10 +29,10 @@ export default function VereinPage() {
         <Container className="relative">
           <p className="text-label text-light-blue mb-2">Der Verein</p>
           <h1 className="text-display-lg font-display font-bold uppercase text-white">
-            Ein Verein. Ein Zuhause.
+            Der Verein
           </h1>
           <p className="mt-4 max-w-xl text-white/80">
-            F.C. Arminia Tegel 1977 e.V. – Fußball und Gemeinschaft im Norden Berlins.
+            F.C. Arminia Tegel 1977 e.V., Fußball in Tegel, gegründet 1977.
           </p>
         </Container>
       </section>

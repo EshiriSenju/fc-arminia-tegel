@@ -4,12 +4,12 @@ import { fallbackSiteSettings } from "@/lib/data/fallback";
 export const metadata = {
   title: "Wartungsmodus | F.C. Arminia Tegel 1977 e.V.",
   description:
-    "Unsere Website wird gerade überarbeitet. Der Vereinsbetrieb läuft weiter — kontaktiert uns jederzeit.",
+    "Unsere Website wird gerade überarbeitet. Der Vereinsbetrieb läuft weiter. Kontaktiert uns jederzeit.",
   robots: { index: false, follow: false },
 };
 
 const DEFAULT_MESSAGE =
-  "Wir überarbeiten gerade unseren Internetauftritt und machen ihn fit für die neue Saison. Gleich seid ihr wieder spielbereit — mit allen Infos zu Mannschaften, Terminen und News aus Tegel.";
+  "Wir überarbeiten gerade unseren Internetauftritt und machen ihn fit für die neue Saison. Gleich seid ihr wieder spielbereit, mit allen Infos zu Mannschaften, Terminen und News aus Tegel.";
 
 export default function MaintenancePage() {
   const settings = fallbackSiteSettings;

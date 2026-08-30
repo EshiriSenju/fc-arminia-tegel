@@ -55,7 +55,6 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                 {settings.openingHours}
               </p>
             )}
-            <p className="mt-4 text-label text-club-blue">{settings.slogan}</p>
           </div>
 
           <div>

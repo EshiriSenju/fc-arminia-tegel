@@ -25,7 +25,7 @@ function TeamRow({ team }: { team: Team }) {
         <p className="font-display text-sm font-bold uppercase text-white group-hover:text-club-blue transition-colors">
           {label}
         </p>
-        {profile && (
+        {profile?.tagline && (
           <p className="mt-0.5 text-xs text-white/55 line-clamp-1">{profile.tagline}</p>
         )}
       </div>

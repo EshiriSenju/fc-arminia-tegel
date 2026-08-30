@@ -10,7 +10,7 @@ export async function generateMetadata() {
   return buildMetadata({
     title: "Unsere Geschichte",
     description:
-      "Die Vereinsgeschichte des F.C. Arminia Tegel 1977 e.V. — von der Gründung 1977 bis heute.",
+      "Die Vereinsgeschichte des F.C. Arminia Tegel 1977 e.V., von der Gründung 1977 bis heute.",
     path: "/verein/geschichte",
   });
 }
@@ -24,7 +24,7 @@ export default function GeschichtePage() {
         <SectionHeader
           label="Verein"
           title="Unsere Geschichte"
-          description="Vom Freizeitverein in Wedding bis Arminia Tegel — über 45 Jahre Fußball, Gemeinschaft und Tegel."
+          description="Vom Freizeitverein in Wedding bis heute: über 45 Jahre Vereinsgeschichte in Tegel."
           theme="light"
         />
         <ClubHistoryContent />

@@ -35,17 +35,12 @@ export function SponsorsSection() {
           <div className="lg:sticky lg:top-24">
             <p className="text-label text-club-blue mb-3">Unterstützer</p>
             <h2 className="text-display-lg font-display font-bold uppercase text-white leading-none">
-              Unsere
-              <span className="block text-club-blue">Sponsoren</span>
+              Unsere{" "}
+              <span className="text-club-blue">Sponsoren</span>
             </h2>
             <p className="mt-5 max-w-md text-white/75 leading-relaxed">
-              Starke Partner an unserer Seite — gemeinsam für Fußball, Gemeinschaft und Tegel. Danke
-              für eure Unterstützung auf und neben dem Platz.
+              Danke an unsere Partner für ihre Unterstützung.
             </p>
-            <div className="mt-6 flex items-center gap-3">
-              <div className="h-px flex-1 max-w-[120px] bg-club-blue" aria-hidden="true" />
-              <p className="text-label text-white/45">Aus Tegel. Für Tegel.</p>
-            </div>
           </div>
 
           <div className="space-y-4">

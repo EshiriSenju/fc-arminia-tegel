@@ -17,7 +17,7 @@ export function FindUsSection({ settings }: { settings: SiteSettings }) {
             </h2>
             <div className="heading-accent" aria-hidden="true" />
             <p className="mt-5 text-muted">
-              Haben wir euer Interesse geweckt? Kommt vorbei, schreibt uns oder folgt uns online.
+              Kommt vorbei, schreibt uns oder folgt uns online.
             </p>
             <SocialLinks
               className="mt-6"

@@ -20,7 +20,7 @@ function FussballFallback({
     "no-url":
       "Die FUSSBALL.DE-Mannschaftsseite für dieses Team ist noch nicht hinterlegt.",
     "no-data":
-      "Für diese Mannschaft konnten gerade keine Spieldaten von FUSSBALL.DE geladen werden — bitte später erneut versuchen.",
+      "Für diese Mannschaft konnten gerade keine Spieldaten von FUSSBALL.DE geladen werden. Bitte später erneut versuchen.",
   };
 
   return (

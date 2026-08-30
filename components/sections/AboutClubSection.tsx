@@ -28,14 +28,13 @@ export function AboutClubSection() {
           <div>
             <p className="text-label text-club-blue mb-3">Unsere Geschichte</p>
             <h2 className="text-display-lg font-display font-bold uppercase text-white">
-              Aus Tegel.
+              Seit 1977
               <br />
-              Für Tegel.
+              in Tegel.
             </h2>
             <p className="mt-5 text-white/80 leading-relaxed max-w-md">
-              Alles begann mit 12 Gründungsmitgliedern am 01.08.1977. Seitdem ist Arminia Tegel
-              Teil des Tegeler Vereinslebens – Fußball, Gemeinschaft und Entwicklung in familiärer
-              Atmosphäre.
+              Alles begann mit 12 Gründungsmitgliedern am 01.08.1977. Seitdem spielen wir am
+              Borsigpark und sind fest im Tegeler Vereinsleben verankert.
             </p>
             <Button href="/verein/geschichte" variant="secondary" size="md" className="mt-7">
               Mehr über unsere Geschichte

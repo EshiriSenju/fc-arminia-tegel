@@ -8,7 +8,7 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 export async function generateMetadata() {
   return buildMetadata({
     title: "Kontakt",
-    description: "Kontaktiere F.C. Arminia Tegel 1977 e.V. – Adresse, Ansprechpartner und Kontaktformular.",
+    description: "Kontakt zu F.C. Arminia Tegel 1977 e.V. – Adresse, Ansprechpartner und Kontaktformular.",
     path: "/kontakt",
   });
 }
@@ -23,7 +23,7 @@ export default async function KontaktPage() {
         <SectionHeader
           label="Kontakt"
           title="So findet ihr uns"
-          description="Du hast Fragen oder möchtest uns erreichen? Wir freuen uns auf deine Nachricht."
+          description="Ihr habt Fragen oder möchtet uns erreichen? Wir freuen uns auf eure Nachricht."
           theme="light"
         />
 

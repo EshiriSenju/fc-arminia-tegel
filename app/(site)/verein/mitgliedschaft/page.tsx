@@ -23,8 +23,7 @@ export async function generateMetadata() {
     title: "Mitgliedschaft beantragen",
 
     description:
-
-      "Werde Mitglied beim F.C. Arminia Tegel 1977 e.V. – Eintrittsmappe herunterladen und Vereinsmitglied werden.",
+      "Mitglied werden beim F.C. Arminia Tegel: Probetraining, Freigabe durch Trainer/in, dann Eintrittsmappe einreichen.",
 
     path: "/verein/mitgliedschaft",
 
@@ -52,7 +51,7 @@ export default async function MitgliedschaftPage() {
 
           title="Mitgliedschaft beantragen"
 
-          description="Werde Teil der Arminia-Familie — aus Tegel, für Tegel."
+          description="Erst Probetraining und Freigabe durch die Trainerin bzw. den Trainer, danach Eintrittsmappe ausfüllen und einreichen."
 
           theme="light"
 

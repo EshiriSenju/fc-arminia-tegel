@@ -97,7 +97,7 @@ export function SponsorCtaCard() {
         Partner werden
       </p>
       <p className="mt-2 text-sm text-white/60 leading-relaxed">
-        Unterstützt den Verein und werdet Teil unseres Netzwerks in Tegel.
+        Ihr möchtet Arminia Tegel unterstützen? Wir freuen uns über neue Partner.
       </p>
       <span className="mt-5 text-label text-club-blue transition-colors group-hover:text-white">
         Kontakt aufnehmen →

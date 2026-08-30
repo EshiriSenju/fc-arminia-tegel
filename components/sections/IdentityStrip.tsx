@@ -3,22 +3,22 @@ import { Container } from "@/components/ui/Container";
 const items = [
   {
     title: "Seit 1977",
-    text: "Tradition und Herzblut aus Tegel.",
+    text: "Fußball in Tegel.",
     icon: CalendarIcon,
   },
   {
-    title: "Gemeinschaft",
-    text: "Ein Verein, eine Familie, ein Zusammenhalt.",
+    title: "8 Jugendteams",
+    text: "G- bis D-Jugend am Borsigpark.",
     icon: PeopleIcon,
   },
   {
-    title: "Aus Tegel",
-    text: "Verwurzelt in Tegel, verbunden mit Berlin.",
+    title: "Vereinsheim",
+    text: "Geschäftsstelle in der Berliner Straße 71.",
     icon: PinIcon,
   },
   {
-    title: "Für Tegel",
-    text: "Für unseren Kiez, für unsere Zukunft.",
+    title: "Tegel",
+    text: "Teil des Tegeler Vereinslebens.",
     icon: BallIcon,
   },
 ];

@@ -55,7 +55,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
         <div className="relative aspect-[21/9] overflow-hidden mb-8 border border-line border-t-2 border-t-club-blue bg-navy">
           <Image
             src={bannerUrl}
-            alt={`${team.name} — Mannschaftsbild`}
+            alt={`${team.name}, Mannschaftsbild`}
             fill
             className="object-cover object-center"
             priority

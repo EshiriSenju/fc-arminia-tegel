@@ -11,7 +11,7 @@ export function ClubServicesSection() {
             <p className="text-label text-club-blue mb-2">Shop</p>
             <h2 className="font-display text-xl font-bold uppercase text-navy">Vereinskleidung</h2>
             <p className="mt-3 flex-1 text-sm text-muted leading-relaxed">
-              Du möchtest für dich selbst oder dein Kind Vereinskleidung kaufen? In unserem
+              Ihr möchtet für euch selbst oder euer Kind Vereinskleidung kaufen? In unserem
               Vereinsshop wird die Kleidung fertig beflockt und bequem nach Hause geliefert.
             </p>
             <Button href={CLUB_SHOP_URL} external size="sm" className="mt-6 self-start">
@@ -23,7 +23,7 @@ export function ClubServicesSection() {
             <p className="text-label text-club-blue mb-2">Training</p>
             <h2 className="font-display text-xl font-bold uppercase text-navy">Trainingszeiten</h2>
             <p className="mt-3 flex-1 text-sm text-muted leading-relaxed">
-              Du willst wissen, wann welche Mannschaft wo trainiert? Hier findest du alle aktuellen
+              Ihr wollt wissen, wann welche Mannschaft wo trainiert? Hier findet ihr alle
               Trainingszeiten unserer Teams.
             </p>
             <Button href="/verein/trainingszeiten" variant="ghost" size="sm" className="mt-6 self-start">

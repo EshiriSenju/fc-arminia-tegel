@@ -9,7 +9,7 @@ export async function generateMetadata() {
   return buildMetadata({
     title: "Unser Vorstand",
     description:
-      "Der gewählte Vorstand des F.C. Arminia Tegel 1977 e.V. — Neuwahlen November 2024, Amtszeit 2 Jahre.",
+      "Der gewählte Vorstand des F.C. Arminia Tegel 1977 e.V. Neuwahlen 26.07.2026, Amtszeit 2 Jahre.",
     path: "/verein/vorstand",
   });
 }
@@ -21,7 +21,7 @@ export default function VorstandPage() {
         <SectionHeader
           label="Verein"
           title="Unser Vorstand"
-          description="Der Vorstand führt den Verein — gewählt in der Jahreshauptversammlung, verantwortlich für unsere Arminia-Familie in Tegel."
+          description="Der gewählte Vorstand. Neuwahlen 26.07.2026, Amtszeit 2 Jahre."
           theme="light"
         />
 

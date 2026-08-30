@@ -29,7 +29,7 @@ export function TeamsSection({ teams }: { teams: Team[] }) {
             </h2>
             <div className="mt-3 h-1 w-14 bg-club-blue" aria-hidden="true" />
             <p className="mt-4 text-white/70 leading-relaxed">
-              {TEAM_COUNT_LABEL} am Borsigpark — von den Bambinis bis U13, aus Tegel, für Tegel.
+              {TEAM_COUNT_LABEL} am Borsigpark, von der G-Jugend bis zur D-Jugend.
             </p>
           </div>
 

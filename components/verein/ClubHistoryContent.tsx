@@ -20,7 +20,7 @@ export function ClubHistoryContent() {
           <figcaption className="absolute bottom-0 left-0 right-0 p-4 md:p-6">
             <p className="text-label text-club-blue">Archiv</p>
             <p className="font-display text-sm md:text-base font-bold uppercase text-white">
-              Aus Tegel. Für Tegel — seit 1977.
+              F.C. Arminia Tegel, seit 1977.
             </p>
           </figcaption>
         </div>

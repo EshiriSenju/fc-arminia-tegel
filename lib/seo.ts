@@ -19,7 +19,7 @@ export function buildMetadata({
     : "F.C. Arminia Tegel 1977 e.V. – Fußball aus Tegel";
   const desc =
     description ||
-    "F.C. Arminia Tegel 1977 e.V. – Dein Fußballverein in Tegel, Berlin. Gemeinschaft, Leidenschaft und Tradition seit 1977.";
+    "F.C. Arminia Tegel 1977 e.V. – Fußballverein in Tegel, Berlin. 8 Junioren-Teams am Borsigpark. Seit 1977.";
 
   const url = `${siteUrl}${path}`;
   const imageUrl = image.startsWith("http") ? image : `${siteUrl}${image}`;

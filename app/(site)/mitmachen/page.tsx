@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 export async function generateMetadata() {
   return buildMetadata({
     title: "Mitmachen",
-    description: "Werde Teil von F.C. Arminia Tegel 1977 e.V. – spielen, trainieren, helfen, Mitglied werden.",
+    description: "Mitmachen bei F.C. Arminia Tegel 1977 e.V.: spielen, trainieren, helfen, Mitglied werden.",
     path: "/mitmachen",
   });
 }
@@ -17,14 +17,14 @@ const paths = [
   {
     kicker: "Spielen",
     title: "Spieler/in werden",
-    text: "Auf dem Platz stehen und für Arminia Tegel spielen – in einer Mannschaft, die zum Verein und nach Tegel gehört.",
+    text: "Auf dem Platz stehen und für Arminia Tegel spielen, in einer der Jugendmannschaften am Borsigpark.",
     cta: "Zu den Mannschaften",
     href: "/mannschaften",
   },
   {
     kicker: "Trainieren",
     title: "Trainer/in werden",
-    text: "Training, Entwicklung, Verantwortung. Wir suchen Menschen, die Fußball und Gemeinschaft weitergeben wollen.",
+    text: "Training leiten, Jugendliche begleiten, Verantwortung übernehmen. Trainerinnen und Trainer sind im Verein willkommen.",
     cta: "Kontakt aufnehmen",
     href: "/kontakt",
   },
@@ -38,7 +38,7 @@ const paths = [
   {
     kicker: "Unterstützen",
     title: "Mitglied werden",
-    text: "Werde Mitglied und stärke F.C. Arminia Tegel dauerhaft – aus Tegel, für Tegel.",
+    text: "Mitglied werden und den Verein unterstützen, auch ohne regelmäßiges Training auf dem Platz.",
     cta: "Zur Mitgliedschaft",
     href: "/verein/mitgliedschaft",
   },
@@ -51,12 +51,12 @@ export default function MitmachenPage() {
         <ClubImage src={assets.textureDark} alt="" fill className="object-cover opacity-35" aria-hidden="true" sizes="100vw" />
         <CrestWatermark className="right-0 top-0 h-64 w-64" />
         <Container className="relative">
-          <p className="text-label text-light-blue mb-3">Gemeinschaft</p>
+          <p className="text-label text-light-blue mb-3">Mitmachen</p>
           <h1 className="text-display-lg font-display font-bold uppercase text-white max-w-xl">
-            Werde Teil von Arminia.
+            Dabei sein bei Arminia
           </h1>
           <p className="mt-4 max-w-xl text-white/80">
-            Es gibt mehrere Wege, zum Verein zu gehören. Wähle, was zu dir passt – wir freuen uns auf dich.
+            Spielen, trainieren, im Ehrenamt helfen oder Mitglied werden. Wählt, was zu euch passt.
           </p>
         </Container>
       </section>

@@ -21,7 +21,7 @@ export default function TrainingszeitenPage() {
         <SectionHeader
           label="Training"
           title="Trainingszeiten"
-          description="Di & Do am Borsigpark — wann welche Mannschaft auf HF A, HF B oder dem Kleinfeld trainiert."
+          description="Di & Do am Borsigpark: wann welche Mannschaft auf HF A, HF B oder dem Kleinfeld trainiert."
           theme="light"
         />
         <TrainingScheduleTable />

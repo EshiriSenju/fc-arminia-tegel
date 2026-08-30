@@ -101,7 +101,7 @@ export function MaintenanceScreen({ content }: { content: MaintenanceContent }) 
               {content.message}
             </p>
             <p className="mt-3 text-sm font-medium text-white/60">
-              Der Vereinsbetrieb läuft weiter — Training, Mannschaften & Geschäftsstelle.
+              Der Vereinsbetrieb läuft weiter: Training, Mannschaften & Geschäftsstelle.
             </p>
 
             <div className="mt-8 max-w-md">
@@ -177,7 +177,7 @@ export function MaintenanceScreen({ content }: { content: MaintenanceContent }) 
             <div className="border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm">
               <p className="text-label text-club-blue mb-3">Folgt uns</p>
               <p className="text-sm text-white/65 mb-4">
-                News, Termine und Einblicke in den Vereinsalltag — auch während der Wartung.
+                News, Termine und Einblicke in den Vereinsalltag, auch während der Wartung.
               </p>
               <SocialLinks
                 instagram={content.instagram}

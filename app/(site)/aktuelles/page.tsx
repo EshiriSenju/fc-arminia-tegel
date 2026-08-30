@@ -13,7 +13,7 @@ export const revalidate = 60;
 export async function generateMetadata() {
   return buildMetadata({
     title: "Aktuelles",
-    description: "Neuigkeiten, Berichte und Updates aus dem Vereinsleben von F.C. Arminia Tegel 1977 e.V.",
+    description: "Berichte und Einblicke aus dem Vereinsleben von F.C. Arminia Tegel 1977 e.V.",
     path: "/aktuelles",
   });
 }

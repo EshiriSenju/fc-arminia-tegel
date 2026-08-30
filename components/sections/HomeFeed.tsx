@@ -19,7 +19,7 @@ export function HomeFeed({ posts }: { posts: Post[] }) {
       <Container className="relative">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <p className="text-label text-club-blue">Aktuelle Beiträge</p>
+            <p className="text-label text-club-blue">Verein</p>
             <h2 className="text-display-md font-display font-bold uppercase text-navy">
               Aus dem Verein
             </h2>

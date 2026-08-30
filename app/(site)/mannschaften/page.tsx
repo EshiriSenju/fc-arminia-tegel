@@ -31,7 +31,7 @@ export default async function MannschaftenPage() {
             Unsere Teams
           </h1>
           <p className="mt-3 max-w-2xl text-muted">
-            {TEAM_COUNT_LABEL} — von den Bambinis bis U13, aus Tegel, für Tegel.
+            {TEAM_COUNT_LABEL}, von der G-Jugend bis zur D-Jugend am Borsigpark.
           </p>
 
           {teams.length > 0 ? (

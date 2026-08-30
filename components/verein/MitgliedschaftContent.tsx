@@ -8,98 +8,91 @@ export function MitgliedschaftContent() {
   return (
     <div className="space-y-6 text-muted leading-relaxed">
       <p>
-        Dir hat das Probetraining gefallen? Das freut uns — denn jeder ist bei uns herzlich
-        willkommen. Oder du möchtest einfach nur Mitglied des F.C. Arminia Tegel 1977 e.V. werden
-        und den Verein unterstützen?
-      </p>
-
-      <p className="font-display text-xl font-bold uppercase text-navy">
-        Werde ein Teil unserer Arminia-Familie
-      </p>
-
-      <p>
-        Dank zukünftiger Mitglieder wie dir haben wir die Möglichkeit, unseren Mitgliedern einen
-        großen Teil zurückzugeben und euch viele Vorteile zu bieten.
+        Du möchtest nach dem Probetraining Mitglied werden? Dann gibt es einen wichtigen Schritt vor
+        dem Antrag: die Freigabe durch die zuständige Trainerin bzw. den zuständigen Trainer.
       </p>
 
       <div className="card-light p-6 md:p-8 border-l-4 border-l-club-blue bg-club-tint/40">
-        <p className="text-label text-club-blue mb-2">Wichtiger Hinweis vor dem Antrag</p>
-        <p className="text-sm text-navy font-medium mb-3">
-          Die Eintrittsmappe darf erst eingereicht werden, wenn die zuständige Trainerin bzw. der
-          zuständige Trainer dies ausdrücklich bestätigt hat.
-        </p>
-        <p className="text-sm">
-          Eltern und Erziehungsberechtigte sollten daher vorab unbedingt ein{" "}
-          <strong className="text-navy">Probetraining</strong> absolviert und{" "}
-          <strong className="text-navy">mit der jeweiligen Trainerin bzw. dem Trainer Rücksprache</strong>{" "}
-          gehalten haben. Bitte reiche die Unterlagen erst ein, wenn du die Bestätigung erhalten hast.
+        <p className="text-label text-club-blue mb-2">Wichtig</p>
+        <p className="text-sm text-navy">
+          Die Eintrittsmappe bitte erst nach dem Probetraining und der ausdrücklichen Freigabe durch
+          die zuständige Trainerin bzw. den zuständigen Trainer ausfüllen und einreichen. Anträge
+          ohne vorherige Freigabe können wir nicht bearbeiten.
         </p>
       </div>
 
-      <p>
-        Wenn alles geklärt ist, lade die Eintrittsmappe über den Button unten herunter und fülle die
-        einzelnen Seiten vollständig aus.
-      </p>
+      <p className="font-display text-xl font-bold uppercase text-navy">So funktioniert die Aufnahme</p>
+
+      <div className="card-light p-6 md:p-8 space-y-4">
+        <p className="text-label text-club-blue">In vier Schritten</p>
+        <ul className="space-y-4 text-sm">
+          <li className="flex gap-3">
+            <span className="font-display font-bold text-club-blue shrink-0 w-7">01</span>
+            <div>
+              <p className="font-semibold text-navy">Probetraining</p>
+              <p className="mt-0.5">
+                Kontakt über die Mannschaftsseite oder die Geschäftsstelle.
+              </p>
+            </div>
+          </li>
+          <li className="flex gap-3">
+            <span className="font-display font-bold text-club-blue shrink-0 w-7">02</span>
+            <div>
+              <p className="font-semibold text-navy">Freigabe durch Trainer/in</p>
+              <p className="mt-0.5">
+                Die Trainerin bzw. der Trainer bestätigt die Aufnahme ins Team. Erst danach geht es
+                mit dem Antrag weiter.
+              </p>
+            </div>
+          </li>
+          <li className="flex gap-3">
+            <span className="font-display font-bold text-club-blue shrink-0 w-7">03</span>
+            <div>
+              <p className="font-semibold text-navy">Eintrittsmappe ausfüllen und unterschreiben</p>
+              <p className="mt-0.5">Vollständig ausfüllen, inklusive Foto.</p>
+            </div>
+          </li>
+          <li className="flex gap-3">
+            <span className="font-display font-bold text-club-blue shrink-0 w-7">04</span>
+            <div>
+              <p className="font-semibold text-navy">Antrag einreichen</p>
+              <p className="mt-0.5">
+                Ausgefüllte Mappe mit Foto in den Briefkasten der{" "}
+                <strong className="text-navy">{CLUB_OFFICE_LABEL}</strong> werfen ({settings.address},{" "}
+                {settings.postalCode} {settings.city}). Oder als PDF an{" "}
+                <a
+                  href={`mailto:${settings.email}`}
+                  className="text-club-blue hover:text-club-blue-dark underline break-all"
+                >
+                  {settings.email}
+                </a>
+                .
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
 
       <div className="card-light p-6 md:p-8 not-prose">
         <p className="text-label text-club-blue mb-3">Eintrittsmappe</p>
         <p className="text-sm text-muted mb-5">
-          Lade die Eintrittsmappe herunter, fülle alle Seiten vollständig aus und reiche sie bei uns
-          ein — erst nach bestätigtem Probetraining und ausdrücklicher Rückmeldung der Trainerin
-          bzw. des Trainers.
+          Bitte erst nach der Freigabe durch die Trainerin bzw. den Trainer herunterladen und
+          ausfüllen.
         </p>
         <Button href={CLUB_EINTRITTSMAPPE_URL} external size="lg">
           Eintrittsmappe herunterladen →
         </Button>
       </div>
 
-      <div className="card-light p-6 md:p-8 space-y-4">
-        <p className="text-label text-club-blue">So reichst du die Unterlagen ein</p>
-        <ul className="space-y-3 text-sm">
-          <li className="flex gap-3">
-            <span className="font-display font-bold text-club-blue shrink-0">01</span>
-            <span>
-              Probetraining absolvieren und die Bestätigung der zuständigen Trainerin bzw. des
-              Trainers einholen.
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <span className="font-display font-bold text-club-blue shrink-0">02</span>
-            <span>
-              Wirf die ausgefüllte Mappe mit einem Foto in unseren Briefkasten in der{" "}
-              <strong className="text-navy">{CLUB_OFFICE_LABEL}</strong> an der{" "}
-              {settings.address}, {settings.postalCode} {settings.city}. Der Briefkasten ist immer
-              frei zugänglich.
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <span className="font-display font-bold text-club-blue shrink-0">03</span>
-            <span>
-              Oder sende uns die Eintrittsmappe als PDF an{" "}
-              <a
-                href={`mailto:${settings.email}`}
-                className="text-club-blue hover:text-club-blue-dark underline break-all"
-              >
-                {settings.email}
-              </a>
-              .
-            </span>
-          </li>
-        </ul>
-      </div>
-
       <div className="card-light p-6 border-l-4 border-l-club-blue">
         <p className="text-label text-club-blue mb-2">Geschäftsstelle</p>
         <p className="text-sm">
-          Solltest du Fragen haben oder Hilfe beim Ausfüllen brauchen, sind wir gern persönlich in
-          der {CLUB_OFFICE_LABEL} am Dienstag oder Donnerstag von 17:30 Uhr bis 20:00 Uhr für dich da.
+          Fragen zum Antrag? Komm dienstags oder donnerstags zwischen 17:30 und 20:00 Uhr in der{" "}
+          {CLUB_OFFICE_LABEL} vorbei. Oder schreib uns.
         </p>
       </div>
 
-      <p>
-        Wir freuen uns auf eine schöne Zeit mit dir und darauf, dich als neues Vereinsmitglied bei
-        Arminia Tegel begrüßen zu dürfen!
-      </p>
+      <p>Wir freuen uns, wenn du bald bei uns dabei bist.</p>
 
       <div className="pt-4 flex flex-wrap gap-4">
         <Button href="/kontakt" variant="ghost" size="md">

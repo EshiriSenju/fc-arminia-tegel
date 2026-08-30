@@ -9,21 +9,21 @@ export function WelcomeSection() {
         <div className="max-w-3xl">
           <p className="text-label text-club-blue mb-3">Unser Fußballverein</p>
           <h2 className="text-display-lg font-display font-bold uppercase text-navy">
-            Herzlich Willkommen bei Arminia Tegel
+            Willkommen bei Arminia Tegel
           </h2>
           <div className="heading-accent" aria-hidden="true" />
           <div className="mt-6 space-y-4 text-muted leading-relaxed">
             <p>
-              In einer familiären Gemeinschaft ist es unser Bestreben, dein Talent zu fördern und dir
-              viel Spaß beim Fußballspielen zu bieten. Spielerinnen und Spieler aller Jahrgänge sind
-              bei uns herzlich willkommen – ob leistungsorientiert oder als Freizeitkicker, bei uns
-              findet jeder seinen Platz.
+              Bei uns geht es um Fußball am Borsigpark. Spielerinnen und Spieler aller Jahrgänge
+              sind willkommen, ob leistungsorientiert oder einfach aus Spaß am Fußball.
             </p>
             <p>
               Zurzeit gibt es bei uns{" "}
-              <strong className="text-navy">{TEAM_COUNT_LABEL}</strong> in unserer Jugendabteilung.
+              <strong className="text-navy">{TEAM_COUNT_LABEL}</strong> in der Jugendabteilung.
+              Training findet am Borsigpark statt, die Geschäftsstelle ist dienstags und donnerstags
+              geöffnet.
             </p>
-            <p className="text-navy font-medium">Kommt einfach vorbei, wir freuen uns auf euch!</p>
+            <p className="text-navy font-medium">Kommt vorbei oder schreibt uns. Wir freuen uns auf euch.</p>
             <p className="text-sm italic text-muted">Mit sportlichen Grüßen, der Vorstand.</p>
           </div>
           <Button href="/mitmachen" size="md" className="mt-8">

@@ -52,7 +52,7 @@ export function TeamTrainersSection({ coaches }: { coaches: TeamCoach[] }) {
   return (
     <section className="mb-10">
       <p className="text-label text-club-blue mb-2">
-        {coaches.length === 1 ? "Trainer/in" : "Trainer:innen"}
+        {coaches.length === 1 ? "Trainer/in" : "Trainerinnen und Trainer"}
       </p>
       <h2 className="font-display text-xl md:text-2xl font-bold uppercase text-navy mb-5">
         Ansprechpartner

@@ -8,23 +8,21 @@ export type TeamTrainingSession = {
 };
 
 export type TeamProfile = {
-  tagline: string;
+  tagline?: string;
   vibe: string;
   sessions: TeamTrainingSession[];
 };
 
 export const teamProfiles: Record<string, TeamProfile> = {
   "g-junioren": {
-    tagline: "Kleine Füße, große Träume.",
-    vibe: "Hier beginnt die Arminia-Reise — Bambinis mit Herz, Humor und dem ersten Kick am Kleinfeld.",
+    vibe: "G-Jugend auf dem Kleinfeld, für die jüngsten Spielerinnen und Spieler im Verein.",
     sessions: [
       { day: "Dienstag", time: "16:00–17:00", field: "KF" },
       { day: "Donnerstag", time: "16:00–17:00", field: "KF" },
     ],
   },
   "f1-junioren": {
-    tagline: "Erste Flanken, erste Freunde.",
-    vibe: "Ballgefühl, Teamgefühl, Eis nach dem Training — willkommen in der Fun-Zone.",
+    vibe: "Training auf dem Kleinfeld, oft mit Eis danach.",
     sessions: [
       { day: "Dienstag", time: "17:00–18:30", field: "KF" },
       { day: "Donnerstag", time: "17:00–18:30", field: "KF", note: "Gemeinsam mit F2" },
@@ -32,44 +30,39 @@ export const teamProfiles: Record<string, TeamProfile> = {
   },
   "f2-junioren": {
     tagline: "Passspiel & Puddingschleichen.",
-    vibe: "Donnerstags am Kleinfeld mit F1 — laut, wild und immer mit einem Grinsen.",
+    vibe: "Donnerstags am Kleinfeld mit F1. Laut, wild und meistens mit Grinsen.",
     sessions: [{ day: "Donnerstag", time: "17:00–18:30", field: "KF", note: "Gemeinsam mit F1" }],
   },
   "f3-junioren": {
-    tagline: "Technik, Tempo, Tore.",
-    vibe: "Abends auf dem Kleinfeld — wenn die Großen schon HF A und HF B belegen, rocken wir KF.",
+    vibe: "Abends auf dem Kleinfeld, wenn HF A und HF B schon belegt sind.",
     sessions: [
       { day: "Dienstag", time: "18:30–19:30", field: "KF" },
       { day: "Donnerstag", time: "18:30–19:30", field: "KF" },
     ],
   },
   "e1-junioren": {
-    tagline: "Schon richtig Tempo.",
-    vibe: "HF A, volle Energie — hier wird aus Kicker:innen richtige Fußballer:innen.",
+    vibe: "Training auf HF A, oft gemeinsam mit E2.",
     sessions: [
       { day: "Dienstag", time: "17:00–18:30", field: "HF A", note: "Gemeinsam mit E2" },
       { day: "Donnerstag", time: "17:00–18:30", field: "HF A", note: "Gemeinsam mit E2" },
     ],
   },
   "e2-junioren": {
-    tagline: "Zwei Teams, ein Herz.",
-    vibe: "Gemeinsames Training mit E1 auf HF A — lauter Support, stärkerer Zusammenhalt.",
+    vibe: "E1 und E2 trainieren zusammen auf HF A.",
     sessions: [
       { day: "Dienstag", time: "17:00–18:30", field: "HF A", note: "Gemeinsam mit E1" },
       { day: "Donnerstag", time: "17:00–18:30", field: "HF A", note: "Gemeinsam mit E1" },
     ],
   },
   "d1-junioren": {
-    tagline: "Großes Feld, große Pläne.",
-    vibe: "HF A ist unser Revier — hier zählt Einsatz, Taktik und der Blick fürs nächste Tor.",
+    vibe: "D1-Jugend auf dem großen Feld. Einsatz, Taktik und Spielpraxis.",
     sessions: [
       { day: "Dienstag", time: "18:30–19:30", field: "HF A" },
       { day: "Donnerstag", time: "18:30–19:30", field: "HF A" },
     ],
   },
   "d2-junioren": {
-    tagline: "HF B — unser Kampfplatz.",
-    vibe: "Die älteste Jugend am Borsigpark: kämpfen, lernen, für Tegel spielen.",
+    vibe: "Die älteste Jugend am Borsigpark. Training auf HF B.",
     sessions: [
       { day: "Dienstag", time: "18:30–19:30", field: "HF B" },
       { day: "Donnerstag", time: "18:30–19:30", field: "HF B" },

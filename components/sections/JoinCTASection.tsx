@@ -18,11 +18,11 @@ export function JoinCTASection() {
         <div className="max-w-2xl border-l-4 border-club-blue pl-6 md:pl-8">
           <p className="text-label text-club-blue mb-3">Mitmachen</p>
           <h2 className="text-display-lg font-display font-bold uppercase text-navy">
-            Werde Teil von Arminia.
+            Mitmachen bei Arminia
           </h2>
           <p className="mt-4 text-muted leading-relaxed max-w-lg">
-            Spielen, trainieren, helfen oder Mitglied werden – es gibt viele Wege, Teil von F.C.
-            Arminia Tegel zu sein.
+            Spielen, trainieren, im Ehrenamt helfen oder Mitglied werden. Es gibt mehrere Wege, beim
+            Verein dabei zu sein.
           </p>
           <ul className="mt-6 grid sm:grid-cols-2 gap-2 text-sm text-navy/85">
             {paths.map((item) => (

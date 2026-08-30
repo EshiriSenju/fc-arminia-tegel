@@ -12,7 +12,8 @@ export const revalidate = 60;
 export async function generateMetadata() {
   return buildMetadata({
     title: "Über uns",
-    description: "Geschichte und Identität des F.C. Arminia Tegel 1977 e.V.",
+    description:
+      "F.C. Arminia Tegel: Fußballverein aus Tegel seit 1977. Jugendteams am Borsigpark, Vereinsheim in der Berliner Straße.",
     path: "/verein/ueber-uns",
   });
 }
@@ -25,7 +26,12 @@ export default async function UeberUnsPage() {
       <CrestWatermark tone="light" className="right-[-12%] top-8 h-[360px] w-[360px]" />
 
       <Container className="max-w-3xl relative">
-        <SectionHeader label="Verein" title="Über Arminia" theme="light" />
+        <SectionHeader
+          label="Verein"
+          title="Über Arminia"
+          description="Seit 1977 Fußball in Tegel. Training am Borsigpark, Vereinsheim in der Berliner Straße."
+          theme="light"
+        />
 
         <div className="flex justify-center mb-10">
           <ClubCrest size="xl" alt="Wappen F.C. Arminia Tegel 1977 e.V." />
@@ -37,21 +43,20 @@ export default async function UeberUnsPage() {
           <div className="space-y-5 text-muted leading-relaxed">
             <p>
               <strong className="text-navy">F.C. Arminia Tegel 1977 e.V.</strong> ist ein
-              Fußballverein aus Tegel in Berlin. Am <strong className="text-navy">01.08.1977</strong>{" "}
-              gründeten 12 Mitglieder den Verein – aus Tegel, für Tegel.
+              Fußballverein aus Tegel. Am <strong className="text-navy">01.08.1977</strong> haben
+              sich 12 Leute in einer Kneipe im Wedding zusammengetan. Heute spielen wir am Borsigpark
+              und haben unser Vereinsheim „WIR“ in der Berliner Straße 71.
             </p>
             <p>
-              In einer familiären Gemeinschaft ist es unser Bestreben, Talente zu fördern und viel
-              Spaß beim Fußballspielen zu bieten. Spielerinnen und Spieler aller Jahrgänge sind bei
-              uns herzlich willkommen – ob leistungsorientiert oder als Freizeitkicker.
+              In der Jugendabteilung gibt es derzeit{" "}
+              <strong className="text-navy">{TEAM_COUNT_LABEL}</strong>, von der G-Jugend bis zur
+              D-Jugend. Ob ambitioniert oder einfach zum Spaß: Spielerinnen und Spieler sind
+              willkommen. Training ist dienstags und donnerstags am Borsigpark.
             </p>
             <p>
-              Zurzeit gibt es bei uns{" "}
-              <strong className="text-navy">{TEAM_COUNT_LABEL}</strong> in der Jugendabteilung.
-              Gemeinschaft, Entwicklung und Fußball im Kiez gehören für uns zusammen.
-            </p>
-            <p className="font-display text-lg font-bold uppercase text-club-blue pt-2">
-              {settings.slogan}
+              Die Geschäftsstelle ist dienstags und donnerstags von 17:30 bis 20:00 Uhr geöffnet.
+              Kommt vorbei, schreibt uns oder schaut auf einer Mannschaftsseite vorbei, wenn ihr
+              Probetraining machen wollt.
             </p>
           </div>
         )}

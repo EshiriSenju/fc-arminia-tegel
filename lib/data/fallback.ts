@@ -19,11 +19,11 @@ export const fallbackSiteSettings: SiteSettings = {
   city: "Berlin",
   phone: "0151 67798145",
   email: "geschaeftsstelle.Arminia-Tegel77@outlook.com",
-  contactName: "Ralf Dietrich",
+  contactName: "René Hein",
   heroHeadline: "AUS TEGEL.\nFÜR TEGEL.\nSEIT 1977.",
-  heroSubheadline: "Herzlich Willkommen beim F.C. Arminia Tegel 1977 e.V.",
+  heroSubheadline: "",
   heroIntro:
-    "In einer familiären Gemeinschaft fördern wir Talente und bieten Freude beim Fußball – für leistungsorientierte Spielerinnen und Spieler ebenso wie für Freizeitkicker.",
+    "8 Jugendteams am Borsigpark, Vereinsheim in der Berliner Straße, Training dienstags und donnerstags. Für leistungsorientierte Spielerinnen und Spieler ebenso wie für Freizeitkicker.",
   instagram: CLUB_SOCIAL.instagram,
   facebook: CLUB_SOCIAL.facebook,
   shopUrl: CLUB_SHOP_URL,
@@ -32,7 +32,7 @@ export const fallbackSiteSettings: SiteSettings = {
   maintenanceMode: false,
   seoTitle: "F.C. Arminia Tegel 1977 e.V. – Fußball aus Tegel",
   seoDescription:
-    "F.C. Arminia Tegel 1977 e.V. – Dein Fußballverein in Tegel, Berlin. Jugendfußball mit 9 Junioren-Teams am Borsigpark. Gemeinschaft seit 1977.",
+    "F.C. Arminia Tegel 1977 e.V. – Fußballverein in Tegel, Berlin. 8 Junioren-Teams am Borsigpark. Seit 1977.",
 };
 
 export const fallbackPosts: Post[] = [
@@ -43,14 +43,14 @@ export const fallbackPosts: Post[] = [
     category: "Verein",
     featuredImage: assets.newsWirGemeinsam,
     excerpt:
-      "Wir möchten den Amateurfußballverein in Tegel etablieren! Daher war uns als Erstes ein Gemeinschaftsgefühl wichtig!",
+      "Der Verein stellt sich vor: Was uns verbindet und warum Tegel für uns zuhause ist.",
     publishedAt: "2023-10-04T12:00:00.000Z",
     author: { _id: "author-admin", name: "Vorstand", role: "Redaktion" },
     status: "published",
   },
   {
     _id: "post-sommerfest",
-    title: "Unser Sommerfest für ein guten Zweck",
+    title: "Unser Sommerfest für einen guten Zweck",
     slug: "sommerfest-2023",
     category: "Veranstaltungen",
     featuredImage: assets.newsSommerfest,
@@ -67,7 +67,7 @@ export const fallbackPosts: Post[] = [
     category: "Verein",
     featuredImage: assets.newsAusAltJung,
     excerpt:
-      "Flashback: Am 20.05.2022 hat sich einiges in unserem Verein verändert — ein Meilenstein in unserer Vereinsgeschichte.",
+      "Flashback: Am 20.05.2022 hat sich einiges in unserem Verein verändert.",
     publishedAt: "2023-11-13T11:00:00.000Z",
     author: { _id: "author-tomislav", name: "Tomislav Presicek", role: "Redaktion" },
     status: "published",
@@ -79,7 +79,7 @@ export const fallbackPosts: Post[] = [
     category: "Verein",
     featuredImage: assets.tactics,
     excerpt:
-      "Du willst wissen, wann welche Mannschaft wo trainiert? Hier findest du alle aktuellen Trainingszeiten.",
+      "Ihr wollt wissen, wann welche Mannschaft wo trainiert? Hier findet ihr alle Trainingszeiten.",
     publishedAt: "2023-09-01T12:00:00.000Z",
     status: "published",
   },
@@ -89,7 +89,7 @@ export const fallbackPosts: Post[] = [
     slug: "spielberichte",
     category: "Spielberichte",
     featuredImage: assets.newsTemplate,
-    excerpt: "Berichte von Spielen und Turnieren unserer Mannschaften – aus Tegel, für Tegel.",
+    excerpt: "Berichte von Spielen und Turnieren unserer Mannschaften.",
     publishedAt: "2023-08-01T12:00:00.000Z",
     status: "published",
   },

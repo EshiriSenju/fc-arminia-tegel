@@ -25,7 +25,7 @@ export function TeamRosterList({ teams }: { teams: Team[] }) {
                   <p className="font-display text-lg md:text-xl font-bold uppercase text-navy group-hover:text-club-blue transition-colors">
                     {team.name}
                   </p>
-                  {profile && (
+                  {profile?.tagline && (
                     <p className="mt-1 text-sm text-club-blue font-medium">{profile.tagline}</p>
                   )}
                   {profile && (
