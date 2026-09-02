@@ -32,7 +32,7 @@ export function getTeamBanner(slug: string): string {
 }
 
 const GF_COACHES: TeamCoach[] = [
-  { id: "gf-coach-marcel", name: "Marcel Gutermann", role: "Trainer" },
+  { id: "gf-coach-marcel", name: "Marcel Peters", role: "Trainer" },
   { id: "gf-coach-sah", name: "Sah Versheri (Junior)", role: "Trainer" },
 ];
 
