@@ -6,7 +6,13 @@ export const CLUB_SOCIAL = {
   facebook: "https://www.facebook.com/arminiategel",
 } as const;
 
-export const CLUB_OPENING_HOURS = "Dienstag & Donnerstag\n17:30 – 20:00 Uhr";
+export const CLUB_OPENING_HOURS = "Erster Dienstag im Monat";
+
+export const CLUB_OFFICE_HOURS_DETAIL =
+  "Die Geschäftsstelle ist am ersten Dienstag jedes Monats geöffnet – vor allem für Eltern mit Anliegen und für Interessentinnen und Interessenten mit Fragen zum Mitmachen.";
+
+export const CLUB_APPOINTMENT_NOTE =
+  "Für alle anderen Anliegen bitten wir um eine Terminanfrage über das Kontaktformular. Bitte beschreibt euer Anliegen möglichst genau – die Nachricht geht an den Vorstand.";
 
 export const CLUB_OFFICE_LABEL = "Geschäftsstelle / Vereinsheim";
 

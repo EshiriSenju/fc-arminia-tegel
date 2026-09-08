@@ -156,11 +156,10 @@ export function MaintenanceScreen({ content }: { content: MaintenanceContent }) 
                   </div>
                 )}
                 <div>
-                  <p className="text-label text-white/45 mb-1">Ansprechpartner</p>
-                  <p className="font-medium text-white">{content.contactName}</p>
+                  <p className="text-label text-white/45 mb-1">Telefon & E-Mail</p>
                   <a
                     href={`tel:${content.phone.replace(/\s/g, "")}`}
-                    className="mt-1 block text-light-blue hover:text-white transition-colors"
+                    className="block text-light-blue hover:text-white transition-colors"
                   >
                     {content.phone}
                   </a>

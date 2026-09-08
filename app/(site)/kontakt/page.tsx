@@ -1,5 +1,9 @@
 import { buildMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/sanity/queries";
+import {
+  CLUB_APPOINTMENT_NOTE,
+  CLUB_OFFICE_HOURS_DETAIL,
+} from "@/lib/club";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ContactForm } from "@/components/sections/ContactForm";
@@ -8,7 +12,8 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 export async function generateMetadata() {
   return buildMetadata({
     title: "Kontakt",
-    description: "Kontakt zu F.C. Arminia Tegel 1977 e.V. – Adresse, Ansprechpartner und Kontaktformular.",
+    description:
+      "Kontakt zu F.C. Arminia Tegel 1977 e.V. – Adresse, Öffnungszeiten, Telefon, E-Mail und Kontaktformular.",
     path: "/kontakt",
   });
 }
@@ -52,12 +57,12 @@ export default async function KontaktPage() {
                       {line}
                     </p>
                   ))}
+                  <p className="mt-2 text-sm text-muted leading-relaxed">{CLUB_OFFICE_HOURS_DETAIL}</p>
                 </div>
               )}
               <div>
-                <h2 className="text-label text-club-blue mb-2">Ansprechpartner</h2>
-                <p className="text-navy font-semibold">{settings.contactName}</p>
-                <p className="mt-2">
+                <h2 className="text-label text-club-blue mb-2">Telefon & E-Mail</h2>
+                <p>
                   <a
                     href={`tel:${settings.phone.replace(/\s/g, "")}`}
                     className="text-muted hover:text-navy transition-colors"
@@ -74,6 +79,9 @@ export default async function KontaktPage() {
                   </a>
                 </p>
               </div>
+              <p className="text-sm text-muted leading-relaxed border-t border-line pt-4">
+                {CLUB_APPOINTMENT_NOTE}
+              </p>
               <SocialLinks
                 instagram={settings.instagram}
                 facebook={settings.facebook}
@@ -82,9 +90,13 @@ export default async function KontaktPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-bold uppercase text-navy mb-6">
+            <h2 className="font-display text-xl font-bold uppercase text-navy mb-2">
               Nachricht senden
             </h2>
+            <p className="text-sm text-muted mb-6 leading-relaxed">
+              Für Terminanfragen und alle Anliegen außerhalb der Öffnungszeiten: Formular ausfüllen,
+              Anliegen kurz schildern – der Vorstand meldet sich per E-Mail.
+            </p>
             <ContactForm />
           </div>
         </div>

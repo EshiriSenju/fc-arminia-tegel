@@ -1,4 +1,5 @@
 import { TEAM_COUNT_LABEL } from "@/lib/data/trainingPlan";
+import { CLUB_OFFICE_HOURS_DETAIL } from "@/lib/club";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 
@@ -20,8 +21,7 @@ export function WelcomeSection() {
             <p>
               Zurzeit gibt es bei uns{" "}
               <strong className="text-navy">{TEAM_COUNT_LABEL}</strong> in der Jugendabteilung.
-              Training findet am Borsigpark statt, die Geschäftsstelle ist dienstags und donnerstags
-              geöffnet.
+              Training findet am Borsigpark statt. {CLUB_OFFICE_HOURS_DETAIL}
             </p>
             <p className="text-navy font-medium">Kommt vorbei oder schreibt uns. Wir freuen uns auf euch.</p>
             <p className="text-sm italic text-muted">Mit sportlichen Grüßen, der Vorstand.</p>

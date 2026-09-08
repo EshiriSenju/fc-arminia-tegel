@@ -1,5 +1,10 @@
 import { Button } from "@/components/ui/Button";
-import { CLUB_EINTRITTSMAPPE_URL, CLUB_OFFICE_LABEL } from "@/lib/club";
+import {
+  CLUB_APPOINTMENT_NOTE,
+  CLUB_EINTRITTSMAPPE_URL,
+  CLUB_OFFICE_HOURS_DETAIL,
+  CLUB_OFFICE_LABEL,
+} from "@/lib/club";
 import { fallbackSiteSettings } from "@/lib/data/fallback";
 
 export function MitgliedschaftContent() {
@@ -86,10 +91,8 @@ export function MitgliedschaftContent() {
 
       <div className="card-light p-6 border-l-4 border-l-club-blue">
         <p className="text-label text-club-blue mb-2">Geschäftsstelle</p>
-        <p className="text-sm">
-          Fragen zum Antrag? Komm dienstags oder donnerstags zwischen 17:30 und 20:00 Uhr in der{" "}
-          {CLUB_OFFICE_LABEL} vorbei. Oder schreib uns.
-        </p>
+        <p className="text-sm">{CLUB_OFFICE_HOURS_DETAIL}</p>
+        <p className="text-sm mt-2">{CLUB_APPOINTMENT_NOTE}</p>
       </div>
 
       <p>Wir freuen uns, wenn du bald bei uns dabei bist.</p>

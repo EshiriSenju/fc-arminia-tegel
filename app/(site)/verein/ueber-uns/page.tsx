@@ -3,6 +3,10 @@ import { getSiteSettings } from "@/lib/sanity/queries";
 import { ClubCrest } from "@/components/graphics/ClubCrest";
 import { CrestWatermark } from "@/components/graphics/CrestWatermark";
 import { TEAM_COUNT_LABEL } from "@/lib/data/trainingPlan";
+import {
+  CLUB_APPOINTMENT_NOTE,
+  CLUB_OFFICE_HOURS_DETAIL,
+} from "@/lib/club";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { RichText } from "@/components/ui/RichText";
@@ -54,9 +58,11 @@ export default async function UeberUnsPage() {
               willkommen. Training ist dienstags und donnerstags am Borsigpark.
             </p>
             <p>
-              Die Geschäftsstelle ist dienstags und donnerstags von 17:30 bis 20:00 Uhr geöffnet.
-              Kommt vorbei, schreibt uns oder schaut auf einer Mannschaftsseite vorbei, wenn ihr
-              Probetraining machen wollt.
+              {CLUB_OFFICE_HOURS_DETAIL} {CLUB_APPOINTMENT_NOTE}
+            </p>
+            <p>
+              Kommt am Öffnungstag vorbei, schreibt uns oder schaut auf einer Mannschaftsseite vorbei,
+              wenn ihr Probetraining machen wollt.
             </p>
           </div>
         )}

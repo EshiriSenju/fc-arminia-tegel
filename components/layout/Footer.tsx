@@ -87,7 +87,6 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           <div>
             <h3 className="text-label text-white/45 mb-3">Kontakt</h3>
             <div className="space-y-1.5 text-sm text-white/70">
-              <p>{settings.contactName}</p>
               <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="block hover:text-white">
                 {settings.phone}
               </a>

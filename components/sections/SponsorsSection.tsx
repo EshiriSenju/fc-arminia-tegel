@@ -6,8 +6,8 @@ import { assets } from "@/lib/assets";
 import { sponsors } from "@/lib/data/sponsors";
 
 export function SponsorsSection() {
-  const hauptpartner = sponsors.filter((s) => s.tier === "hauptpartner");
-  const partner = sponsors.filter((s) => s.tier !== "hauptpartner");
+  const featuredSponsors = sponsors.filter((s) => s.tier === "sponsor");
+  const partners = sponsors.filter((s) => s.tier === "partner");
 
   return (
     <section className="relative overflow-hidden border-t-2 border-club-blue bg-navy text-white">
@@ -39,17 +39,17 @@ export function SponsorsSection() {
               <span className="text-club-blue">Sponsoren</span>
             </h2>
             <p className="mt-5 max-w-md text-white/75 leading-relaxed">
-              Danke an unsere Partner für ihre Unterstützung.
+              Danke an unsere Sponsoren und Partner für ihre Unterstützung.
             </p>
           </div>
 
           <div className="space-y-4">
-            {hauptpartner.map((sponsor) => (
+            {featuredSponsors.map((sponsor) => (
               <SponsorCard key={sponsor.id} sponsor={sponsor} featured hero />
             ))}
 
             <div className="grid gap-4 sm:grid-cols-2">
-              {partner.map((sponsor) => (
+              {partners.map((sponsor) => (
                 <SponsorCard key={sponsor.id} sponsor={sponsor} featured />
               ))}
               <SponsorCtaCard />

@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { CLUB_APPOINTMENT_NOTE, CLUB_OFFICE_HOURS_DETAIL } from "@/lib/club";
 import type { SiteSettings } from "@/lib/types";
 
 export function FindUsSection({ settings }: { settings: SiteSettings }) {
@@ -45,6 +46,7 @@ export function FindUsSection({ settings }: { settings: SiteSettings }) {
                     {line}
                   </p>
                 ))}
+                <p className="mt-2 text-sm text-muted leading-relaxed">{CLUB_OFFICE_HOURS_DETAIL}</p>
               </div>
             )}
             <div>
@@ -65,6 +67,9 @@ export function FindUsSection({ settings }: { settings: SiteSettings }) {
                 {settings.phone}
               </a>
             </div>
+            <p className="text-sm text-muted leading-relaxed border-t border-line pt-4">
+              {CLUB_APPOINTMENT_NOTE}
+            </p>
             <Button href="/kontakt" variant="ghost" size="sm">
               Kontaktformular →
             </Button>
