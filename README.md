@@ -18,7 +18,17 @@ npm run dev
 
 Die Website läuft unter [http://localhost:3000](http://localhost:3000).
 
-Ohne Sanity-Konfiguration werden Fallback-Daten aus `lib/data/fallback.ts` verwendet.
+Ohne Sanity-Konfiguration werden Fallback-Daten aus dem lokalen Content-Layer verwendet (siehe **`docs/CONTENT-ARCHITECTURE.md`**).
+
+## Content & Datenarchitektur
+
+Club-Inhalte (Mannschaften, Trainer, News, Sponsoren, Vorstand, …) sind von der UI getrennt:
+
+- **Daten:** `lib/data/*`
+- **Zugriff:** `lib/content/*` (Pages/Components importieren von `@/lib/content`)
+- **Geplant:** Supabase ersetzt später die Datenquelle, nicht die Frontend-Komponenten
+
+**Wichtig:** Vor Änderungen an Teams, Trainern, News oder Sponsoren → [`docs/CONTENT-ARCHITECTURE.md`](docs/CONTENT-ARCHITECTURE.md) lesen.
 
 ## Umgebungsvariablen
 

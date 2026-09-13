@@ -1,8 +1,7 @@
 import { buildMetadata } from "@/lib/seo";
-import { getTeams } from "@/lib/sanity/queries";
+import { getTeams, getTeamCountLabel } from "@/lib/content";
 import { assets } from "@/lib/assets";
 import { ClubImage } from "@/components/ui/ClubImage";
-import { TEAM_COUNT_LABEL } from "@/lib/data/trainingPlan";
 import { Container } from "@/components/ui/Container";
 import { TeamRosterList } from "@/components/ui/TeamRosterList";
 
@@ -31,7 +30,7 @@ export default async function MannschaftenPage() {
             Unsere Teams
           </h1>
           <p className="mt-3 max-w-2xl text-muted">
-            {TEAM_COUNT_LABEL}, von der G-Jugend bis zur D-Jugend am Borsigpark.
+            {getTeamCountLabel()}, von der G-Jugend bis zur D-Jugend am Borsigpark.
           </p>
 
           {teams.length > 0 ? (

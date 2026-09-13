@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
+import { getVereinSections, getVereinHeroSubtitle } from "@/lib/content";
 import { assets } from "@/lib/assets";
 import { ClubImage } from "@/components/ui/ClubImage";
 import { Container } from "@/components/ui/Container";
@@ -12,16 +13,9 @@ export async function generateMetadata() {
   });
 }
 
-const sections = [
-  { href: "/verein/ueber-uns", label: "Über Arminia", text: "Identität, Tegel und der Verein seit 1977." },
-  { href: "/verein/geschichte", label: "Unsere Geschichte", text: "Vom Gründungstag 1977 bis heute. Die Chronik des Vereins." },
-  { href: "/verein/vorstand", label: "Unser Vorstand", text: "Der gewählte Vorstand des Vereins." },
-  { href: "/verein/mitgliedschaft", label: "Mitgliedschaft", text: "Eintrittsmappe, Probetraining und Antrag." },
-  { href: "/verein/dokumente", label: "Dokumente", text: "Formulare, Satzung und Downloads." },
-  { href: "/mitmachen", label: "Vereinsleben", text: "Spielen, trainieren, helfen, mitmachen." },
-];
-
 export default function VereinPage() {
+  const sections = getVereinSections();
+
   return (
     <div className="min-h-screen section-light">
       <section className="relative overflow-hidden bg-navy py-16">
@@ -31,9 +25,7 @@ export default function VereinPage() {
           <h1 className="text-display-lg font-display font-bold uppercase text-white">
             Der Verein
           </h1>
-          <p className="mt-4 max-w-xl text-white/80">
-            F.C. Arminia Tegel 1977 e.V., Fußball in Tegel, gegründet 1977.
-          </p>
+          <p className="mt-4 max-w-xl text-white/80">{getVereinHeroSubtitle()}</p>
         </Container>
       </section>
       <div className="section-padding section-muted">

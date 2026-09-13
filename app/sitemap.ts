@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPostSlugs, getTeamSlugs } from "@/lib/sanity/queries";
+import { getPostSlugs, getTeamSlugs } from "@/lib/content";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://arminia-tegel.de";
 
@@ -17,6 +17,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/verein/dokumente",
     "/kontakt",
     "/mitmachen",
+    "/spieleraufnahme",
+    "/spieleraufnahme/antrag",
     "/impressum",
     "/datenschutz",
   ];

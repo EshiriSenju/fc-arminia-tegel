@@ -16,5 +16,11 @@ export const CLUB_APPOINTMENT_NOTE =
 
 export const CLUB_OFFICE_LABEL = "Geschäftsstelle / Vereinsheim";
 
-/** Vereinsdokumente in public/assets/documents/ */
-export const CLUB_EINTRITTSMAPPE_URL = "/assets/documents/eintrittsmappe.pdf";
+/** Vereinsdokumente — siehe lib/admissionDocuments.ts für alle Eintrittsmappe-PDFs */
+export {
+  ADMISSION_PDF,
+  CLUB_BEITRAGSORDNUNG_URL,
+  CLUB_EINTRITTSMAPPE_URL,
+  CLUB_SATZUNG_URL,
+  CLUB_VEREINSREGELN_URL,
+} from "@/lib/admissionDocuments";

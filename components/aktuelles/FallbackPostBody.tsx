@@ -1,7 +1,7 @@
-import { getPostArticle } from "@/lib/data/postArticles";
+import { getPostArticleBody } from "@/lib/content";
 
 export function FallbackPostBody({ slug }: { slug: string }) {
-  const article = getPostArticle(slug);
+  const article = getPostArticleBody(slug);
   if (!article) return null;
 
   return (

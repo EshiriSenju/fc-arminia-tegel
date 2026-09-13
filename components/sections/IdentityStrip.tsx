@@ -1,45 +1,30 @@
 import { Container } from "@/components/ui/Container";
+import { getIdentityStripItems } from "@/lib/content";
 
-const items = [
-  {
-    title: "Seit 1977",
-    text: "Fußball in Tegel.",
-    icon: CalendarIcon,
-  },
-  {
-    title: "8 Jugendteams",
-    text: "G- bis D-Jugend am Borsigpark.",
-    icon: PeopleIcon,
-  },
-  {
-    title: "Vereinsheim",
-    text: "Geschäftsstelle in der Berliner Straße 71.",
-    icon: PinIcon,
-  },
-  {
-    title: "Tegel",
-    text: "Teil des Tegeler Vereinslebens.",
-    icon: BallIcon,
-  },
-];
+const ICONS = [CalendarIcon, PeopleIcon, PinIcon, BallIcon] as const;
 
 export function IdentityStrip() {
+  const items = getIdentityStripItems();
+
   return (
     <section className="relative bg-white border-b border-line">
       <div className="club-accent-bar" aria-hidden="true" />
       <Container>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-line">
-          {items.map((item) => (
-            <div key={item.title} className="flex gap-3 px-0 sm:px-5 py-6 lg:py-7">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-club-blue/12">
-                <item.icon />
+          {items.map((item, index) => {
+            const Icon = ICONS[index] ?? CalendarIcon;
+            return (
+              <div key={item.title} className="flex gap-3 px-0 sm:px-5 py-6 lg:py-7">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-club-blue/12">
+                  <Icon />
+                </div>
+                <div>
+                  <p className="text-label text-club-blue">{item.title}</p>
+                  <p className="mt-1 text-sm text-muted leading-snug">{item.text}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-label text-club-blue">{item.title}</p>
-                <p className="mt-1 text-sm text-muted leading-snug">{item.text}</p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </Container>
     </section>
@@ -60,7 +45,7 @@ function PeopleIcon() {
     <svg className="h-5 w-5 shrink-0 text-club-blue" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="9" cy="8" r="3" stroke="currentColor" strokeWidth="1.6" />
       <circle cx="16" cy="9" r="2.2" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M3.5 19c.8-3 3.2-4.5 5.5-4.5S14 16 14.7 19" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M3.5 19c.8-3 3.2-4.5 5.5-4.5S14 16 14 19" stroke="currentColor" strokeWidth="1.6" />
       <path d="M14.5 14.6c1.6-.2 3.4.6 4.5 2.9" stroke="currentColor" strokeWidth="1.6" />
     </svg>
   );

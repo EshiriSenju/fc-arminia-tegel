@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fallbackSiteSettings } from "@/lib/data/fallback";
+import { getLocalSiteSettings } from "@/lib/content";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -11,7 +11,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export function DatenschutzContent() {
-  const settings = fallbackSiteSettings;
+  const settings = getLocalSiteSettings();
 
   return (
     <div className="space-y-4 text-muted leading-relaxed">

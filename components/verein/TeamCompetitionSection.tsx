@@ -2,7 +2,7 @@ import Link from "next/link";
 import {
   FUSSBALL_CLUB_URL,
   getTeamFussballProfileUrl,
-} from "@/lib/data/fussballWidgets";
+} from "@/lib/content";
 import { getFussballTeamData } from "@/lib/fussball/client";
 import { parseFussballTeamId } from "@/lib/fussball/parseTeamId";
 import { teamSupportsMatchScores } from "@/lib/fussball/teamFeatures";

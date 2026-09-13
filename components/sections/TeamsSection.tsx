@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { CrestWatermark } from "@/components/graphics/CrestWatermark";
 import { HomeTeamsGrid } from "@/components/sections/HomeTeamsGrid";
 import { assets } from "@/lib/assets";
-import { TEAM_COUNT_LABEL } from "@/lib/data/trainingPlan";
+import { getTeamCountLabel } from "@/lib/content";
 import type { Team } from "@/lib/types";
 
 export function TeamsSection({ teams }: { teams: Team[] }) {
@@ -29,7 +29,7 @@ export function TeamsSection({ teams }: { teams: Team[] }) {
             </h2>
             <div className="mt-3 h-1 w-14 bg-club-blue" aria-hidden="true" />
             <p className="mt-4 text-white/70 leading-relaxed">
-              {TEAM_COUNT_LABEL} am Borsigpark, von der G-Jugend bis zur D-Jugend.
+              {getTeamCountLabel()} am Borsigpark, von der G-Jugend bis zur D-Jugend.
             </p>
           </div>
 

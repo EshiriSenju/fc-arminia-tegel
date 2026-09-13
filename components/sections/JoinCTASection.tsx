@@ -6,7 +6,7 @@ const paths = [
   { title: "Spieler/in werden", href: "/mannschaften" },
   { title: "Trainer/in werden", href: "/kontakt" },
   { title: "Ehrenamt", href: "/mitmachen" },
-  { title: "Mitglied werden", href: "/verein/mitgliedschaft" },
+  { title: "Mitglied werden", href: "/spieleraufnahme" },
 ];
 
 export function JoinCTASection() {

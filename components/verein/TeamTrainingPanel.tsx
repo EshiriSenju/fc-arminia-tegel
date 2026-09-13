@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
-import { TRAINING_LOCATION } from "@/lib/data/trainingPlan";
+import { getTrainingLocation } from "@/lib/content";
 import { FIELD_STYLES } from "@/lib/training/fieldStyles";
-import type { TeamTrainingSession } from "@/lib/data/teamProfiles";
+import type { TeamTrainingSession } from "@/lib/types";
 import { FieldBadge } from "@/components/verein/FieldBadge";
 
 export function TeamTrainingPanel({ sessions }: { sessions: TeamTrainingSession[] }) {
@@ -22,7 +22,7 @@ export function TeamTrainingPanel({ sessions }: { sessions: TeamTrainingSession[
       <div className="relative border-b border-club-blue/40 bg-gradient-to-r from-surface via-navy to-surface px-5 py-5 md:px-6">
         <p className="text-label text-club-blue mb-1">Auf dem Platz</p>
         <h2 className="font-display text-2xl font-bold uppercase text-white">Trainingszeiten</h2>
-        <p className="mt-2 text-sm text-white/65">{TRAINING_LOCATION}</p>
+        <p className="mt-2 text-sm text-white/65">{getTrainingLocation()}</p>
         <div className="mt-3 h-1 w-14 bg-club-blue" aria-hidden="true" />
       </div>
 

@@ -2,10 +2,8 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
-import { getTeamBySlug, getTeamSlugs } from "@/lib/sanity/queries";
+import { getTeamDetail, getTeamSlugs } from "@/lib/content";
 import { isClubAsset } from "@/lib/assets";
-import { getTeamProfile } from "@/lib/data/teamProfiles";
-import { getTeamBanner, getTeamCoaches } from "@/lib/data/teamCoaches";
 import { Container } from "@/components/ui/Container";
 import { RichText } from "@/components/ui/RichText";
 import { TeamTrainingPanel } from "@/components/verein/TeamTrainingPanel";
@@ -22,25 +20,22 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const team = await getTeamBySlug(slug);
-  const profile = getTeamProfile(slug);
-  if (!team) return {};
+  const detail = await getTeamDetail(slug);
+  if (!detail) return {};
   return buildMetadata({
-    title: team.name,
+    title: detail.team.name,
     description:
-      profile?.vibe ?? `Mannschaft ${team.name} – F.C. Arminia Tegel 1977 e.V.`,
+      detail.profile?.vibe ?? `Mannschaft ${detail.team.name} – F.C. Arminia Tegel 1977 e.V.`,
     path: `/mannschaften/${slug}`,
   });
 }
 
 export default async function TeamPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const team = await getTeamBySlug(slug);
-  if (!team) notFound();
+  const detail = await getTeamDetail(slug);
+  if (!detail) notFound();
 
-  const profile = getTeamProfile(slug);
-  const bannerUrl = getTeamBanner(slug);
-  const coaches = getTeamCoaches(slug, team.coaches);
+  const { team, profile, bannerUrl, coaches } = detail;
 
   return (
     <div className="section-padding section-muted min-h-screen">
@@ -99,7 +94,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
           <Button href="/verein/trainingszeiten" variant="ghost" size="sm">
             Gesamter Trainingsplan →
           </Button>
-          <Button href="/verein/mitgliedschaft" size="sm">
+          <Button href="/spieleraufnahme" size="sm">
             Mitglied werden →
           </Button>
         </div>

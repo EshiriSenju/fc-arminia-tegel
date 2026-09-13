@@ -87,6 +87,12 @@
     text-transform: uppercase;
   }
 
+  .font-signature {
+    font-family: var(--font-signature), "Brush Script MT", cursive;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
   .section-padding {
     @apply py-14 md:py-20;
   }

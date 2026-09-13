@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { Team } from "@/lib/types";
-import { sortTeamsByAge } from "@/lib/data/teams";
-import { getTeamProfile } from "@/lib/data/teamProfiles";
+import { sortTeamsByAge, getTeamProfile } from "@/lib/content";
 
 export function TeamRosterList({ teams }: { teams: Team[] }) {
   const sorted = sortTeamsByAge(teams);

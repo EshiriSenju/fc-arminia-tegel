@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { displayFont, bodyFont } from "@/lib/fonts";
+import { displayFont, bodyFont, signatureFont } from "@/lib/fonts";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${displayFont.variable} ${bodyFont.variable}`}>
+    <html lang="de" className={`${displayFont.variable} ${bodyFont.variable} ${signatureFont.variable}`}>
       <body className="min-h-screen antialiased">{children}</body>
     </html>
   );

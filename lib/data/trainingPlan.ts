@@ -1,11 +1,6 @@
-export type TrainingField = "HF A" | "HF B" | "KF";
+import type { TrainingField, TrainingSlot } from "@/lib/types";
 
-export type TrainingSlot = {
-  day: "Dienstag" | "Donnerstag";
-  time: string;
-  team: string;
-  field: TrainingField | null;
-};
+export type { TrainingField, TrainingSlot };
 
 export const TRAINING_FIELD_INFO: Record<TrainingField, string> = {
   "HF A": "Großfeld, Hälfte A",
@@ -28,6 +23,5 @@ export const trainingPlan: TrainingSlot[] = [
   { day: "Donnerstag", time: "18:30–19:30", team: "F3", field: "KF" },
 ];
 
-export const TRAINING_LOCATION = "Sportanlage Borsigpark, Berlin-Tegel";
-
+export const TRAINING_LOCATION = "Borsigpark, Hatzfeldallee 71, 13507 Berlin";
 export const TEAM_COUNT_LABEL = "8 Junioren-Teams";

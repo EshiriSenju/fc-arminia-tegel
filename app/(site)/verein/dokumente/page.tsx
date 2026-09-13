@@ -1,5 +1,5 @@
 import { buildMetadata } from "@/lib/seo";
-import { getDocuments } from "@/lib/sanity/queries";
+import { getDocuments } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { EmptyState } from "@/components/ui/EmptyState";

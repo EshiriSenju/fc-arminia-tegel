@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import {
   CLUB_APPOINTMENT_NOTE,
-  CLUB_EINTRITTSMAPPE_URL,
   CLUB_OFFICE_HOURS_DETAIL,
   CLUB_OFFICE_LABEL,
 } from "@/lib/club";
@@ -20,7 +19,7 @@ export function MitgliedschaftContent() {
       <div className="card-light p-6 md:p-8 border-l-4 border-l-club-blue bg-club-tint/40">
         <p className="text-label text-club-blue mb-2">Wichtig</p>
         <p className="text-sm text-navy">
-          Die Eintrittsmappe bitte erst nach dem Probetraining und der ausdrücklichen Freigabe durch
+          Den digitalen Antrag bitte erst nach dem Probetraining und der ausdrücklichen Freigabe durch
           die zuständige Trainerin bzw. den zuständigen Trainer ausfüllen und einreichen. Anträge
           ohne vorherige Freigabe können wir nicht bearbeiten.
         </p>
@@ -53,8 +52,11 @@ export function MitgliedschaftContent() {
           <li className="flex gap-3">
             <span className="font-display font-bold text-club-blue shrink-0 w-7">03</span>
             <div>
-              <p className="font-semibold text-navy">Eintrittsmappe ausfüllen und unterschreiben</p>
-              <p className="mt-0.5">Vollständig ausfüllen, inklusive Foto.</p>
+              <p className="font-semibold text-navy">Spieleraufnahme online ausfüllen</p>
+              <p className="mt-0.5">
+                Digitalen Antrag Schritt für Schritt ausfüllen, Dokumente hochladen und
+                unterschreiben.
+              </p>
             </div>
           </li>
           <li className="flex gap-3">
@@ -62,16 +64,9 @@ export function MitgliedschaftContent() {
             <div>
               <p className="font-semibold text-navy">Antrag einreichen</p>
               <p className="mt-0.5">
-                Ausgefüllte Mappe mit Foto in den Briefkasten der{" "}
-                <strong className="text-navy">{CLUB_OFFICE_LABEL}</strong> werfen ({settings.address},{" "}
-                {settings.postalCode} {settings.city}). Oder als PDF an{" "}
-                <a
-                  href={`mailto:${settings.email}`}
-                  className="text-club-blue hover:text-club-blue-dark underline break-all"
-                >
-                  {settings.email}
-                </a>
-                .
+                Antrag digital einreichen — er geht zur sportlichen Prüfung an die zuständige
+                Trainerin bzw. den zuständigen Trainer. Die Antragstellung allein begründet noch
+                keine Mitgliedschaft.
               </p>
             </div>
           </li>
@@ -79,13 +74,13 @@ export function MitgliedschaftContent() {
       </div>
 
       <div className="card-light p-6 md:p-8 not-prose">
-        <p className="text-label text-club-blue mb-3">Eintrittsmappe</p>
+        <p className="text-label text-club-blue mb-3">Spieleraufnahme</p>
         <p className="text-sm text-muted mb-5">
-          Bitte erst nach der Freigabe durch die Trainerin bzw. den Trainer herunterladen und
-          ausfüllen.
+          Bitte erst nach der Freigabe durch die Trainerin bzw. den Trainer den digitalen Antrag
+          starten.
         </p>
-        <Button href={CLUB_EINTRITTSMAPPE_URL} external size="lg">
-          Eintrittsmappe herunterladen →
+        <Button href="/spieleraufnahme" size="lg">
+          Zur Spieleraufnahme →
         </Button>
       </div>
 
@@ -93,6 +88,9 @@ export function MitgliedschaftContent() {
         <p className="text-label text-club-blue mb-2">Geschäftsstelle</p>
         <p className="text-sm">{CLUB_OFFICE_HOURS_DETAIL}</p>
         <p className="text-sm mt-2">{CLUB_APPOINTMENT_NOTE}</p>
+        <p className="text-sm mt-2">
+          {CLUB_OFFICE_LABEL}: {settings.address}, {settings.postalCode} {settings.city}
+        </p>
       </div>
 
       <p>Wir freuen uns, wenn du bald bei uns dabei bist.</p>

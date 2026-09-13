@@ -1,5 +1,5 @@
 import { buildMetadata, buildOrganizationJsonLd } from "@/lib/seo";
-import { getSiteSettings, getPosts, getTeams } from "@/lib/sanity/queries";
+import { getSiteSettings, getPosts, getTeams } from "@/lib/content";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { IdentityStrip } from "@/components/sections/IdentityStrip";
 import { WelcomeSection } from "@/components/sections/WelcomeSection";

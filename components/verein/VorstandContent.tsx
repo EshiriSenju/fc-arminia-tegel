@@ -1,11 +1,7 @@
 import Image from "next/image";
 import { assets } from "@/lib/assets";
-import {
-  boardMembers,
-  BOARD_ELECTION_DATE,
-  BOARD_TERM_YEARS,
-  type BoardMember,
-} from "@/lib/data/board";
+import { getBoardMembers, getBoardMeta } from "@/lib/content";
+import type { BoardMember } from "@/lib/types";
 
 function BoardCard({ member, index }: { member: BoardMember; index: number }) {
   return (
@@ -40,13 +36,16 @@ function BoardCard({ member, index }: { member: BoardMember; index: number }) {
 }
 
 export function VorstandContent() {
+  const boardMembers = getBoardMembers();
+  const { electionDate, termYears } = getBoardMeta();
+
   return (
     <div className="space-y-10">
       <div className="card-light p-6 md:p-8 border-l-4 border-l-club-blue bg-club-tint/30 max-w-3xl">
         <p className="text-label text-club-blue mb-2">Der Vorstand</p>
         <p className="text-muted leading-relaxed">
-          Am {BOARD_ELECTION_DATE} wurde durch entsprechende Neuwahlen in der Jahreshauptversammlung
-          unser Vorstand wie folgt für eine Amtszeit von {BOARD_TERM_YEARS} Jahren gewählt:
+          Am {electionDate} wurde durch entsprechende Neuwahlen in der Jahreshauptversammlung
+          unser Vorstand wie folgt für eine Amtszeit von {termYears} Jahren gewählt:
         </p>
       </div>
 

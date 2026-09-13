@@ -1,6 +1,6 @@
 import { buildMetadata } from "@/lib/seo";
 
-import { getSiteSettings } from "@/lib/sanity/queries";
+import { getSiteSettings } from "@/lib/content";
 
 import { Container } from "@/components/ui/Container";
 
@@ -23,7 +23,7 @@ export async function generateMetadata() {
     title: "Mitgliedschaft beantragen",
 
     description:
-      "Mitglied werden beim F.C. Arminia Tegel: Probetraining, Freigabe durch Trainer/in, dann Eintrittsmappe einreichen.",
+      "Mitglied werden beim F.C. Arminia Tegel: Probetraining, Freigabe durch Trainer/in, dann digitalen Antrag zur Spieleraufnahme einreichen.",
 
     path: "/verein/mitgliedschaft",
 
@@ -51,7 +51,7 @@ export default async function MitgliedschaftPage() {
 
           title="Mitgliedschaft beantragen"
 
-          description="Erst Probetraining und Freigabe durch die Trainerin bzw. den Trainer, danach Eintrittsmappe ausfüllen und einreichen."
+          description="Erst Probetraining und Freigabe durch die Trainerin bzw. den Trainer, danach den digitalen Antrag zur Spieleraufnahme ausfüllen und einreichen."
 
           theme="light"
 

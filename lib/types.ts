@@ -90,3 +90,105 @@ export interface SiteSettings {
   aboutContent?: unknown[];
   membershipContent?: unknown[];
 }
+
+// --- Content domain types (local data + future Supabase) ---
+
+export interface Trainer {
+  id: string;
+  /** Formal / board display name */
+  name: string;
+  /** Team page display when different from `name` (e.g. disambiguation) */
+  teamDisplayName?: string;
+  phone?: string;
+  email?: string;
+}
+
+export interface TeamCoach {
+  id: string;
+  name: string;
+  role: string;
+  phone?: string;
+  email?: string;
+}
+
+export type TrainingField = "HF A" | "HF B" | "KF";
+
+export interface TeamTrainingSession {
+  day: "Dienstag" | "Donnerstag";
+  time: string;
+  field: TrainingField;
+  note?: string;
+}
+
+export interface TeamProfile {
+  tagline?: string;
+  vibe: string;
+  sessions: TeamTrainingSession[];
+}
+
+export interface TeamDetail {
+  team: Team;
+  profile?: TeamProfile;
+  bannerUrl: string;
+  coaches: TeamCoach[];
+  fussballProfileUrl?: string;
+}
+
+export interface BoardMember {
+  id: string;
+  role: string;
+  name?: string;
+  trainerId?: string;
+}
+
+export interface BoardMeta {
+  electionDate: string;
+  termYears: number;
+}
+
+export type SponsorTier = "sponsor" | "partner";
+
+export interface Sponsor {
+  id: string;
+  name: string;
+  logo: string;
+  href?: string;
+  tier?: SponsorTier;
+}
+
+export interface PostArticleBody {
+  paragraphs: string[];
+  quotes?: string[];
+}
+
+export interface HistoryEntry {
+  id: string;
+  label: string;
+  text: string;
+}
+
+export interface TrainingSlot {
+  day: "Dienstag" | "Donnerstag";
+  time: string;
+  team: string;
+  field: TrainingField | null;
+}
+
+export interface PageLinkCard {
+  href: string;
+  label: string;
+  text: string;
+}
+
+export interface MitmachenPath {
+  kicker: string;
+  title: string;
+  text: string;
+  cta: string;
+  href: string;
+}
+
+export interface IdentityStripItem {
+  title: string;
+  text: string;
+}

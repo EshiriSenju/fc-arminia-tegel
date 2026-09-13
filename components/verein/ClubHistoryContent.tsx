@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { assets } from "@/lib/assets";
-import { clubHistory } from "@/lib/data/clubHistory";
+import { getClubHistory } from "@/lib/content";
 
 export function ClubHistoryContent() {
+  const clubHistory = getClubHistory();
+
   return (
     <div>
       <figure className="relative mb-10 overflow-hidden border border-line border-t-2 border-t-club-blue bg-white">

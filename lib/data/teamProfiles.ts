@@ -1,17 +1,6 @@
-import type { TrainingField } from "@/lib/data/trainingPlan";
+import type { TeamProfile } from "@/lib/types";
 
-export type TeamTrainingSession = {
-  day: "Dienstag" | "Donnerstag";
-  time: string;
-  field: TrainingField;
-  note?: string;
-};
-
-export type TeamProfile = {
-  tagline?: string;
-  vibe: string;
-  sessions: TeamTrainingSession[];
-};
+export type { TeamProfile };
 
 export const teamProfiles: Record<string, TeamProfile> = {
   "g-junioren": {

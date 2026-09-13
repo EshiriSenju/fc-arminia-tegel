@@ -1,6 +1,6 @@
 import { buildMetadata } from "@/lib/seo";
 
-import { getLegalPage } from "@/lib/sanity/queries";
+import { getLegalPage } from "@/lib/content";
 
 import { Container } from "@/components/ui/Container";
 

@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { ClubImage } from "@/components/ui/ClubImage";
 import { assets } from "@/lib/assets";
-import { getTeamProfile } from "@/lib/data/teamProfiles";
-import { getTeamShortLabel, TEAM_AGE_GROUPS } from "@/lib/data/teams";
+import { getTeamProfile, getTeamShortLabel, TEAM_AGE_GROUPS } from "@/lib/content";
 import type { Team } from "@/lib/types";
 
 const GROUP_BANNERS: Record<string, string> = {

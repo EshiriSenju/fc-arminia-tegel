@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { assets } from "@/lib/assets";
-import type { TeamCoach } from "@/lib/data/teamCoaches";
+import type { TeamCoach } from "@/lib/types";
 
 function CoachCard({ coach }: { coach: TeamCoach }) {
   return (

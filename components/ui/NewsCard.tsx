@@ -5,7 +5,7 @@ import { ClubBannerImage } from "@/components/ui/ClubBannerImage";
 import { formatDate, cn } from "@/lib/utils";
 import { getImageUrl } from "@/lib/sanity/client";
 import { assets, isClubAsset, isWideClubBanner } from "@/lib/assets";
-import { getPostHref } from "@/lib/data/postLinks";
+import { getPostHref } from "@/lib/content";
 import type { Post } from "@/lib/types";
 
 function CardImage({

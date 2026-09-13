@@ -1,4 +1,4 @@
-import { fallbackSiteSettings } from "@/lib/data/fallback";
+import { getLocalSiteSettings } from "@/lib/content";
 
 const IMPRESSUM_RESPONSIBLE = "Stefan Nulsch";
 
@@ -12,7 +12,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export function ImpressumContent() {
-  const settings = fallbackSiteSettings;
+  const settings = getLocalSiteSettings();
 
   return (
     <div className="space-y-4 text-muted leading-relaxed">

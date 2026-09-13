@@ -1,4 +1,4 @@
-import type { TrainingField } from "@/lib/data/trainingPlan";
+import type { TrainingField } from "@/lib/types";
 
 export const FIELD_STYLES: Record<
   TrainingField,

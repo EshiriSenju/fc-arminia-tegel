@@ -1,9 +1,8 @@
-export type PostArticle = {
-  paragraphs: string[];
-  quotes?: string[];
-};
+import type { PostArticleBody } from "@/lib/types";
 
-export const postArticles: Record<string, PostArticle> = {
+export type PostArticle = PostArticleBody;
+
+export const postArticles: Record<string, PostArticleBody> = {
   "wir-gemeinsam-aus-tegel-fuer-tegel": {
     paragraphs: [
       "Als wir den Verein neu aufstellen wollten, war uns wichtig: Was verbindet uns eigentlich?",
@@ -12,9 +11,7 @@ export const postArticles: Record<string, PostArticle> = {
       "Daraus ist unser Leitsatz entstanden: Aus Tegel, für Tegel. Wir wollen den Ortsteil im Bezirk Reinickendorf mit vertreten.",
       "Uns sind Offenheit, Ehrlichkeit, Loyalität, Solidarität, Hilfsbereitschaft, Freundlichkeit und Toleranz wichtig. Fußballbegeisterte sind bei uns willkommen.",
     ],
-    quotes: [
-      "„Aus Tegel für Tegel“: für uns mehr als ein Spruch auf dem Trikot.",
-    ],
+    quotes: ["„Aus Tegel für Tegel“: für uns mehr als ein Spruch auf dem Trikot."],
   },
   "sommerfest-2023": {
     paragraphs: [
@@ -44,6 +41,6 @@ export const postArticles: Record<string, PostArticle> = {
   },
 };
 
-export function getPostArticle(slug: string): PostArticle | undefined {
+export function getPostArticle(slug: string): PostArticleBody | undefined {
   return postArticles[slug];
 }

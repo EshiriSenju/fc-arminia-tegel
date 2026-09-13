@@ -8,11 +8,13 @@ export function buildMetadata({
   description,
   path = "",
   image = "/assets/banner.jpg",
+  noIndex = false,
 }: {
   title?: string;
   description?: string;
   path?: string;
   image?: string;
+  noIndex?: boolean;
 }): Metadata {
   const fullTitle = title
     ? `${title} | F.C. Arminia Tegel 1977 e.V.`
@@ -44,6 +46,7 @@ export function buildMetadata({
       images: [imageUrl],
     },
     alternates: { canonical: url },
+    ...(noIndex ? { robots: { index: false, follow: false } } : {}),
   };
 }
 

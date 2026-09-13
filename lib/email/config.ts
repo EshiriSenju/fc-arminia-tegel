@@ -14,3 +14,13 @@ export function getContactEmail(): string {
 export function getResendFromAddress(): string {
   return process.env.RESEND_FROM ?? RESEND_FROM_ADDRESS;
 }
+
+/** From address for automated Spieleraufnahme mails (No-Reply) */
+export function getAdmissionNoreplyFromAddress(): string {
+  const from = getResendFromAddress();
+  const match = from.match(/^(.+?)\s*<([^>]+)>$/);
+  if (match) {
+    return `F.C. Arminia Tegel (No-Reply) <${match[2]}>`;
+  }
+  return `F.C. Arminia Tegel (No-Reply) <${from}>`;
+}

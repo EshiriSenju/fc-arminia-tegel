@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
-import { TRAINING_FIELD_INFO, type TrainingField } from "@/lib/data/trainingPlan";
+import { getTrainingFieldInfo } from "@/lib/content";
+import type { TrainingField } from "@/lib/types";
 import { FIELD_STYLES } from "@/lib/training/fieldStyles";
 
 export function FieldBadge({
@@ -17,7 +18,7 @@ export function FieldBadge({
     );
   }
 
-  const info = TRAINING_FIELD_INFO[field];
+  const info = getTrainingFieldInfo()[field];
   const styles = FIELD_STYLES[field];
 
   return (

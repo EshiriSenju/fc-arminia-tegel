@@ -2,16 +2,19 @@ import { notFound, redirect } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
-import { getPostBySlug, getPostSlugs } from "@/lib/sanity/queries";
+import {
+  getPostBySlug,
+  getPostSlugs,
+  getPostRedirectHref,
+  resolvePostBodySource,
+} from "@/lib/content";
 import { getImageUrl } from "@/lib/sanity/client";
 import { assets, isClubAsset, isWideClubBanner } from "@/lib/assets";
-import { getPostRedirectHref } from "@/lib/data/postLinks";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { ClubBannerImage } from "@/components/ui/ClubBannerImage";
 import { RichText } from "@/components/ui/RichText";
 import { FallbackPostBody } from "@/components/aktuelles/FallbackPostBody";
-import { getPostArticle } from "@/lib/data/postArticles";
 import { formatDate } from "@/lib/utils";
 
 export const revalidate = 60;
@@ -41,6 +44,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   const post = await getPostBySlug(slug);
   if (!post) notFound();
+
+  const bodySource = resolvePostBodySource(post);
 
   const imageUrl =
     getImageUrl(post.featuredImage, 1200) ||
@@ -99,9 +104,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           {post.excerpt}
         </p>
 
-        {post.body && post.body.length > 0 ? (
-          <RichText value={post.body} theme="light" />
-        ) : getPostArticle(slug) ? (
+        {bodySource === "cms" ? (
+          <RichText value={post.body!} theme="light" />
+        ) : bodySource === "local" ? (
           <FallbackPostBody slug={slug} />
         ) : (
           <p className="text-muted italic">

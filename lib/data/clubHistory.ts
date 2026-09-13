@@ -1,8 +1,6 @@
-export type HistoryEntry = {
-  id: string;
-  label: string;
-  text: string;
-};
+import type { HistoryEntry } from "@/lib/types";
+
+export type { HistoryEntry };
 
 export const clubHistory: HistoryEntry[] = [
   {
@@ -78,7 +76,7 @@ export const clubHistory: HistoryEntry[] = [
   {
     id: "2015-name",
     label: "13.05.2015",
-    text: "Namensänderung in FC Arminia Tegel 1977 e.V. Als erfreulichster Erfolg der letzten Zeit ist die Gründung unserer Jugendabteilung zu bewerten: Fast aus dem Nichts gelang es der Arminia in nur drei Jahren, in fast jeder Altersklasse mindestens eine Mannschaft im BFV-Spielbetrieb zu stellen. Spielstätte Borsigpark, Vereinsheim „WIR“ in der Berliner Straße 71 und das Einzugsgebiet der meisten Mitglieder liegen in Tegel. Der Vereinsname soll das widerspiegeln.",
+    text: "Namensänderung in FC Arminia Tegel 1977 e.V. Als erfreulicher Erfolg der letzten Zeit ist die Gründung unserer Jugendabteilung zu bewerten: Fast aus dem Nichts gelang es der Arminia in nur drei Jahren, in fast jeder Altersklasse mindestens eine Mannschaft im BFV-Spielbetrieb zu stellen. Spielstätte Borsigpark, Vereinsheim „WIR“ in der Berliner Straße 71 und das Einzugsgebiet der meisten Mitglieder liegen in Tegel. Der Vereinsname soll das widerspiegeln.",
   },
   {
     id: "2015-vereinsheim",
