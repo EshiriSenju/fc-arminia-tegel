@@ -6,6 +6,7 @@ import {
   canNavigateToStep,
 } from "@/lib/admissions/application";
 import type { AdmissionApplication, WizardStepId } from "@/lib/admissions/types";
+import { cn } from "@/lib/utils";
 
 type Props = {
   app: Partial<AdmissionApplication>;
@@ -17,8 +18,8 @@ export function ProgressSteps({ app, currentStep, onStepClick }: Props) {
   const currentIdx = STEPS.findIndex((s) => s.id === currentStep);
 
   return (
-    <div className="mb-8 overflow-x-auto">
-      <div className="flex gap-2 min-w-max pb-2">
+    <div className="mb-10 rounded-sm border border-line bg-white p-4 md:p-5">
+      <div className="flex">
         {STEPS.map((step, idx) => {
           const complete = isStepComplete(step.id, app);
           const active = step.id === currentStep;
@@ -38,35 +39,41 @@ export function ProgressSteps({ app, currentStep, onStepClick }: Props) {
                   ? "Bitte zuerst alle Pflichtfelder in den vorherigen Schritten ausfüllen"
                   : undefined
               }
-              className={`flex items-center gap-2 px-3 py-2 text-left border transition-colors shrink-0 ${
-                disabled
-                  ? "border-black/5 bg-black/[0.02] opacity-50 cursor-not-allowed"
-                  : active
-                    ? "border-club-blue bg-club-tint cursor-pointer"
-                    : complete
-                      ? "border-emerald-300 bg-emerald-50 cursor-pointer hover:border-emerald-400"
-                      : "border-black/10 bg-white cursor-pointer hover:border-club-blue/40"
-              }`}
+              aria-current={active ? "step" : undefined}
+              className={cn(
+                "group relative flex min-w-0 flex-1 flex-col items-center gap-2 rounded-sm px-0.5 pb-1 text-center",
+                // Connector to the previous step
+                "before:absolute before:right-1/2 before:top-[1.0625rem] before:h-0.5 before:w-full before:content-[''] first:before:hidden",
+                idx <= currentIdx ? "before:bg-club-blue" : "before:bg-line"
+              )}
             >
               <span
-                className={`flex h-6 w-6 items-center justify-center text-xs font-bold shrink-0 ${
-                  complete
-                    ? "bg-emerald-600 text-white"
-                    : active
-                      ? "bg-club-blue text-white"
-                      : "bg-black/10 text-navy"
-                }`}
+                className={cn(
+                  "relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 font-display text-base font-bold leading-none transition-colors",
+                  active
+                    ? "border-club-blue bg-club-blue text-white ring-4 ring-club-blue/15"
+                    : complete
+                      ? "border-emerald-700 bg-emerald-700 text-white group-hover:border-emerald-800 group-hover:bg-emerald-800"
+                      : disabled
+                        ? "border-line bg-cool-white text-muted"
+                        : "border-club-blue bg-white text-club-blue group-hover:bg-club-tint"
+                )}
               >
                 {complete ? "✓" : step.number}
               </span>
-              <span className="text-xs font-semibold uppercase text-navy hidden sm:inline max-w-[8rem] leading-tight">
+              <span
+                className={cn(
+                  "hidden w-full px-1 font-display text-sm font-semibold uppercase leading-tight tracking-wide [overflow-wrap:anywhere] hyphens-auto md:block",
+                  active ? "text-navy" : disabled ? "text-muted" : "text-navy/80 group-hover:text-club-blue"
+                )}
+              >
                 {step.label}
               </span>
             </button>
           );
         })}
       </div>
-      <p className="text-label text-club-blue">
+      <p className="mt-4 border-t border-line pt-3 font-display text-lg font-bold uppercase leading-tight tracking-wide text-club-blue">
         Schritt {STEPS.find((s) => s.id === currentStep)?.number} von {STEPS.length}:{" "}
         {STEPS.find((s) => s.id === currentStep)?.label}
       </p>

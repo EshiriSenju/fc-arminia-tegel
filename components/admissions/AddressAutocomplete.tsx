@@ -69,7 +69,7 @@ export function AddressAutocomplete({ address, onChange, compact, fieldErrors }:
         />
         {loading && <p className="text-xs text-club-blue mt-1">Suche…</p>}
         {open && results.length > 0 && (
-          <ul className="absolute z-20 mt-1 w-full border border-black/10 bg-white shadow-lg max-h-56 overflow-y-auto">
+          <ul className="absolute z-20 mt-1 w-full rounded-sm border border-field bg-white shadow-lg max-h-56 overflow-y-auto">
             {results.map((r) => (
               <li key={r.label}>
                 <button

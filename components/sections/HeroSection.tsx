@@ -11,7 +11,7 @@ export function HeroSection({ settings }: { settings: SiteSettings }) {
   const lines = settings.heroHeadline.split("\n");
 
   return (
-    <section className="relative min-h-[88vh] flex items-center overflow-hidden bg-navy">
+    <section className="on-dark relative min-h-[82svh] flex items-center overflow-hidden bg-navy">
       <ClubImage
         src={assets.hero}
         alt=""
@@ -29,8 +29,8 @@ export function HeroSection({ settings }: { settings: SiteSettings }) {
         aria-hidden="true"
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-navy/75" />
-      <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/60 to-navy/35" />
+      <div className="absolute inset-0 bg-navy/55" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/70 to-navy/20" />
 
       <CrestWatermark className="right-[-8%] top-1/2 h-[min(70vw,640px)] w-[min(70vw,640px)] -translate-y-1/2" />
 
@@ -41,18 +41,18 @@ export function HeroSection({ settings }: { settings: SiteSettings }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
         >
-          <p className="text-label text-club-blue mb-4">{settings.clubName}</p>
+          <p className="text-label text-sky mb-4">{settings.clubName}</p>
           <h1 className="text-display-xl font-display font-bold uppercase text-white">
             {lines.map((line, i) => (
               <span
                 key={i}
-                className={i === lines.length - 1 ? "block text-club-blue" : "block"}
+                className={i === lines.length - 1 ? "block text-sky" : "block"}
               >
                 {line}
               </span>
             ))}
           </h1>
-          <p className="mt-5 text-base md:text-lg text-white/85 max-w-md leading-relaxed">
+          <p className="mt-5 text-base md:text-lg text-white/90 max-w-md leading-relaxed">
             {settings.heroSubheadline}
             {settings.heroSubheadline ? " " : ""}
             {settings.heroIntro}

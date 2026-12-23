@@ -30,14 +30,14 @@ export function FieldBadge({
         styles.badge
       )}
     >
-      <span className={cn("font-display font-bold uppercase tracking-wide", compact ? "text-[0.65rem]" : "text-xs")}>
+      <span className={cn("font-display font-bold uppercase tracking-wide", "text-sm")}>
         {field}
       </span>
       {!compact && (
         <span
           className={cn(
-            "text-[0.65rem] leading-tight mt-0.5",
-            field === "KF" ? "text-club-blue/80" : "text-white/75"
+            "text-xs leading-tight mt-0.5",
+            field === "KF" ? "text-club-blue" : "text-white/90"
           )}
         >
           {info}

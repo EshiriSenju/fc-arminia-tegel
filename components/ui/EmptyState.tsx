@@ -14,20 +14,20 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "border border-dashed px-6 py-12 text-center",
+        "rounded-sm border border-dashed px-6 py-12 text-center",
         isDark ? "border-white/15 bg-white/5" : "border-line bg-white"
       )}
     >
       <p
         className={cn(
           "font-display text-lg font-bold uppercase",
-          isDark ? "text-white/60" : "text-navy/45"
+          isDark ? "text-white/85" : "text-navy/80"
         )}
       >
         {title}
       </p>
       {description && (
-        <p className={cn("mt-2 text-sm max-w-md mx-auto", isDark ? "text-light-blue/60" : "text-muted")}>
+        <p className={cn("mt-2 text-sm max-w-md mx-auto", isDark ? "text-white/70" : "text-muted")}>
           {description}
         </p>
       )}

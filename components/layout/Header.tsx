@@ -22,14 +22,14 @@ function NavItem({
   mobile?: boolean;
 }) {
   const mobileClass = cn(
-    "py-3.5 font-display text-lg font-bold uppercase border-b border-white/10",
-    active ? "text-club-blue" : "text-white hover:text-club-blue"
+    "flex min-h-13 items-center border-b border-l-4 border-b-white/10 py-3 pl-4 font-display text-xl font-bold uppercase tracking-wide transition-colors",
+    active ? "border-l-light-blue bg-white/[0.06] text-white" : "border-l-transparent text-white/90 hover:text-sky"
   );
   const desktopClass = cn(
-    "px-2.5 py-2 text-label font-semibold transition-colors border-b-2",
+    "flex h-16 items-center whitespace-nowrap border-y-[3px] border-t-transparent px-2.5 text-label text-[0.9375rem] tracking-[0.05em] transition-colors",
     active
-      ? "text-white border-club-blue border-b-[3px]"
-      : "text-white/75 hover:text-club-blue border-transparent"
+      ? "text-white border-b-light-blue"
+      : "text-white/80 hover:text-white hover:border-b-white/30 border-b-transparent"
   );
 
   if (external) {
@@ -78,20 +78,20 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-colors duration-300",
-        scrolled ? "bg-navy shadow-lg shadow-navy/30 border-b-2 border-club-blue" : "bg-navy/95 backdrop-blur-sm border-b border-club-blue/30"
+        "on-dark fixed top-0 left-0 right-0 z-50 border-b-2 border-club-blue transition-colors duration-300",
+        scrolled ? "bg-navy shadow-lg shadow-navy/30" : "bg-navy"
       )}
     >
       <div className="container-site flex h-16 items-center justify-between gap-3">
         <Link href="/" className="flex items-center gap-3 min-w-0">
           <ClubCrest size="sm" priority />
-          <span className="hidden sm:block font-display text-[0.7rem] md:text-xs font-bold uppercase tracking-wide text-white leading-tight">
+          <span className="hidden sm:block whitespace-nowrap font-display text-base font-bold uppercase tracking-wide text-white leading-tight lg:hidden xl:block">
             F.C. Arminia Tegel
-            <span className="block text-[0.6rem] font-semibold text-white/70">1977 e.V.</span>
+            <span className="block text-[0.8125rem] font-semibold text-white/75">1977 e.V.</span>
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Hauptnavigation">
+        <nav className="hidden lg:flex items-center" aria-label="Hauptnavigation">
           {navLinks.map((link) => {
             const active =
               !link.external &&
@@ -115,7 +115,7 @@ export function Header() {
 
           <button
             type="button"
-            className="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5"
+            className="lg:hidden flex flex-col justify-center items-center w-11 h-11 -mr-2 gap-1.5"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}

@@ -45,7 +45,7 @@ export default async function DokumentePage() {
                     <p className="text-sm text-muted mt-1">{doc.description}</p>
                   )}
                   {doc.category && (
-                    <p className="text-label text-[0.6rem] text-club-blue mt-2">{doc.category}</p>
+                    <p className="text-label-sm text-club-blue mt-2">{doc.category}</p>
                   )}
                 </div>
                 <span className="text-club-blue shrink-0 ml-4">↓</span>

@@ -67,11 +67,11 @@ export function NewsCard({
     <Link
       href={href}
       className={cn(
-        "group flex overflow-hidden border transition-colors",
+        "group flex overflow-hidden rounded-sm border transition-[border-color,box-shadow] duration-200 hover:shadow-[0_10px_28px_-16px_rgba(8,24,47,0.45)]",
         featured ? "flex-col md:flex-row md:items-stretch" : "flex-col",
         isLight
-          ? "border-line border-l-4 border-l-club-blue bg-white hover:border-club-blue/50"
-          : "border-white/10 border-l-4 border-l-club-blue bg-surface hover:border-club-blue/40"
+          ? "border-line bg-white hover:border-club-blue/60"
+          : "border-white/15 bg-surface hover:border-light-blue/60"
       )}
     >
       <div
@@ -88,24 +88,24 @@ export function NewsCard({
           <Badge category={post.category} tone={isLight ? "light" : "dark"}>
             {post.category}
           </Badge>
-          <time className={cn("text-xs", isLight ? "text-muted" : "text-light-blue/60")} dateTime={post.publishedAt}>
+          <time className={cn("text-sm", isLight ? "text-muted" : "text-white/70")} dateTime={post.publishedAt}>
             {formatDate(post.publishedAt)}
           </time>
         </div>
         <h3
           className={cn(
             "font-display font-bold uppercase leading-snug transition-colors",
-            featured ? "text-2xl md:text-3xl" : "text-lg",
-            isLight ? "text-navy group-hover:text-club-blue" : "text-white group-hover:text-light-blue"
+            featured ? "text-2xl md:text-3xl" : "text-xl",
+            isLight ? "text-navy group-hover:text-club-blue" : "text-white group-hover:text-sky"
           )}
         >
           {post.title}
         </h3>
         <p
           className={cn(
-            "mt-2 text-sm leading-relaxed",
+            "mt-2 text-[0.9375rem] leading-relaxed",
             featured ? "line-clamp-3" : "line-clamp-2",
-            isLight ? "text-muted" : "text-light-blue/70"
+            isLight ? "text-muted" : "text-white/75"
           )}
         >
           {post.excerpt}

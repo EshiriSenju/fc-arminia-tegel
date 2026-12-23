@@ -127,9 +127,9 @@ export function StepBeitragszahlung({ app, update, fieldErrors }: StepFormProps)
             >
               Zahlungsweise *
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-3">
               {BEITRAG_FREQUENCIES.map(({ id, label }) => (
-                <label key={id} className="flex items-center gap-2 text-sm">
+                <label key={id} className="choice-row items-center py-3 pr-5 text-base">
                   <input
                     type="radio"
                     name="zahlungsweise"

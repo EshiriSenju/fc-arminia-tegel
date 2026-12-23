@@ -15,12 +15,12 @@ export function IdentityStrip() {
             const Icon = ICONS[index] ?? CalendarIcon;
             return (
               <div key={item.title} className="flex gap-3 px-0 sm:px-5 py-6 lg:py-7">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-club-blue/12">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-club-tint">
                   <Icon />
                 </div>
                 <div>
                   <p className="text-label text-club-blue">{item.title}</p>
-                  <p className="mt-1 text-sm text-muted leading-snug">{item.text}</p>
+                  <p className="mt-1 text-[0.9375rem] text-muted leading-snug">{item.text}</p>
                 </div>
               </div>
             );

@@ -16,7 +16,7 @@ type Props = {
 export function SignatureInput({ personLabel, signature, onSave, error, fieldKey }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
-  const hasDrawn = useRef(false);
+  const [hasDrawn, setHasDrawn] = useState(false);
   const [editing, setEditing] = useState(!signature?.value);
   const [mode, setMode] = useState<SignatureMethod>("zeichnen");
   const [typed, setTyped] = useState("");
@@ -51,7 +51,6 @@ export function SignatureInput({ personLabel, signature, onSave, error, fieldKey
   function startDraw(e: React.MouseEvent | React.TouchEvent) {
     e.preventDefault();
     drawing.current = true;
-    hasDrawn.current = true;
     const ctx = canvasRef.current?.getContext("2d");
     const pos = getPos(e);
     ctx?.beginPath();
@@ -65,20 +64,32 @@ export function SignatureInput({ personLabel, signature, onSave, error, fieldKey
     const pos = getPos(e);
     ctx?.lineTo(pos.x, pos.y);
     ctx?.stroke();
+    setHasDrawn(true);
   }
 
   function endDraw() {
     drawing.current = false;
+    if (hasDrawn) {
+      saveDrawn();
+    }
   }
 
   function saveDrawn() {
     const canvas = canvasRef.current;
-    if (!canvas || !hasDrawn.current) return;
+    if (!canvas || !hasDrawn) return;
     setSaving(true);
     const dataUrl = canvas.toDataURL("image/png");
     onSave({ method: "zeichnen", value: dataUrl, date: new Date().toISOString() });
     setSaving(false);
+    setHasDrawn(false);
     setEditing(false);
+  }
+
+  /** Leaving "Zeichnen" removes the canvas, so its drawing is gone as well. */
+  function switchMode(next: SignatureMethod) {
+    if (next === mode) return;
+    setHasDrawn(false);
+    setMode(next);
   }
 
   function saveTyped() {
@@ -106,13 +117,13 @@ export function SignatureInput({ personLabel, signature, onSave, error, fieldKey
 
   if (!editing && signature?.value) {
     return (
-      <div className="border border-emerald-200 bg-emerald-50 p-4 space-y-2">
+      <div className="rounded-sm border border-emerald-300 border-l-4 border-l-emerald-600 bg-emerald-50 p-4 space-y-2">
         <div className="flex justify-between items-start gap-3">
           <p className="text-sm font-semibold text-emerald-900">{personLabel}</p>
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="text-xs uppercase font-semibold text-club-blue"
+            className="font-display text-sm uppercase tracking-wide font-semibold text-club-blue underline-offset-4 hover:underline"
           >
             Ändern
           </button>
@@ -146,11 +157,11 @@ export function SignatureInput({ personLabel, signature, onSave, error, fieldKey
           <button
             key={m}
             type="button"
-            onClick={() => setMode(m)}
-            className={`px-3 py-1.5 text-xs uppercase font-semibold border ${
+            onClick={() => switchMode(m)}
+            className={`min-h-10 rounded-sm px-4 py-2 font-display text-sm uppercase tracking-wide font-semibold border transition-colors ${
               mode === m
                 ? "bg-club-blue text-white border-club-blue"
-                : "bg-white text-navy border-black/10"
+                : "bg-white text-navy border-field hover:border-club-blue"
             }`}
           >
             {m === "zeichnen" ? "Zeichnen" : m === "hochladen" ? "Hochladen" : "Name tippen"}
@@ -162,7 +173,7 @@ export function SignatureInput({ personLabel, signature, onSave, error, fieldKey
         <>
           <canvas
             ref={canvasRef}
-            className="w-full h-36 sm:h-40 border border-black/10 bg-white touch-none cursor-crosshair"
+            className="w-full h-36 sm:h-40 rounded-sm border border-field bg-white touch-none cursor-crosshair"
             onMouseDown={startDraw}
             onMouseMove={draw}
             onMouseUp={endDraw}
@@ -176,7 +187,7 @@ export function SignatureInput({ personLabel, signature, onSave, error, fieldKey
               type="button"
               size="sm"
               onClick={saveDrawn}
-              disabled={!hasDrawn.current || saving}
+              disabled={!hasDrawn || saving}
             >
               Unterschrift speichern
             </Button>
@@ -188,7 +199,7 @@ export function SignatureInput({ personLabel, signature, onSave, error, fieldKey
                 const ctx = canvasRef.current?.getContext("2d");
                 const c = canvasRef.current;
                 if (ctx && c) ctx.clearRect(0, 0, c.width, c.height);
-                hasDrawn.current = false;
+                setHasDrawn(false);
               }}
             >
               Löschen
@@ -214,7 +225,7 @@ export function SignatureInput({ personLabel, signature, onSave, error, fieldKey
             onClick={() => fileInputRef.current?.click()}
             disabled={saving}
             className={cn(
-              "inline-flex items-center justify-center px-4 py-3 text-xs font-display font-semibold uppercase tracking-wide transition-colors",
+              "inline-flex items-center justify-center rounded-sm min-h-11 px-5 py-2.5 text-sm font-display font-semibold uppercase tracking-wide transition-colors",
               "bg-club-tint text-club-blue border border-club-blue/30 hover:bg-club-blue hover:text-white hover:border-club-blue",
               "disabled:opacity-50"
             )}
@@ -232,7 +243,7 @@ export function SignatureInput({ personLabel, signature, onSave, error, fieldKey
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
             placeholder="Vollständiger Name"
-            className="w-full border border-black/10 px-4 py-3 text-navy"
+            className="field-control"
           />
           {typed && (
             <div className="border border-line bg-white px-4 py-3">
@@ -246,7 +257,7 @@ export function SignatureInput({ personLabel, signature, onSave, error, fieldKey
           </Button>
         </div>
       )}
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-red-700">{error}</p>}
     </div>
   );
 }

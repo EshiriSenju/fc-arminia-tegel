@@ -5,40 +5,36 @@ import { Button } from "@/components/ui/Button";
 
 export async function generateMetadata() {
   return buildMetadata({
-    title: "Antrag eingereicht",
+    title: "Bestätigung Spieleraufnahme",
     description: "Bestätigung der Spieleraufnahme beim F.C. Arminia Tegel 1977 e.V.",
     path: "/spieleraufnahme/bestaetigung",
   });
 }
 
 type PageProps = {
-  searchParams: Promise<{ number?: string; token?: string; emailSent?: string; email?: string }>;
+  searchParams: Promise<{ number?: string; token?: string }>;
 };
 
 export default async function SpieleraufnahmeBestaetigungPage({ searchParams }: PageProps) {
-  const { number, token, emailSent, email } = await searchParams;
+  const { number, token } = await searchParams;
   const hasAccess = Boolean(number && token);
 
   return (
     <div className="section-padding section-light min-h-screen">
       <Container className="max-w-3xl">
-        <div className="text-center mb-8">
-          <p className="text-label text-club-blue mb-2">Spieleraufnahme</p>
-          <h1 className="font-display text-2xl md:text-3xl font-bold uppercase text-navy">
-            Antrag eingereicht
-          </h1>
-          <p className="text-sm text-muted mt-3 max-w-xl mx-auto">
-            Ihr Antrag wurde zur sportlichen Prüfung weitergeleitet (Status: ausstehende
-            Trainer-Freigabe).
-          </p>
-        </div>
-
+        {/* With access, the heading depends on whether the application is really stored. */}
+        {!hasAccess && (
+          <div className="text-center mb-8">
+            <p className="text-label text-club-blue mb-2">Spieleraufnahme</p>
+            <h1 className="font-display text-2xl md:text-3xl font-bold uppercase text-navy">
+              Bestätigung
+            </h1>
+          </div>
+        )}
         {hasAccess ? (
           <SubmissionConfirmation
             applicationNumber={number!}
             confirmationToken={token!}
-            emailSent={emailSent === "1"}
-            recipientEmail={email}
           />
         ) : number ? (
           <div className="card-light p-8 text-center space-y-4">
@@ -58,7 +54,7 @@ export default async function SpieleraufnahmeBestaetigungPage({ searchParams }: 
         ) : (
           <div className="card-light p-8 text-center space-y-4">
             <p className="text-muted text-sm">
-              Ihr Antrag wurde eingereicht. Öffnen Sie die Bestätigungsseite über den Link nach dem
+              Öffnen Sie die Bestätigungsseite über den Link nach dem
               Einreichen oder aus Ihrer E-Mail.
             </p>
             <Button href="/spieleraufnahme/antrag">Zum Antrag</Button>

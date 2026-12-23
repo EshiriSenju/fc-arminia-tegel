@@ -34,17 +34,22 @@ type Props = StepFormProps & {
 
 function Row({ label, value }: { label: string; value?: string | null }) {
   return (
-    <div className="flex justify-between gap-4 py-1 text-sm border-b border-line/50 last:border-0">
+    <div className="flex justify-between gap-6 border-b border-line/70 py-2 text-[0.9375rem] last:border-0">
       <span className="text-muted shrink-0">{label}</span>
-      <span className="text-navy text-right">{value?.trim() ? value : "—"}</span>
+      <span className="min-w-0 break-words text-right font-semibold text-navy">{value?.trim() ? value : "—"}</span>
     </div>
   );
 }
 
 function DocRow({ label, ok }: { label: string; ok: boolean }) {
   return (
-    <div className="flex items-center gap-2 text-sm py-1">
-      <span className={ok ? "text-emerald-600" : "text-muted"}>{ok ? "✓" : "○"}</span>
+    <div className="flex items-center gap-3 py-1.5 text-[0.9375rem]">
+      <span
+        className={cn(
+          "flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold leading-none",
+          ok ? "bg-emerald-700 text-white" : "bg-club-tint text-muted"
+        )}
+      >{ok ? "✓" : "○"}</span>
       <span className="text-navy">{label}</span>
     </div>
   );
@@ -83,7 +88,7 @@ function DocAckRow({
         data-field-key={fieldKey}
         data-field-error={validationError ? "true" : undefined}
         className={cn(
-          "flex gap-3 text-sm cursor-pointer card-light p-4 scroll-mt-28",
+          "choice-row p-4 text-[0.9375rem] scroll-mt-28",
           validationError && "ring-2 ring-red-400 ring-offset-2"
         )}
       >
@@ -96,7 +101,7 @@ function DocAckRow({
         <span className={cn("leading-relaxed", validationError ? "text-red-700" : "text-navy")}>
           {label}
           {validationError && (
-            <span className="block text-red-600 mt-1">{validationError}</span>
+            <span className="block text-red-700 mt-1">{validationError}</span>
           )}
         </span>
       </label>
@@ -119,7 +124,7 @@ export function StepReview({ app, update, fieldErrors, onSubmit, submitting, err
 
       <WarningBanner compact />
 
-      <div className="border border-amber-200 bg-amber-50 p-4 space-y-1">
+      <div className="rounded-sm border border-amber-200 border-l-4 border-l-amber-500 bg-amber-50 p-4 space-y-1">
         {ADMISSION_SUBMIT_WARNING.map((line, i) => (
           <p key={i} className={`text-sm ${i === 0 ? "font-semibold text-amber-900" : "text-amber-950/90"}`}>
             {line}
@@ -285,19 +290,19 @@ export function StepReview({ app, update, fieldErrors, onSubmit, submitting, err
       </section>
 
       {error && (
-        <p className="text-sm text-red-500 border border-red-200 bg-red-50 p-3">{error}</p>
+        <p className="rounded-sm border border-red-200 border-l-4 border-l-red-600 bg-red-50 p-4 text-sm text-red-800">{error}</p>
       )}
 
       <button
         type="button"
         onClick={onSubmit}
         disabled={submitting}
-        className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 text-sm font-display font-semibold uppercase tracking-wide bg-club-blue text-white hover:bg-club-blue-dark border border-club-blue transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full sm:w-auto inline-flex items-center justify-center rounded-sm min-h-13 px-8 py-3 text-lg font-display font-semibold uppercase tracking-wide bg-club-blue text-white hover:bg-club-blue-dark border border-club-blue transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {submitting ? "Wird eingereicht…" : ADMISSION_SUBMIT_BUTTON_LABEL}
       </button>
       {!submitReady && (
-        <div className="text-xs text-muted space-y-1">
+        <div className="text-sm text-muted space-y-1">
           {incompleteStepLabels.length > 0 ? (
             <p>
               In {incompleteStepLabels.length === 1 ? "Schritt" : "den Schritten"}{" "}

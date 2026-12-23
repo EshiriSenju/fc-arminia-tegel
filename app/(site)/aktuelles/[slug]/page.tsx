@@ -106,6 +106,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
         {bodySource === "cms" ? (
           <RichText value={post.body!} theme="light" />
+        ) : post.htmlBody ? (
+          <div
+            className="prose max-w-none text-navy"
+            dangerouslySetInnerHTML={{ __html: post.htmlBody }}
+          />
         ) : bodySource === "local" ? (
           <FallbackPostBody slug={slug} />
         ) : (

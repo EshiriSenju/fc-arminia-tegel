@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { guardAdmissionsLocalMode } from "@/lib/admissions/api-utils";
-import { readApplicationPdf } from "@/lib/admissions/applicationPdfStorage";
 import { getApplicationForConfirmationAccess } from "@/lib/admissions/confirmationAccess";
-import { markConfirmationEmailSent } from "@/lib/admissions/store";
+import { markConfirmationEmailSent, withApplicationLock } from "@/lib/admissions/store";
 import { sendAdmissionConfirmationEmail } from "@/lib/email/sendAdmissionConfirmation";
+
+const MIN_INTERVAL_MS = 60_000;
 
 export async function POST(request: Request) {
   const blocked = guardAdmissionsLocalMode();
@@ -17,45 +18,45 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Antragsnummer oder Zugangscode fehlt." }, { status: 400 });
     }
 
-    const app = await getApplicationForConfirmationAccess(number, token);
-    if (!app) {
+    const found = await getApplicationForConfirmationAccess(number, token);
+    if (!found) {
       return NextResponse.json(
         { error: "Antrag nicht gefunden oder Zugang ungültig." },
         { status: 404 }
       );
     }
 
-    const pdf = await readApplicationPdf(app.id);
-    if (!pdf) {
-      return NextResponse.json(
-        {
-          error:
-            "PDF ist noch nicht bereit. Bitte warten Sie, bis die Erstellung abgeschlossen ist, und versuchen Sie es erneut.",
-        },
-        { status: 404 }
-      );
-    }
+    return await withApplicationLock(found.id, async () => {
+      const app = await getApplicationForConfirmationAccess(number, token);
+      if (!app?.archivedAt) {
+        return NextResponse.json(
+          { error: "Der Antrag ist noch nicht vollständig gespeichert." },
+          { status: 409 }
+        );
+      }
+      const last = app.confirmationEmailSentAt ? Date.parse(app.confirmationEmailSentAt) : 0;
+      if (Date.now() - last < MIN_INTERVAL_MS) {
+        return NextResponse.json(
+          { error: "Die Bestätigung wurde gerade erst gesendet. Bitte warten Sie eine Minute." },
+          { status: 429 }
+        );
+      }
 
-    const emailResult = await sendAdmissionConfirmationEmail(app, new Uint8Array(pdf));
-    if (!emailResult.ok) {
-      const message =
-        emailResult.reason === "missing_api_key"
-          ? "E-Mail-Versand ist derzeit nicht konfiguriert."
-          : emailResult.reason === "missing_email"
-            ? "Keine E-Mail-Adresse im Antrag hinterlegt."
-            : emailResult.detail ?? "E-Mail konnte nicht gesendet werden.";
-      return NextResponse.json({ error: message }, { status: 503 });
-    }
-
-    await markConfirmationEmailSent(app.id);
-
-    return NextResponse.json({
-      ok: true,
-      emailSent: true,
-      recipientEmail: app.email,
+      const emailResult = await sendAdmissionConfirmationEmail(app);
+      if (!emailResult.ok) {
+        const message =
+          emailResult.reason === "missing_api_key"
+            ? "E-Mail-Versand ist derzeit nicht konfiguriert."
+            : emailResult.reason === "missing_email"
+              ? "Keine E-Mail-Adresse im Antrag hinterlegt."
+              : "E-Mail konnte nicht gesendet werden.";
+        return NextResponse.json({ error: message }, { status: 503 });
+      }
+      await markConfirmationEmailSent(app);
+      return NextResponse.json({ ok: true, emailSent: true });
     });
   } catch (err) {
-    console.error("[confirmation/resend-email]", err);
+    console.error("[confirmation/resend-email]", err instanceof Error ? err.name : "error");
     return NextResponse.json({ error: "E-Mail konnte nicht gesendet werden." }, { status: 500 });
   }
 }

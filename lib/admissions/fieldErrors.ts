@@ -11,6 +11,7 @@ import {
   isMinor,
   isStepComplete,
   isValidBic,
+  isValidEmail,
   isValidIban,
   requiredSignatureKeys,
   STEPS,
@@ -48,6 +49,7 @@ export function getStepFieldErrors(
       if (!app.ort?.trim()) errors.ort = "Pflichtfeld";
       if (!app.staatsangehoerigkeit?.trim()) errors.staatsangehoerigkeit = "Pflichtfeld";
       if (!app.email?.trim()) errors.email = "Pflichtfeld";
+      else if (!isValidEmail(app.email)) errors.email = "Ungültige E-Mail-Adresse";
       if (!app.handy?.trim() && !app.telefon?.trim()) {
         errors.kontakt = "Handy oder Telefon erforderlich";
       }
@@ -57,6 +59,9 @@ export function getStepFieldErrors(
         if (!g?.nachname?.trim()) errors.guardian_0_nachname = "Pflichtfeld";
         if (!g?.telefon?.trim()) errors.guardian_0_telefon = "Pflichtfeld";
         if (!g?.verhaeltnis?.trim()) errors.guardian_0_verhaeltnis = "Pflichtfeld";
+        if (g?.email?.trim() && !isValidEmail(g.email)) {
+          errors.guardian_0_email = "Ungültige E-Mail-Adresse";
+        }
       }
       break;
 

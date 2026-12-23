@@ -6,6 +6,9 @@ import {
 type RouteContext = { params: Promise<{ docId: string }> };
 
 export async function GET(_request: Request, context: RouteContext) {
+  if (process.env.NODE_ENV === "production") {
+    return Response.json({ error: "Nicht gefunden." }, { status: 404 });
+  }
   const { docId } = await context.params;
 
   try {

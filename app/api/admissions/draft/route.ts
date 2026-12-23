@@ -42,6 +42,10 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "Antrag nicht gefunden." }, { status: 404 });
     }
 
+    if (updated === "submitted") {
+      return NextResponse.json({ submitted: true }, { status: 409 });
+    }
+
     const { draftSecret: _, ...safe } = updated;
     return NextResponse.json(safe);
   } catch {

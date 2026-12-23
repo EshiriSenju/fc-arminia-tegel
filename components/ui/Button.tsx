@@ -1,11 +1,8 @@
-import { type ClassValue, clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
 import Link from "next/link";
 import { forwardRef } from "react";
+import { cn } from "@/lib/utils";
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+export { cn };
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
@@ -18,22 +15,25 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-club-blue text-white hover:bg-club-blue-dark border border-club-blue",
-  secondary: "bg-white text-club-blue hover:bg-club-tint border border-club-blue/30",
-  outline: "bg-transparent text-white border border-club-blue/70 hover:bg-club-blue/15",
-  ghost: "bg-transparent text-club-blue hover:text-club-blue-dark border border-club-blue/25 hover:border-club-blue/50 hover:bg-club-tint",
+  primary:
+    "bg-club-blue text-white border border-club-blue hover:bg-club-blue-dark hover:border-club-blue-dark active:bg-navy",
+  secondary:
+    "bg-white text-club-blue border border-club-blue/40 hover:bg-club-tint hover:border-club-blue active:bg-line",
+  outline: "bg-transparent text-white border border-white/50 hover:bg-white/10 hover:border-white active:bg-white/20",
+  ghost:
+    "bg-transparent text-club-blue border border-club-blue/40 hover:text-club-blue-dark hover:border-club-blue hover:bg-club-tint active:bg-line",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "px-4 py-2 text-xs",
-  md: "px-5 py-2.5 text-sm",
-  lg: "px-7 py-3.5 text-sm",
+  sm: "min-h-10 px-4 py-2 text-sm",
+  md: "min-h-11 px-5 py-2.5 text-base",
+  lg: "min-h-12 px-7 py-3 text-base",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", href, external, children, ...props }, ref) => {
     const classes = cn(
-      "inline-flex items-center justify-center gap-2 font-display font-semibold uppercase tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-club-blue focus-visible:ring-offset-2 disabled:opacity-50",
+      "inline-flex items-center justify-center gap-2 rounded-sm text-center font-display font-semibold uppercase leading-tight tracking-wide transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50",
       variants[variant],
       sizes[size],
       className

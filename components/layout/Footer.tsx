@@ -14,7 +14,7 @@ function FooterLink({
   label: string;
   external?: boolean;
 }) {
-  const className = "text-sm text-white/70 hover:text-white";
+  const className = "inline-block py-1 text-[0.9375rem] text-white/80 underline-offset-4 hover:text-white hover:underline";
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
@@ -31,7 +31,7 @@ function FooterLink({
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   return (
-    <footer className="relative bg-navy text-white overflow-hidden border-t-2 border-club-blue">
+    <footer className="on-dark relative bg-navy text-white overflow-hidden border-t-2 border-club-blue">
       <CrestWatermark className="right-[-8%] bottom-[-20%] h-[420px] w-[420px]" />
 
       <div className="container-site relative section-padding pb-8">
@@ -40,10 +40,10 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             <Link href="/" className="inline-flex items-center gap-3 mb-4">
               <ClubCrest size="md" />
             </Link>
-            <p className="font-display text-sm font-bold uppercase leading-snug">
+            <p className="font-display text-lg font-bold uppercase leading-snug tracking-wide">
               {settings.clubName}
             </p>
-            <p className="mt-3 text-sm text-white/65 leading-relaxed">
+            <p className="mt-3 text-[0.9375rem] text-white/80 leading-relaxed">
               {settings.officeLabel || "Geschäftsstelle / Vereinsheim"}
               <br />
               {settings.address}
@@ -51,15 +51,15 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               {settings.postalCode} {settings.city}
             </p>
             {settings.openingHours && (
-              <p className="mt-3 text-xs text-white/55 whitespace-pre-line">
+              <p className="mt-3 text-sm text-white/75 whitespace-pre-line">
                 {settings.openingHours}
               </p>
             )}
           </div>
 
           <div>
-            <h3 className="text-label text-white/45 mb-3">Verein</h3>
-            <ul className="space-y-1.5">
+            <h3 className="text-label text-sky mb-3">Verein</h3>
+            <ul className="space-y-0.5">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <FooterLink href={link.href} label={link.label} external={link.external} />
@@ -69,15 +69,15 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </div>
 
           <div>
-            <h3 className="text-label text-white/45 mb-3">Service</h3>
-            <ul className="space-y-1.5">
+            <h3 className="text-label text-sky mb-3">Service</h3>
+            <ul className="space-y-0.5">
               {vereinLinks.map((link) => (
                 <li key={link.href}>
                   <FooterLink href={link.href} label={link.label} external={link.external} />
                 </li>
               ))}
               <li>
-                <Link href="/mitmachen" className="text-sm text-club-blue hover:text-white">
+                <Link href="/mitmachen" className="inline-block py-1 text-[0.9375rem] font-semibold text-sky underline-offset-4 hover:text-white hover:underline">
                   Mitmachen
                 </Link>
               </li>
@@ -85,8 +85,8 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </div>
 
           <div>
-            <h3 className="text-label text-white/45 mb-3">Kontakt</h3>
-            <div className="space-y-1.5 text-sm text-white/70">
+            <h3 className="text-label text-sky mb-3">Kontakt</h3>
+            <div className="space-y-2 text-[0.9375rem] text-white/80">
               <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="block hover:text-white">
                 {settings.phone}
               </a>
@@ -103,7 +103,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </div>
         </div>
 
-        <div className="mt-10 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/45">
+        <div className="mt-10 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-center text-sm text-white/70">
           <p>{settings.slogan}</p>
           <p>{settings.identityLine}</p>
           <div className="flex gap-5">

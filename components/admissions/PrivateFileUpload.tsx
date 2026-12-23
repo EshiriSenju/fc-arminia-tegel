@@ -11,7 +11,7 @@ type Props = {
   accept?: string;
   validationError?: string;
   fieldKey?: string;
-  onUploaded: (meta: { type: DocumentType; filename: string; size: number }) => void;
+  onUploaded: (meta: { type: DocumentType; filename: string; size: number; mimeType: string }) => void;
   onRemoved: () => void;
 };
 
@@ -46,7 +46,12 @@ export function PrivateFileUpload({
         setError(result.error ?? "Upload fehlgeschlagen.");
         return;
       }
-      onUploaded({ type, filename: result.document.filename, size: result.document.size });
+      onUploaded({
+        type,
+        filename: result.document.filename,
+        size: result.document.size,
+        mimeType: result.document.mimeType || file.type,
+      });
     } catch {
       setError("Upload fehlgeschlagen.");
     } finally {
@@ -61,10 +66,10 @@ export function PrivateFileUpload({
     <div
       data-field-key={fieldKey}
       data-field-error={showValidation ? "true" : undefined}
-      className={`border border-dashed p-4 space-y-2 scroll-mt-28 ${
+      className={`rounded-sm border border-dashed p-4 md:p-5 space-y-3 scroll-mt-28 ${
         showValidation
           ? "border-red-400 ring-2 ring-red-400 ring-offset-2"
-          : "border-black/15"
+          : "border-field bg-cool-white/60"
       }`}
     >
       <p className={`text-sm font-semibold ${showValidation ? "text-red-700" : "text-navy"}`}>
@@ -72,13 +77,13 @@ export function PrivateFileUpload({
       </p>
       {uploaded ? (
         <div className="flex items-center justify-between gap-3 text-sm">
-          <span className="text-emerald-700 flex items-center gap-2">
+          <span className="min-w-0 break-words text-emerald-800">
             <span aria-hidden>✓</span> Hochgeladen — {uploaded.filename}
           </span>
           <button
             type="button"
             onClick={onRemoved}
-            className="text-xs uppercase font-semibold text-club-blue hover:text-club-blue-dark"
+            className="shrink-0 font-display text-sm uppercase tracking-wide font-semibold text-club-blue underline-offset-4 hover:underline"
           >
             Datei ersetzen
           </button>
@@ -99,7 +104,7 @@ export function PrivateFileUpload({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={uploading}
-            className="inline-flex items-center justify-center px-4 py-3 text-xs font-display font-semibold uppercase tracking-wide bg-club-tint text-club-blue border border-club-blue/30 hover:bg-club-blue hover:text-white hover:border-club-blue transition-colors disabled:opacity-50"
+            className="inline-flex items-center justify-center rounded-sm min-h-11 px-5 py-2.5 text-sm font-display font-semibold uppercase tracking-wide bg-white text-club-blue border border-club-blue/40 hover:bg-club-blue hover:text-white hover:border-club-blue transition-colors disabled:opacity-50"
           >
             {uploading ? "Wird hochgeladen…" : "Datei auswählen"}
           </button>
@@ -107,8 +112,8 @@ export function PrivateFileUpload({
         </>
       )}
       {uploading && <p className="text-xs text-club-blue">Wird hochgeladen…</p>}
-      {showValidation && <p className="text-sm text-red-600">{validationError}</p>}
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {showValidation && <p className="text-sm text-red-700">{validationError}</p>}
+      {error && <p className="text-sm text-red-700">{error}</p>}
     </div>
   );
 }

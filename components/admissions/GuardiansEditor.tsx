@@ -40,11 +40,11 @@ export function GuardiansEditor({ guardians, onChange, fieldErrors }: Props) {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {guardians.map((g, index) => (
         <div key={index} className="card-light p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <p className="font-display font-bold uppercase text-navy text-sm">
+            <p className="font-display text-lg font-bold uppercase tracking-wide text-navy">
               Erziehungsberechtigte/r {index + 1}
               {index === 0 && <span className="text-red-500 ml-1">*</span>}
             </p>
@@ -95,10 +95,8 @@ export function GuardiansEditor({ guardians, onChange, fieldErrors }: Props) {
                 value={g.verhaeltnis ?? ""}
                 onChange={(e) => updateGuardian(index, { verhaeltnis: e.target.value })}
                 className={cn(
-                  "w-full border bg-white px-4 py-3 text-navy",
-                  index === 0 && fieldError(fieldErrors, "guardian_0_verhaeltnis")
-                    ? "border-red-400"
-                    : "border-black/10"
+                  "field-control",
+                  index === 0 && fieldError(fieldErrors, "guardian_0_verhaeltnis") && "border-red-600"
                 )}
               >
                 <option value="">Bitte wählen…</option>
@@ -109,7 +107,7 @@ export function GuardiansEditor({ guardians, onChange, fieldErrors }: Props) {
                 ))}
               </select>
               {index === 0 && fieldError(fieldErrors, "guardian_0_verhaeltnis") && (
-                <p className="text-sm text-red-600">{fieldError(fieldErrors, "guardian_0_verhaeltnis")}</p>
+                <p className="text-sm text-red-700">{fieldError(fieldErrors, "guardian_0_verhaeltnis")}</p>
               )}
             </div>
             <Input
@@ -128,7 +126,7 @@ export function GuardiansEditor({ guardians, onChange, fieldErrors }: Props) {
               className="sm:col-span-2"
             />
           </div>
-          <label className="flex items-center gap-3 text-sm cursor-pointer">
+          <label className="choice-row items-center text-base">
             <input
               type="checkbox"
               checked={g.adresseGleich !== false}

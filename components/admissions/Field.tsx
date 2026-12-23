@@ -11,7 +11,7 @@ export function Field({
     <div className="space-y-2">
       <label className="text-label text-navy block">
         {label}
-        {required && <span className="text-red-500 ml-0.5">*</span>}
+        {required && <span className="text-red-600 ml-0.5">*</span>}
       </label>
       {children}
     </div>

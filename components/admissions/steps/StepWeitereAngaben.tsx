@@ -28,13 +28,13 @@ export function StepWeitereAngaben({ app, applicationId, update, fieldErrors }: 
     return app.documents?.find((d) => d.type === type);
   }
 
-  function setDoc(meta: { type: DocumentType; filename: string; size: number }) {
+  function setDoc(meta: { type: DocumentType; filename: string; size: number; mimeType: string }) {
     const documents = [
       ...(app.documents ?? []).filter((d) => d.type !== meta.type),
       {
         type: meta.type,
         filename: meta.filename,
-        mimeType: "",
+        mimeType: meta.mimeType,
         size: meta.size,
         uploadedAt: new Date().toISOString(),
       },
@@ -43,7 +43,7 @@ export function StepWeitereAngaben({ app, applicationId, update, fieldErrors }: 
   }
 
   function removeDoc(type: DocumentType) {
-    update({ documents: (app.documents ?? []).filter((d) => d.type !== type) });
+    update({ documents: (app.documents ?? []).filter((d) => d.type !== type), removedDocumentTypes: [type] });
   }
 
   function saveSignature(key: string, entry: AdmissionApplication["signatures"][string]) {
@@ -139,7 +139,7 @@ export function StepWeitereAngaben({ app, applicationId, update, fieldErrors }: 
           data-field-key="vereinsregelnGelesen"
           data-field-error={fieldError(fieldErrors, "vereinsregelnGelesen") ? "true" : undefined}
           className={cn(
-            "flex gap-3 items-start cursor-pointer card-light p-4 mt-4 scroll-mt-28",
+            "choice-row p-4 mt-4 scroll-mt-28",
             fieldError(fieldErrors, "vereinsregelnGelesen") &&
               "ring-2 ring-red-400 ring-offset-2"
           )}
@@ -157,9 +157,9 @@ export function StepWeitereAngaben({ app, applicationId, update, fieldErrors }: 
             )}
           >
             {TEAM_RULES_ACKNOWLEDGMENT.label}
-            <span className="text-red-500 ml-1">*</span>
+            <span className="text-red-600 ml-1">*</span>
             {fieldError(fieldErrors, "vereinsregelnGelesen") && (
-              <span className="block text-red-600 mt-1">
+              <span className="block text-red-700 mt-1">
                 {fieldError(fieldErrors, "vereinsregelnGelesen")}
               </span>
             )}

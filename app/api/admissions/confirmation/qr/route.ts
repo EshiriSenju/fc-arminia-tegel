@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import QRCode from "qrcode";
 import { guardAdmissionsLocalMode } from "@/lib/admissions/api-utils";
-import { getApplicationForConfirmationAccess, getSiteUrl } from "@/lib/admissions/confirmationAccess";
+import { getApplicationForConfirmationAccess } from "@/lib/admissions/confirmationAccess";
+import { confirmationQrPng } from "@/lib/admissions/confirmationQr";
 
 export async function GET(request: Request) {
   const blocked = guardAdmissionsLocalMode();
@@ -20,29 +20,19 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Antrag nicht gefunden oder Zugang ungültig." }, { status: 404 });
   }
 
-  const siteUrl = getSiteUrl();
-  const payload = [
-    "F.C. Arminia Tegel — Spieleraufnahme",
-    `Antragsnummer: ${app.applicationNumber ?? number}`,
-    `${siteUrl}/spieleraufnahme/bestaetigung?number=${encodeURIComponent(number)}`,
-  ].join("\n");
 
   try {
-    const png = await QRCode.toBuffer(payload, {
-      errorCorrectionLevel: "M",
-      type: "png",
-      margin: 2,
-      width: 280,
-    });
+    const png = await confirmationQrPng(app);
 
     return new NextResponse(new Uint8Array(png), {
       headers: {
         "Content-Type": "image/png",
+        "Content-Disposition": `attachment; filename="QR-${app.applicationNumber ?? number}.png"`,
         "Cache-Control": "private, no-store",
       },
     });
   } catch (err) {
-    console.error("[confirmation/qr]", err);
+    console.error("[confirmation/qr]", err instanceof Error ? err.name : "error");
     return NextResponse.json({ error: "QR-Code konnte nicht erstellt werden." }, { status: 500 });
   }
 }

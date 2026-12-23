@@ -3,7 +3,10 @@ import path from "path";
 import { NextResponse } from "next/server";
 import { guardAdmissionsLocalMode } from "@/lib/admissions/api-utils";
 import { ADMISSIONS_DATA_DIR } from "@/lib/admissions/config";
-import { getApplicationForConfirmationAccess } from "@/lib/admissions/confirmationAccess";
+import {
+  getApplicationForConfirmationAccess,
+  readConfirmationDocument,
+} from "@/lib/admissions/confirmationAccess";
 import type { DocumentType } from "@/lib/admissions/types";
 
 const ALLOWED: DocumentType[] = [
@@ -36,6 +39,16 @@ export async function GET(request: Request) {
   const meta = app.documents.find((d) => d.type === type);
   if (!meta) {
     return NextResponse.json({ error: "Dokument nicht gefunden." }, { status: 404 });
+  }
+
+  const remote = await readConfirmationDocument(app, type);
+  if (remote) {
+    return new NextResponse(new Uint8Array(remote.bytes), {
+      headers: {
+        "Content-Type": remote.mimeType || meta.mimeType || "application/octet-stream",
+        "Cache-Control": "private, no-store",
+      },
+    });
   }
 
   const filePath = path.join(process.cwd(), ADMISSIONS_DATA_DIR, app.id, "documents", meta.filename);

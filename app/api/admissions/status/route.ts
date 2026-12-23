@@ -1,27 +1,27 @@
 import { NextResponse } from "next/server";
 import { guardAdmissionsLocalMode } from "@/lib/admissions/api-utils";
-import { getApplicationByNumber } from "@/lib/admissions/store";
+import { getApplicationForConfirmationAccess } from "@/lib/admissions/confirmationAccess";
 
 export async function GET(request: Request) {
   const blocked = guardAdmissionsLocalMode();
   if (blocked) return blocked;
 
   const { searchParams } = new URL(request.url);
-  const number = searchParams.get("number");
+  const number = searchParams.get("number")?.trim();
+  const token = searchParams.get("token")?.trim();
 
-  if (!number) {
-    return NextResponse.json({ error: "Antragsnummer fehlt." }, { status: 400 });
+  if (!number || !token) {
+    return NextResponse.json({ error: "Antragsnummer oder Zugangscode fehlt." }, { status: 400 });
   }
 
-  const app = await getApplicationByNumber(number);
+  const app = await getApplicationForConfirmationAccess(number, token);
   if (!app) {
-    return NextResponse.json({ error: "Antrag nicht gefunden." }, { status: 404 });
+    return NextResponse.json({ error: "Antrag nicht gefunden oder Zugang ungültig." }, { status: 404 });
   }
 
   return NextResponse.json({
     applicationNumber: app.applicationNumber,
     status: app.status,
     submittedAt: app.submittedAt,
-    mannschaft: app.mannschaft,
   });
 }

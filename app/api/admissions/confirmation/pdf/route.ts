@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { guardAdmissionsLocalMode } from "@/lib/admissions/api-utils";
 import { applicationPdfFilename } from "@/lib/admissions/applicationPdfFilename";
-import { readApplicationPdf } from "@/lib/admissions/applicationPdfStorage";
+import { readStoredApplicationPdf } from "@/lib/admissions/applicationPdfStorage";
 import { getApplicationForConfirmationAccess } from "@/lib/admissions/confirmationAccess";
 
 export async function GET(request: Request) {
@@ -21,7 +21,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Antrag nicht gefunden oder Zugang ungültig." }, { status: 404 });
   }
 
-  const pdf = await readApplicationPdf(app.id);
+  const pdf = await readStoredApplicationPdf(app);
   if (!pdf) {
     return NextResponse.json(
       {

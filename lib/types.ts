@@ -31,6 +31,7 @@ export interface Post {
   featuredImage?: SanityImage | string;
   excerpt: string;
   body?: unknown[];
+  htmlBody?: string;
   publishedAt: string;
   author?: Person;
   status: "draft" | "published";

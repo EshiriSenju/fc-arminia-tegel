@@ -8,7 +8,7 @@ export function TeamTrainingPanel({ sessions }: { sessions: TeamTrainingSession[
   if (sessions.length === 0) return null;
 
   return (
-    <div className="mt-10 relative overflow-hidden rounded-sm border border-white/10 bg-navy shadow-[0_24px_60px_-28px_rgba(8,24,47,0.55)]">
+    <div className="mt-10 relative overflow-hidden rounded-sm border border-white/10 bg-navy">
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.05]"
         aria-hidden="true"
@@ -19,11 +19,11 @@ export function TeamTrainingPanel({ sessions }: { sessions: TeamTrainingSession[
         }}
       />
 
-      <div className="relative border-b border-club-blue/40 bg-gradient-to-r from-surface via-navy to-surface px-5 py-5 md:px-6">
-        <p className="text-label text-club-blue mb-1">Auf dem Platz</p>
+      <div className="relative border-b border-club-blue/40 bg-surface px-5 py-5 md:px-6">
+        <p className="text-label text-sky mb-1">Auf dem Platz</p>
         <h2 className="font-display text-2xl font-bold uppercase text-white">Trainingszeiten</h2>
-        <p className="mt-2 text-sm text-white/65">{getTrainingLocation()}</p>
-        <div className="mt-3 h-1 w-14 bg-club-blue" aria-hidden="true" />
+        <p className="mt-2 text-sm text-white/80">{getTrainingLocation()}</p>
+        <div className="mt-3 h-1 w-14 bg-light-blue" aria-hidden="true" />
       </div>
 
       <ul className="relative divide-y divide-white/8">
@@ -37,14 +37,14 @@ export function TeamTrainingPanel({ sessions }: { sessions: TeamTrainingSession[
               <span className={cn("absolute left-0 top-0 bottom-0 w-1", stripe)} aria-hidden="true" />
 
               <div className="flex flex-wrap items-center gap-3 pl-2">
-                <span className="inline-flex rounded-sm bg-club-blue/15 border border-club-blue/30 px-3 py-1.5 font-display text-xs font-bold uppercase text-club-blue">
+                <span className="inline-flex rounded-sm bg-club-blue/15 border border-club-blue/30 px-3 py-1.5 font-display text-xs font-bold uppercase text-sky">
                   {session.day}
                 </span>
                 <span className="font-display text-lg font-bold text-white tabular-nums">
                   {session.time}
                 </span>
                 {session.note && (
-                  <span className="text-xs text-white/55 italic">{session.note}</span>
+                  <span className="text-xs text-white/75 italic">{session.note}</span>
                 )}
               </div>
 

@@ -1,7 +1,17 @@
 import { jsPDF } from "jspdf";
 
-let alexBrushBase64: string | null = null;
-let alexBrushLoading: Promise<string> | null = null;
+/** Built by scripts/build-document-fonts.py, widths in theme/fontMetrics.ts. */
+const DOCUMENT_FONTS = [
+  { file: "/fonts/documents/ClubText-Regular.ttf", family: "ClubText", style: "normal" },
+  { file: "/fonts/documents/ClubText-Bold.ttf", family: "ClubText", style: "bold" },
+  { file: "/fonts/documents/ClubText-Italic.ttf", family: "ClubText", style: "italic" },
+  { file: "/fonts/documents/ClubDisplay-Regular.ttf", family: "ClubDisplay", style: "normal" },
+  { file: "/fonts/documents/ClubDisplay-Bold.ttf", family: "ClubDisplay", style: "bold" },
+  { file: "/fonts/documents/ClubSymbols-Regular.ttf", family: "ClubSymbols", style: "normal" },
+  { file: "/fonts/AlexBrush-Regular.ttf", family: "AlexBrush", style: "normal" },
+] as const;
+
+const fontLoads = new Map<string, Promise<string>>();
 
 export function assetUrl(assetPath: string): string {
   if (typeof window !== "undefined") {
@@ -23,35 +33,35 @@ function bytesToBase64(bytes: Uint8Array): string {
   return btoa(binary);
 }
 
-async function loadAlexBrushBase64(): Promise<string> {
-  if (alexBrushBase64) return alexBrushBase64;
-  if (alexBrushLoading) return alexBrushLoading;
-
-  alexBrushLoading = (async () => {
-    if (typeof window === "undefined") {
-      const fs = await import("fs");
-      const path = await import("path");
-      const filePath = path.join(process.cwd(), "public", "fonts", "AlexBrush-Regular.ttf");
-      const buffer = fs.readFileSync(filePath);
-      alexBrushBase64 = bytesToBase64(new Uint8Array(buffer));
-      return alexBrushBase64;
-    }
-
-    const url = assetUrl("/fonts/AlexBrush-Regular.ttf");
-    const res = await fetch(url);
-    if (!res.ok) throw new Error("Alex Brush font could not be loaded.");
-    alexBrushBase64 = bytesToBase64(new Uint8Array(await res.arrayBuffer()));
-    return alexBrushBase64;
-  })();
-
-  return alexBrushLoading;
+async function readFont(file: string): Promise<string> {
+  if (typeof window === "undefined") {
+    const fs = await import("fs");
+    const path = await import("path");
+    const buffer = fs.readFileSync(path.join(process.cwd(), "public", ...file.split("/").filter(Boolean)));
+    return bytesToBase64(new Uint8Array(buffer));
+  }
+  const res = await fetch(assetUrl(file));
+  if (!res.ok) throw new Error(`Font could not be loaded: ${file}`);
+  return bytesToBase64(new Uint8Array(await res.arrayBuffer()));
 }
 
-/** Register Alex Brush on a jsPDF instance for PDF output. */
+function loadFont(file: string): Promise<string> {
+  let load = fontLoads.get(file);
+  if (!load) {
+    load = readFont(file);
+    // A failed download must not block the next attempt.
+    load.catch(() => fontLoads.delete(file));
+    fontLoads.set(file, load);
+  }
+  return load;
+}
+
+/** Register the document fonts on a jsPDF instance for PDF output. */
 export async function registerFontsOnDoc(doc: jsPDF): Promise<void> {
-  const base64 = await loadAlexBrushBase64();
-  doc.addFileToVFS("AlexBrush-Regular.ttf", base64);
-  doc.addFont("AlexBrush-Regular.ttf", "AlexBrush", "normal");
+  const data = await Promise.all(DOCUMENT_FONTS.map((font) => loadFont(font.file)));
+  DOCUMENT_FONTS.forEach((font, i) => {
+    const name = font.file.slice(font.file.lastIndexOf("/") + 1);
+    doc.addFileToVFS(name, data[i]!);
+    doc.addFont(name, font.family, font.style);
+  });
 }
-
-export { loadAlexBrushBase64 };

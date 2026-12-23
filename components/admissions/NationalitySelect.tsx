@@ -17,7 +17,7 @@ export function NationalitySelect({ value, onChange, required, error, fieldKey }
 
   const filtered = NATIONALITIES.filter((n) =>
     n.toLowerCase().includes((focused ? query : value).trim().toLowerCase())
-  ).slice(0, 8);
+  ).slice(0, 12);
 
   return (
     <div
@@ -33,16 +33,25 @@ export function NationalitySelect({ value, onChange, required, error, fieldKey }
           setFocused(true);
           setQuery(value);
         }}
-        onBlur={() => setTimeout(() => setFocused(false), 200)}
+        onBlur={() =>
+          setTimeout(() => {
+            const exact = NATIONALITIES.find(
+              (n) => n.toLowerCase() === query.trim().toLowerCase()
+            );
+            if (exact) {
+              onChange(exact);
+              setQuery(exact);
+            }
+            setFocused(false);
+          }, 200)
+        }
         placeholder="Staatsangehörigkeit suchen…"
         required={required}
         aria-invalid={!!error}
-        className={`w-full border bg-white px-4 py-3 text-navy focus:border-club-blue focus:outline-none focus:ring-1 focus:ring-club-blue ${
-          error ? "border-red-400 focus:border-red-400 focus:ring-red-400" : "border-black/10"
-        }`}
+        className={`field-control ${error ? "border-red-600 focus:border-red-600" : ""}`}
       />
       {focused && filtered.length > 0 && (
-        <ul className="absolute z-20 mt-1 w-full border border-black/10 bg-white shadow-lg max-h-56 overflow-y-auto">
+        <ul className="absolute z-20 mt-1 w-full rounded-sm border border-field bg-white shadow-lg max-h-56 overflow-y-auto">
           {filtered.map((n) => (
             <li key={n}>
               <button

@@ -19,7 +19,8 @@ type Props = {
     error: string | null;
     emailError: string | null;
     download: () => Promise<void>;
-    retryStoreAndEmail: () => Promise<void>;
+    retry: () => Promise<void>;
+    recipientEmail?: string;
   }) => React.ReactNode;
 };
 
@@ -28,7 +29,9 @@ async function storePdfOnServer(
   confirmationToken: string,
   bytes: Uint8Array
 ): Promise<{ emailSent: boolean; emailError?: string; error?: string }> {
-  const res = await fetch("/api/admissions/confirmation/store-pdf", {
+  let res: Response;
+  try {
+    res = await fetch("/api/admissions/confirmation/store-pdf", {
     method: "POST",
     headers: {
       "Content-Type": "application/pdf",
@@ -36,7 +39,13 @@ async function storePdfOnServer(
       "X-Confirmation-Token": confirmationToken,
     },
     body: bytes as BlobPart,
-  });
+    });
+  } catch {
+    return {
+      emailSent: false,
+      error: "Die Verbindung wurde unterbrochen. Der Antrag wurde noch nicht bestätigt.",
+    };
+  }
 
   const result = (await res.json().catch(() => ({}))) as {
     emailSent?: boolean;
@@ -67,6 +76,7 @@ export function ApplicationPdfGenerator({
   const [genError, setGenError] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
+  const [stored, setStored] = useState(false);
 
   const onReadyRef = useRef(onReady);
   const onEmailSentRef = useRef(onEmailSent);
@@ -105,79 +115,62 @@ export function ApplicationPdfGenerator({
   }, [applicationNumber, confirmationToken]);
 
   const generatePdf = useCallback(async () => {
-    if (!app) throw new Error("Antrag nicht geladen.");
+    if (!app) return;
     setGenerating(true);
     setGenError(null);
     setEmailError(null);
     try {
-      const bytes = await buildClientApplicationPdf(app, applicationNumber, confirmationToken);
-      setPdfBytes(bytes);
-
-      let storeResult = await storePdfOnServer(applicationNumber, confirmationToken, bytes);
-      if (storeResult.error) {
-        await new Promise((r) => setTimeout(r, 800));
-        storeResult = await storePdfOnServer(applicationNumber, confirmationToken, bytes);
+      let result: Awaited<ReturnType<typeof storePdfOnServer>>;
+      if (app.archivedAt) {
+        // Already archived: the stored original is final and is never created a second time.
+        result = { emailSent: !!app.confirmationEmailSent };
+      } else {
+        const bytes =
+          pdfBytes ?? (await buildClientApplicationPdf(app, applicationNumber, confirmationToken));
+        setPdfBytes(bytes);
+        result = await storePdfOnServer(applicationNumber, confirmationToken, bytes);
+        if (result.error) {
+          await new Promise((r) => setTimeout(r, 800));
+          result = await storePdfOnServer(applicationNumber, confirmationToken, bytes);
+        }
       }
-      if (storeResult.error) {
-        setGenError(storeResult.error);
-      } else if (storeResult.emailError) {
-        setEmailError(storeResult.emailError);
+      if (result.error) {
+        setGenError(result.error);
+        return;
       }
-
-      if (storeResult.emailSent) {
-        onEmailSentRef.current?.();
-      }
-
-      if (!storeResult.error) {
-        onReadyRef.current?.();
-      }
-
-      return bytes;
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "PDF-Erstellung fehlgeschlagen.";
-      setGenError(msg);
-      throw err;
+      setStored(true);
+      setEmailError(result.emailError ?? null);
+      if (result.emailSent) onEmailSentRef.current?.();
+      onReadyRef.current?.();
+    } catch {
+      setGenError("Die PDF-Datei konnte nicht erstellt werden. Der Antrag wurde noch nicht bestätigt.");
     } finally {
       setGenerating(false);
     }
-  }, [app, applicationNumber, confirmationToken]);
+  }, [app, applicationNumber, confirmationToken, pdfBytes]);
 
   useEffect(() => {
-    if (!app || pdfBytes || generateStarted.current) return;
+    if (!app || generateStarted.current) return;
     generateStarted.current = true;
-    void generatePdf().catch(() => {
-      generateStarted.current = false;
-    });
-  }, [app, pdfBytes, generatePdf]);
+    void generatePdf();
+  }, [app, generatePdf]);
 
-  const retryStoreAndEmail = useCallback(async () => {
-    if (!pdfBytes) return;
-    setEmailError(null);
-    const storeResult = await storePdfOnServer(applicationNumber, confirmationToken, pdfBytes);
-    if (storeResult.error) {
-      setGenError(storeResult.error);
-      return;
-    }
-    if (storeResult.emailError) {
-      setEmailError(storeResult.emailError);
-    }
-    if (storeResult.emailSent) {
-      onEmailSentRef.current?.();
-    }
-  }, [pdfBytes, applicationNumber, confirmationToken]);
-
+  /** Always delivers the stored file, so the applicant and the archive hold the identical original. */
   const download = useCallback(async () => {
+    setGenError(null);
     try {
-      const bytes = pdfBytes ?? (await generatePdf());
+      const res = await fetch(
+        `/api/admissions/confirmation/pdf?number=${encodeURIComponent(applicationNumber)}&token=${encodeURIComponent(confirmationToken)}`
+      );
+      if (!res.ok) throw new Error("unavailable");
       const filename = app
         ? applicationPdfFilename(app)
         : `Spieleraufnahme-${applicationNumber}.pdf`;
-      downloadPdfBytes(bytes, filename);
+      downloadPdfBytes(new Uint8Array(await res.arrayBuffer()), filename);
     } catch {
-      /* genError already set */
+      setGenError("Die PDF-Datei konnte nicht geladen werden. Bitte versuchen Sie es erneut.");
     }
-  }, [pdfBytes, generatePdf, app, applicationNumber]);
-
+  }, [app, applicationNumber, confirmationToken]);
   if (loadError) {
     return (
       <>
@@ -187,7 +180,7 @@ export function ApplicationPdfGenerator({
           error: loadError,
           emailError: null,
           download: async () => {},
-          retryStoreAndEmail: async () => {},
+          retry: async () => window.location.reload(),
         })}
       </>
     );
@@ -195,13 +188,16 @@ export function ApplicationPdfGenerator({
 
   return (
     <>
+      {/* The callbacks read their refs when they are clicked, not while rendering. */}
+      {/* eslint-disable-next-line react-hooks/refs */}
       {children({
-        generating: generating || (!pdfBytes && !genError && !!app),
-        ready: !!pdfBytes,
+        generating: generating || (!stored && !genError),
+        ready: stored,
         error: genError,
         emailError,
         download,
-        retryStoreAndEmail,
+        retry: generatePdf,
+        recipientEmail: app?.email,
       })}
     </>
   );

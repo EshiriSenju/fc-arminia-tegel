@@ -49,6 +49,10 @@ export function isValidIban(iban: string): boolean {
   return /^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(iban.replace(/\s/g, "").toUpperCase());
 }
 
+export function isValidEmail(email?: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((email ?? "").trim());
+}
+
 export function isValidBic(bic: string): boolean {
   return /^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(bic.replace(/\s/g, "").toUpperCase());
 }
@@ -107,7 +111,7 @@ export function isStepComplete(
         !!app.plz?.trim() &&
         !!app.ort?.trim() &&
         !!app.staatsangehoerigkeit?.trim() &&
-        !!app.email?.trim() &&
+        isValidEmail(app.email) &&
         (!!(app.handy?.trim()) || !!(app.telefon?.trim()));
       if (!base) return false;
       if (!isMinor(app.geburtsdatum)) return true;

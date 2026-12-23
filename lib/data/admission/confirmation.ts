@@ -16,8 +16,9 @@ export const ADMISSION_EMAIL_NOREPLY_NOTICE =
 export function buildAdmissionConfirmationEmailText(opts: {
   applicationNumber: string;
   playerName: string;
+  confirmationUrl: string;
 }): string {
-  const { applicationNumber, playerName } = opts;
+  const { applicationNumber, playerName, confirmationUrl } = opts;
   return [
     "F.C. Arminia Tegel 1977 e.V. — Spieleraufnahme",
     "",
@@ -34,7 +35,13 @@ export function buildAdmissionConfirmationEmailText(opts: {
     "Nächste Schritte:",
     ...ADMISSION_CONFIRMATION_NEXT_STEPS.map((step, i) => `${i + 1}. ${step}`),
     "",
-    "Im Anhang finden Sie eine PDF-Kopie Ihres Antrags mit allen Angaben und hochgeladenen Dokumenten.",
+    "Bitte laden Sie die PDF-Kopie Ihres Antrags über die Bestätigungsseite herunter. Aus Datenschutzgründen wird die vollständige Antragsmappe nicht als E-Mail-Anhang versendet.",
+    "",
+    "Ihre persönliche Bestätigungsseite mit PDF-Kopie und QR-Code (bitte nicht weitergeben):",
+    confirmationUrl,
+    "",
+    "QR-Hinweis für Ihre Trainerin bzw. Ihren Trainer:",
+    `Antragsnummer ${applicationNumber}. Der QR-Code enthält nur eine zweckgebundene Referenz und keine persönlichen Angaben. Er liegt dieser E-Mail als Bilddatei bei.`,
     "",
     "Wichtiger Hinweis:",
     "Mit der Einreichung des Antrags wird noch keine Mitgliedschaft begründet. Der Antrag muss zunächst vom Trainer sportlich freigegeben und anschließend vom Vorstand genehmigt werden.",

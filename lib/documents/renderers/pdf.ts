@@ -1,10 +1,16 @@
 import { jsPDF } from "jspdf";
 import { pdfTextAnchorX, textBaselineFromTop } from "@/lib/documents/layout/coordinates";
-import { boardRoleFontSize, signatureBoxTopY } from "@/lib/documents/layout/signatureLayout";
+import { splitFontRuns, textWidthMm, type FontStyle } from "@/lib/documents/layout/measure";
+import {
+  signatureCaptionLines,
+  signatureCaptionTop,
+  typedSignatureBaseline,
+  typedSignatureFontSize,
+} from "@/lib/documents/layout/signatureLayout";
 import type { LayoutDocument, LayoutItem } from "@/lib/documents/layout/types";
-import { A4, pageMargins } from "@/lib/documents/theme/a4";
+import { A4, pageChrome, pageMargins } from "@/lib/documents/theme/a4";
 import { registerFontsOnDoc } from "@/lib/documents/theme/fonts";
-import { colors, signature as sigTokens, spacing } from "@/lib/documents/theme/tokens";
+import { colors, fonts, signature as sigTokens } from "@/lib/documents/theme/tokens";
 
 function hexToRgb(hex: string): [number, number, number] {
   const h = hex.replace("#", "");
@@ -30,58 +36,88 @@ function setFillColor(doc: jsPDF, hex: string): void {
   doc.setFillColor(r, g, b);
 }
 
+type LineOptions = {
+  size: number;
+  color: string;
+  family?: string;
+  style?: FontStyle;
+  align?: "left" | "center" | "right";
+};
+
+/** Draws one line; `x` is the anchor for the given alignment. */
+function drawLine(doc: jsPDF, text: string, x: number, baselineY: number, options: LineOptions): void {
+  const { size, color, family = fonts.text, style = "normal", align = "left" } = options;
+  const width = textWidthMm(text, size, family, style);
+  let runX = align === "center" ? x - width / 2 : align === "right" ? x - width : x;
+  setTextColor(doc, color);
+  doc.setFontSize(size);
+  for (const run of splitFontRuns(text, family, style)) {
+    doc.setFont(run.family, run.style);
+    doc.text(run.text, runX, baselineY);
+    runX += textWidthMm(run.text, size, run.family, run.style);
+  }
+}
+
+/** Draws an image as large as possible inside the box without distorting it. */
+function drawFittedImage(
+  doc: jsPDF,
+  src: string,
+  box: { x: number; y: number; width: number; height: number },
+  position: "center" | "top" | "bottomLeft" = "center"
+): void {
+  const props = doc.getImageProperties(src);
+  const scale = Math.min(box.width / props.width, box.height / props.height);
+  const width = props.width * scale;
+  const height = props.height * scale;
+  const x = position === "bottomLeft" ? box.x : box.x + (box.width - width) / 2;
+  const y =
+    position === "top" ? box.y : position === "bottomLeft" ? box.y + box.height - height : box.y + (box.height - height) / 2;
+  doc.addImage(src, props.fileType || "PNG", x, y, width, height);
+}
+
 async function drawImageItem(doc: jsPDF, item: Extract<LayoutItem, { type: "image" }>): Promise<void> {
   try {
     const { resolveImageSrcForPdf } = await import("@/lib/documents/renderers/imageUtils");
-    const src = await resolveImageSrcForPdf(item.src);
-    const format =
-      src.includes("image/png") || src.endsWith(".png") || src.startsWith("data:image/png")
-        ? "PNG"
-        : "JPEG";
-    doc.addImage(src, format, item.x, item.y, item.width, item.height);
+    drawFittedImage(doc, await resolveImageSrcForPdf(item.src), item, item.position);
   } catch {
     /* skip broken images */
   }
 }
 
 function drawTextItem(doc: jsPDF, item: Extract<LayoutItem, { type: "text" }>): void {
-  const style =
-    item.fontWeight === "bold" && item.fontStyle === "italic"
-      ? "bolditalic"
-      : item.fontWeight === "bold"
-        ? "bold"
-        : item.fontStyle === "italic"
-          ? "italic"
-          : "normal";
-  doc.setFont(item.fontFamily === "helvetica" ? "helvetica" : item.fontFamily, style);
-  doc.setFontSize(item.fontSize);
-  setTextColor(doc, item.color);
-
+  const style: FontStyle = item.fontWeight === "bold" ? "bold" : item.fontStyle === "italic" ? "italic" : "normal";
   const anchorX = pdfTextAnchorX(item);
-  const align = item.align ?? "left";
-
   item.lines.forEach((line, i) => {
-    const topY = item.y + i * item.lineHeight;
-    const baselineY = textBaselineFromTop(topY, item.fontSize);
-    doc.text(line, anchorX, baselineY, { align, maxWidth: item.width });
+    const baselineY = textBaselineFromTop(item.y + i * item.lineHeight, item.fontSize);
+    drawLine(doc, line, anchorX, baselineY, {
+      size: item.fontSize,
+      color: item.color,
+      family: item.fontFamily,
+      style,
+      align: item.align,
+    });
     if (item.underline) {
-      const w = doc.getTextWidth(line);
-      const lineX = align === "center" ? anchorX - w / 2 : align === "right" ? anchorX - w : anchorX;
+      const w = textWidthMm(line, item.fontSize, item.fontFamily, style);
+      const lineX = item.align === "center" ? anchorX - w / 2 : item.align === "right" ? anchorX - w : anchorX;
       setDrawColor(doc, item.color);
+      doc.setLineWidth(0.2);
       doc.line(lineX, baselineY + 0.5, lineX + w, baselineY + 0.5);
     }
   });
 }
 
 function drawRectItem(doc: jsPDF, item: Extract<LayoutItem, { type: "rect" }>): void {
-  if (item.fill) {
-    setFillColor(doc, item.fill);
-    doc.rect(item.x, item.y, item.width, item.height, item.stroke ? "FD" : "F");
-  }
+  if (item.fill) setFillColor(doc, item.fill);
   if (item.stroke) {
     setDrawColor(doc, item.stroke);
     doc.setLineWidth(item.lineWidth ?? 0.3);
-    doc.rect(item.x, item.y, item.width, item.height, item.fill ? "FD" : "S");
+  }
+  const style = item.fill && item.stroke ? "FD" : item.stroke ? "S" : "F";
+  const radius = item.borderRadius ?? 0;
+  if (radius > 0) {
+    doc.roundedRect(item.x, item.y, item.width, item.height, radius, radius, style);
+  } else {
+    doc.rect(item.x, item.y, item.width, item.height, style);
   }
 }
 
@@ -93,37 +129,26 @@ function drawLineItem(doc: jsPDF, item: Extract<LayoutItem, { type: "line" }>): 
 
 function drawCheckboxItem(doc: jsPDF, item: Extract<LayoutItem, { type: "checkbox" }>): void {
   setDrawColor(doc, item.checked ? colors.clubBlue : colors.navy);
-  doc.setLineWidth(0.4);
-  if (item.checked) setFillColor(doc, colors.clubTint);
-  doc.rect(item.x, item.y, item.size, item.size, item.checked ? "FD" : "S");
+  setFillColor(doc, item.checked ? colors.clubBlue : colors.white);
+  doc.setLineWidth(0.35);
+  doc.rect(item.x, item.y, item.size, item.size, "FD");
   if (item.checked) {
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(8);
-    setTextColor(doc, colors.clubBlue);
-    doc.text("X", item.x + item.size * 0.25, item.y + item.size * 0.75);
+    drawLine(doc, "X", item.x + item.size / 2, item.y + item.size / 2 + 1.16, {
+      size: 10,
+      color: colors.white,
+      style: "bold",
+      align: "center",
+    });
   }
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(item.fontSize);
-  setTextColor(doc, item.color);
   item.labelLines.forEach((line, i) => {
-    const topY = item.labelY + i * item.lineHeight;
-    doc.text(line, item.labelX, textBaselineFromTop(topY, item.fontSize), {
-      maxWidth: item.labelWidth,
+    drawLine(doc, line, item.labelX, textBaselineFromTop(item.labelY + i * item.lineHeight, item.fontSize), {
+      size: item.fontSize,
+      color: item.color,
     });
   });
 }
 
-async function drawSignatureItem(
-  doc: jsPDF,
-  item: Extract<LayoutItem, { type: "signature" }>
-): Promise<void> {
-  const isBoardBlock = Boolean(item.roleLabel);
-  const boxTop = signatureBoxTopY(item);
-
-  setDrawColor(doc, colors.clubBlue);
-  doc.setLineWidth(0.3);
-  doc.line(item.x, boxTop + item.height, item.x + item.width, boxTop + item.height);
-
+function drawSignatureItem(doc: jsPDF, item: Extract<LayoutItem, { type: "signature" }>): void {
   const entry = item.entry;
   if (entry?.value) {
     if (
@@ -131,33 +156,34 @@ async function drawSignatureItem(
       entry.value.startsWith("data:image")
     ) {
       try {
-        doc.addImage(entry.value, "PNG", item.x, boxTop, item.width, sigTokens.imageHeight);
+        drawFittedImage(
+          doc,
+          entry.value,
+          { x: item.x, y: item.y, width: item.width, height: item.height - 0.8 },
+          "bottomLeft"
+        );
       } catch {
         /* skip */
       }
     } else if (entry.method === "getippt") {
-      doc.setFont("AlexBrush", "normal");
-      doc.setFontSize(sigTokens.fontSize);
-      setTextColor(doc, colors.navy);
-      doc.text(entry.value, item.x, textBaselineFromTop(boxTop, sigTokens.fontSize));
+      drawLine(doc, entry.value, item.x + 1, typedSignatureBaseline(item), {
+        size: typedSignatureFontSize(entry.value, item.width),
+        color: colors.navy,
+        family: fonts.signature,
+      });
     }
   }
 
-  if (isBoardBlock && item.roleLabel) {
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(boardRoleFontSize);
-    setTextColor(doc, colors.muted);
-    doc.text(
-      item.roleLabel,
-      item.x,
-      textBaselineFromTop(boxTop + item.height + spacing.xs, boardRoleFontSize)
-    );
-  } else if (item.label) {
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8);
-    setTextColor(doc, colors.muted);
-    doc.text(item.label, item.x + item.width / 2, item.y + item.height + 4, { align: "center" });
-  }
+  setDrawColor(doc, colors.navy);
+  doc.setLineWidth(0.3);
+  doc.line(item.x, item.y + item.height, item.x + item.width, item.y + item.height);
+
+  signatureCaptionLines(item).forEach((line, i) => {
+    drawLine(doc, line, item.x, textBaselineFromTop(signatureCaptionTop(item, i), sigTokens.captionSize), {
+      size: sigTokens.captionSize,
+      color: colors.muted,
+    });
+  });
 }
 
 async function drawItem(doc: jsPDF, item: LayoutItem): Promise<void> {
@@ -178,13 +204,13 @@ async function drawItem(doc: jsPDF, item: LayoutItem): Promise<void> {
       drawCheckboxItem(doc, item);
       break;
     case "signature":
-      await drawSignatureItem(doc, item);
+      drawSignatureItem(doc, item);
       break;
   }
 }
 
 export async function renderLayoutToPdf(layout: LayoutDocument): Promise<Uint8Array> {
-  const doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
+  const doc = new jsPDF({ unit: "mm", format: "a4", compress: true, putOnlyUsedFonts: true });
   await registerFontsOnDoc(doc);
 
   for (let p = 0; p < layout.pages.length; p++) {
@@ -194,23 +220,17 @@ export async function renderLayoutToPdf(layout: LayoutDocument): Promise<Uint8Ar
       await drawItem(doc, item);
     }
     if (page.footerLeft) {
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(7);
-      setTextColor(doc, colors.muted);
-      doc.text(page.footerLeft, pageMargins.horizontal, A4.height - pageMargins.bottom + 4, {
-        maxWidth: 113,
+      drawLine(doc, page.footerLeft, pageMargins.horizontal, pageChrome.footerBaselineY, {
+        size: 8.5,
+        color: colors.muted,
       });
     }
     if (page.footerRight) {
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(8);
-      setTextColor(doc, colors.muted);
-      doc.text(
-        page.footerRight,
-        A4.width - pageMargins.horizontal,
-        A4.height - pageMargins.bottom + 4,
-        { align: "right" }
-      );
+      drawLine(doc, page.footerRight, A4.width - pageMargins.horizontal, pageChrome.footerBaselineY, {
+        size: 8.5,
+        color: colors.navy,
+        align: "right",
+      });
     }
   }
 

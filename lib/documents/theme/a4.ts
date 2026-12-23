@@ -15,11 +15,18 @@ export function mmToPt(mm: number): number {
   return mm / PT_MM;
 }
 
-/** Page margins in mm (converted from legacy react-pdf pt values: 36/40/48). */
+/** Page margins in mm. The top margin leaves room for the club colour band. */
 export const pageMargins = {
-  top: ptToMm(36),
-  bottom: ptToMm(48),
-  horizontal: ptToMm(40),
+  top: 15,
+  bottom: 18,
+  horizontal: 16,
+} as const;
+
+export const pageChrome = {
+  headerHeight: 4.6,
+  accentHeight: 1.2,
+  footerRuleY: 283.5,
+  footerBaselineY: 288.6,
 } as const;
 
 export function contentArea() {

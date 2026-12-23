@@ -40,3 +40,6 @@ next-env.d.ts
 
 # local admissions prototype (sensitive uploads + PII)
 .local/
+
+# Supabase CLI local state
+supabase/.temp/

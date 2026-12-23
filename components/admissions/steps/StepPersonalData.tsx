@@ -29,11 +29,11 @@ export function StepPersonalData({ app, update, fieldErrors }: StepFormProps) {
   const international = isInternational(app);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-9">
       <StepGuide stepId="persoenliche_daten" />
 
       {international && (
-        <p className="text-sm border-l-2 border-amber-500 pl-4 bg-amber-50 py-2 text-amber-950">
+        <p className="rounded-sm border border-amber-200 border-l-4 border-l-amber-500 bg-amber-50 px-4 py-3 text-[0.9375rem] text-amber-950">
           Bei ausländischer Staatsangehörigkeit werden in Schritt 5 zusätzlich Meldebescheinigung
           und Pass/Ausweis-Kopie benötigt.
         </p>
@@ -71,13 +71,13 @@ export function StepPersonalData({ app, update, fieldErrors }: StepFormProps) {
           />
           <div className="space-y-2 sm:col-span-2">
             <p className="text-label text-navy">Geschlecht</p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-3">
               {([
                 { v: "m", l: "männlich" },
                 { v: "w", l: "weiblich" },
                 { v: "d", l: "divers" },
               ] as const).map((o) => (
-                <label key={o.v} className="flex items-center gap-2 text-sm">
+                <label key={o.v} className="choice-row items-center py-3 pr-5 text-base">
                   <input
                     type="radio"
                     name="geschlecht"
@@ -157,7 +157,7 @@ export function StepPersonalData({ app, update, fieldErrors }: StepFormProps) {
       )}
 
       <FormSection title="Notfallkontakt (optional)">
-        <label className="flex items-center gap-3 text-sm cursor-pointer">
+        <label className="choice-row items-center text-base">
           <input
             type="checkbox"
             checked={app.notfallkontakt !== undefined}
@@ -193,7 +193,7 @@ export function StepPersonalData({ app, update, fieldErrors }: StepFormProps) {
                     notfallkontakt: { ...app.notfallkontakt, verhaeltnis: e.target.value },
                   })
                 }
-                className="w-full border border-black/10 bg-white px-4 py-3 text-navy"
+                className="field-control"
               >
                 <option value="">Bitte wählen…</option>
                 {NOTFALL_OPTIONS.map((o) => (

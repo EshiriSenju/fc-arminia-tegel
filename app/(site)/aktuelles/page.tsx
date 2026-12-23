@@ -51,7 +51,7 @@ export default async function AktuellesPage({
             <Link
               href="/aktuelles"
               className={cn(
-                "px-4 py-2 text-label text-[0.65rem] border",
+                "inline-flex min-h-10 items-center rounded-sm px-4 py-2 text-label-sm border transition-colors",
                 !category
                   ? "bg-club-blue border-club-blue text-white"
                   : "border-line text-muted bg-white hover:border-club-blue hover:text-club-blue"
@@ -64,7 +64,7 @@ export default async function AktuellesPage({
                 key={cat}
                 href={`/aktuelles?kategorie=${encodeURIComponent(cat)}`}
                 className={cn(
-                  "px-4 py-2 text-label text-[0.65rem] border",
+                  "inline-flex min-h-10 items-center rounded-sm px-4 py-2 text-label-sm border transition-colors",
                   category === cat
                     ? "bg-club-blue border-club-blue text-white"
                     : "border-line text-muted bg-white hover:border-club-blue hover:text-club-blue"
@@ -95,7 +95,7 @@ export default async function AktuellesPage({
                       key={p}
                       href={`/aktuelles?${category ? `kategorie=${encodeURIComponent(category)}&` : ""}seite=${p}`}
                       className={cn(
-                        "px-4 py-2 text-sm border",
+                        "inline-flex min-h-10 min-w-10 items-center justify-center rounded-sm px-3 text-sm border",
                         p === page
                           ? "bg-club-blue border-club-blue text-white"
                           : "border-line text-muted bg-white"

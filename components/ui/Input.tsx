@@ -31,13 +31,13 @@ export function Input({
         id={inputId}
         aria-invalid={!!error}
         className={cn(
-          "w-full border border-black/10 bg-white px-4 py-3 text-navy placeholder:text-muted/50 transition-colors focus:border-club-blue focus:outline-none focus:ring-1 focus:ring-club-blue",
-          error && "border-red-400 focus:border-red-400 focus:ring-red-400",
+          "field-control",
+          error && "border-red-600 focus:border-red-600",
           className
         )}
         {...props}
       />
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-red-700">{error}</p>}
     </div>
   );
 }
@@ -63,13 +63,13 @@ export function Textarea({
       <textarea
         id={inputId}
         className={cn(
-          "w-full min-h-[140px] resize-y border border-black/10 bg-white px-4 py-3 text-navy placeholder:text-muted/50 transition-colors focus:border-club-blue focus:outline-none focus:ring-1 focus:ring-club-blue",
-          error && "border-red-400",
+          "field-control min-h-[140px] resize-y",
+          error && "border-red-600",
           className
         )}
         {...props}
       />
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p className="text-sm text-red-700">{error}</p>}
     </div>
   );
 }

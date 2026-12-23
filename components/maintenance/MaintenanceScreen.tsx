@@ -78,7 +78,7 @@ export function MaintenanceScreen({ content }: { content: MaintenanceContent }) 
                 <p className="font-display text-xs font-bold uppercase tracking-wide text-white/90">
                   {content.clubName}
                 </p>
-                <p className="text-label text-club-blue">{content.identityLine}</p>
+                <p className="text-label text-sky">{content.identityLine}</p>
               </div>
             </div>
 
@@ -89,12 +89,12 @@ export function MaintenanceScreen({ content }: { content: MaintenanceContent }) 
                 )}
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-club-blue" />
               </span>
-              <span className="text-label text-club-blue">Wartungsmodus aktiv</span>
+              <span className="text-label text-sky">Wartungsmodus aktiv</span>
             </div>
 
             <h1 className="text-display-xl font-display font-bold uppercase leading-none">
               <span className="block text-white">Kurz am</span>
-              <span className="block text-club-blue">Aufbauen.</span>
+              <span className="block text-sky">Aufbauen.</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base md:text-lg text-white/80 leading-relaxed">
@@ -119,7 +119,7 @@ export function MaintenanceScreen({ content }: { content: MaintenanceContent }) 
               <p className="mt-2 text-label text-white/45">Neuer Auftritt wird vorbereitet</p>
             </div>
 
-            <p className="mt-10 font-display text-sm font-bold uppercase tracking-widest text-club-blue">
+            <p className="mt-10 font-display text-sm font-bold uppercase tracking-widest text-sky">
               {content.slogan}
             </p>
           </motion.div>
@@ -135,7 +135,7 @@ export function MaintenanceScreen({ content }: { content: MaintenanceContent }) 
             className="space-y-4"
           >
             <div className="border border-white/10 border-t-2 border-t-club-blue bg-white/[0.04] p-6 backdrop-blur-sm">
-              <p className="text-label text-club-blue mb-4">Erreichbar bleiben</p>
+              <p className="text-label text-sky mb-4">Erreichbar bleiben</p>
               <div className="space-y-4 text-sm">
                 <div>
                   <p className="text-label text-white/45 mb-1">{content.officeLabel}</p>
@@ -174,7 +174,7 @@ export function MaintenanceScreen({ content }: { content: MaintenanceContent }) 
             </div>
 
             <div className="border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm">
-              <p className="text-label text-club-blue mb-3">Folgt uns</p>
+              <p className="text-label text-sky mb-3">Folgt uns</p>
               <p className="text-sm text-white/65 mb-4">
                 News, Termine und Einblicke in den Vereinsalltag, auch während der Wartung.
               </p>

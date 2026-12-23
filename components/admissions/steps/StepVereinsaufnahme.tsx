@@ -23,7 +23,7 @@ export function StepVereinsaufnahme({ app, applicationId, update, fieldErrors }:
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-9">
       <StepGuide stepId="vereinsaufnahme" />
 
       <AdmissionChecklistPanel compact />
@@ -37,7 +37,7 @@ export function StepVereinsaufnahme({ app, applicationId, update, fieldErrors }:
             <p className="font-display text-xl font-bold uppercase text-navy">
               {mannschaft || "— Bitte Geburtsdatum in Schritt 1 angeben —"}
             </p>
-            <p className="text-xs text-muted">Saison {season.label}</p>
+            <p className="text-sm text-muted">Saison {season.label}</p>
           </div>
         </FieldAnchor>
       </FormSection>
@@ -54,7 +54,7 @@ export function StepVereinsaufnahme({ app, applicationId, update, fieldErrors }:
       </FormSection>
 
       <FormSection title="Vereinswechsel">
-        <label className="flex items-center gap-3 text-sm cursor-pointer">
+        <label className="choice-row items-center text-base">
           <input
             type="checkbox"
             checked={!!app.istVereinswechsel}
@@ -105,7 +105,7 @@ export function StepVereinsaufnahme({ app, applicationId, update, fieldErrors }:
                   {
                     type: meta.type,
                     filename: meta.filename,
-                    mimeType: "",
+                    mimeType: meta.mimeType,
                     size: meta.size,
                     uploadedAt: new Date().toISOString(),
                   },
@@ -113,7 +113,7 @@ export function StepVereinsaufnahme({ app, applicationId, update, fieldErrors }:
                 update({ documents });
               }}
               onRemoved={() =>
-                update({ documents: (app.documents ?? []).filter((d) => d.type !== "kuendigungsbestaetigung") })
+                update({ documents: (app.documents ?? []).filter((d) => d.type !== "kuendigungsbestaetigung"), removedDocumentTypes: ["kuendigungsbestaetigung"] })
               }
             />
           </div>

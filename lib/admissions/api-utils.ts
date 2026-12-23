@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { ADMISSIONS_DRAFT_COOKIE, ADMISSIONS_LOCAL_MODE } from "@/lib/admissions/config";
+import { supabaseConfigured } from "@/lib/admissions/supabaseBackend";
 
 export function admissionsDisabledResponse(): NextResponse {
   return NextResponse.json(
@@ -10,10 +11,10 @@ export function admissionsDisabledResponse(): NextResponse {
 }
 
 export function guardAdmissionsLocalMode(): NextResponse | null {
-  if (!ADMISSIONS_LOCAL_MODE) {
-    return admissionsDisabledResponse();
+  if (ADMISSIONS_LOCAL_MODE || supabaseConfigured()) {
+    return null;
   }
-  return null;
+  return admissionsDisabledResponse();
 }
 
 export async function getDraftSecretFromCookie(

@@ -1,13 +1,10 @@
 import { NextResponse } from "next/server";
-import path from "path";
 import {
   getDraftSecretFromCookie,
   guardAdmissionsLocalMode,
 } from "@/lib/admissions/api-utils";
-import {
-  ADMISSIONS_ALLOWED_MIME_TYPES,
-  ADMISSIONS_MAX_UPLOAD_BYTES,
-} from "@/lib/admissions/config";
+import { ADMISSIONS_MAX_UPLOAD_BYTES } from "@/lib/admissions/config";
+import { detectFileType } from "@/lib/admissions/fileType";
 import { saveDocument } from "@/lib/admissions/store";
 import type { DocumentType } from "@/lib/admissions/types";
 
@@ -45,22 +42,6 @@ export async function POST(request: Request) {
       );
     }
 
-    if (
-      !ADMISSIONS_ALLOWED_MIME_TYPES.includes(
-        file.type as (typeof ADMISSIONS_ALLOWED_MIME_TYPES)[number]
-      )
-    ) {
-      return NextResponse.json(
-        { error: "Dateityp nicht erlaubt (PDF, JPEG, PNG)." },
-        { status: 400 }
-      );
-    }
-
-    const ext = path.extname(file.name).toLowerCase();
-    const allowedExt = [".pdf", ".jpg", ".jpeg", ".png"];
-    if (!allowedExt.includes(ext)) {
-      return NextResponse.json({ error: "Dateiendung nicht erlaubt." }, { status: 400 });
-    }
 
     const draftSecret = await getDraftSecretFromCookie(id);
     if (!draftSecret) {
@@ -68,12 +49,19 @@ export async function POST(request: Request) {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
+    const detected = detectFileType(buffer);
+    if (!detected) {
+      return NextResponse.json(
+        { error: "Dateityp nicht erlaubt (PDF, JPEG, PNG)." },
+        { status: 400 }
+      );
+    }
     const updated = await saveDocument(
       id,
       draftSecret,
       type,
-      file.name,
-      file.type,
+      detected.extension,
+      detected.mimeType,
       buffer
     );
 

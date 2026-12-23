@@ -20,7 +20,7 @@ export function SectionHeader({
   return (
     <div className={cn("mb-8 md:mb-10", align === "center" && "text-center", className)}>
       {label && (
-        <p className={cn("text-label mb-2", isDark ? "text-club-blue" : "text-club-blue")}>
+        <p className={cn("text-label mb-2", isDark ? "text-sky" : "text-club-blue")}>
           {label}
         </p>
       )}
@@ -37,7 +37,7 @@ export function SectionHeader({
         <p
           className={cn(
             "mt-3 max-w-2xl text-base leading-relaxed",
-            isDark ? "text-light-blue/80" : "text-muted"
+            isDark ? "text-white/80" : "text-muted"
           )}
         >
           {description}

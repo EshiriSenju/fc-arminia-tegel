@@ -97,6 +97,11 @@ export interface AdmissionApplication {
   confirmationToken?: string;
   /** Set after styled PDF bundle email was sent */
   confirmationEmailSent?: boolean;
+  confirmationEmailSentAt?: string;
+  /** Set once the application and every file are durably archived; the stored PDF is final from then on */
+  archivedAt?: string;
+  /** Random archive reference for the trainer QR code, without personal data */
+  qrReference?: string;
   reviewToken: string;
   draftSecret: string;
   status: ApplicationStatus;
@@ -170,6 +175,8 @@ export type DraftPatchPayload = Partial<
 > & {
   /** Pass `null` to remove the optional emergency contact (JSON-safe clear). */
   notfallkontakt?: NotfallKontakt | null;
+  /** Explicit removals. A plain documents list is ignored so a stale autosave cannot drop a finished upload. */
+  removedDocumentTypes?: DocumentType[];
 };
 
 export type SubmitResponse = {

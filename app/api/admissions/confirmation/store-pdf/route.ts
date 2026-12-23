@@ -1,85 +1,103 @@
+import { createHash } from "crypto";
 import { NextResponse } from "next/server";
 import { guardAdmissionsLocalMode } from "@/lib/admissions/api-utils";
-import { writeApplicationPdf } from "@/lib/admissions/applicationPdfStorage";
+import { readStoredApplicationPdf, writeApplicationPdf } from "@/lib/admissions/applicationPdfStorage";
 import { getApplicationForConfirmationAccess } from "@/lib/admissions/confirmationAccess";
-import { markConfirmationEmailSent } from "@/lib/admissions/store";
+import { finalizeApplicationArchive, QueueUnavailableError } from "@/lib/admissions/queue";
+import { markArchived, markConfirmationEmailSent, withApplicationLock } from "@/lib/admissions/store";
 import { sendAdmissionConfirmationEmail } from "@/lib/email/sendAdmissionConfirmation";
 
 export const maxDuration = 120;
 
-async function readPdfBytes(request: Request): Promise<{
-  number: string;
-  token: string;
-  pdfBytes: Uint8Array;
-} | null> {
-  const contentType = request.headers.get("content-type") ?? "";
+const MAX_PDF_BYTES = 15 * 1024 * 1024;
 
-  if (contentType.includes("application/pdf")) {
-    const number = request.headers.get("x-application-number")?.trim();
-    const token = request.headers.get("x-confirmation-token")?.trim();
-    if (!number || !token) return null;
-    const buffer = await request.arrayBuffer();
-    if (!buffer.byteLength) return null;
-    return { number, token, pdfBytes: new Uint8Array(buffer) };
-  }
-
-  const body = await request.json();
-  const { number, token, pdfBase64 } = body as {
-    number?: string;
-    token?: string;
-    pdfBase64?: string;
-  };
-  if (!number || !token || !pdfBase64) return null;
-  return {
-    number,
-    token,
-    pdfBytes: Uint8Array.from(Buffer.from(pdfBase64, "base64")),
-  };
-}
+const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 
 export async function POST(request: Request) {
   const blocked = guardAdmissionsLocalMode();
   if (blocked) return blocked;
 
   try {
-    const payload = await readPdfBytes(request);
-    if (!payload) {
+    const number = request.headers.get("x-application-number")?.trim();
+    const token = request.headers.get("x-confirmation-token")?.trim();
+    if (!number || !token || !request.headers.get("content-type")?.includes("application/pdf")) {
       return NextResponse.json({ error: "Unvollständige Anfrage." }, { status: 400 });
     }
-
-    const { number, token, pdfBytes } = payload;
-
-    const app = await getApplicationForConfirmationAccess(number, token);
-    if (!app) {
+    const found = await getApplicationForConfirmationAccess(number, token);
+    if (!found) {
       return NextResponse.json(
         { error: "Antrag nicht gefunden oder Zugang ungültig." },
         { status: 404 }
       );
     }
-
-    await writeApplicationPdf(app.id, pdfBytes);
-
-    let emailSent = !!app.confirmationEmailSent;
-    let emailError: string | undefined;
-
-    if (!emailSent) {
-      const emailResult = await sendAdmissionConfirmationEmail(app, pdfBytes);
-      emailSent = emailResult.ok;
-      if (emailResult.ok) {
-        await markConfirmationEmailSent(app.id);
-      } else {
-        emailError =
-          emailResult.reason === "missing_api_key"
-            ? "E-Mail-Versand ist nicht konfiguriert (RESEND_API_KEY fehlt)."
-            : emailResult.reason === "missing_email"
-              ? "Keine E-Mail-Adresse im Antrag."
-              : emailResult.detail ?? "E-Mail konnte nicht gesendet werden.";
-      }
+    const pdfBytes = new Uint8Array(await request.arrayBuffer());
+    if (
+      pdfBytes.byteLength > MAX_PDF_BYTES ||
+      Buffer.from(pdfBytes.subarray(0, 5)).toString("latin1") !== "%PDF-"
+    ) {
+      return NextResponse.json({ error: "Die PDF-Datei ist ungültig oder zu groß." }, { status: 400 });
     }
 
-    return NextResponse.json({ ok: true, emailSent, emailError });
+    return await withApplicationLock(found.id, async () => {
+      // Read again inside the lock: a parallel request may have finished in the meantime.
+      const app = await getApplicationForConfirmationAccess(number, token);
+      if (!app) {
+        return NextResponse.json({ error: "Antrag nicht gefunden." }, { status: 404 });
+      }
+
+      if (!app.archivedAt) {
+        try {
+          const archivedSha = await finalizeApplicationArchive(app, pdfBytes, () =>
+            writeApplicationPdf(app.id, pdfBytes)
+          );
+          if (archivedSha !== null) {
+            // An earlier attempt was archived but its answer got lost. Its PDF is still stored locally.
+            const local = await readStoredApplicationPdf(app);
+            if (!local || sha256(local) !== archivedSha) {
+              if (sha256(pdfBytes) !== archivedSha) {
+                throw new QueueUnavailableError("Die archivierte PDF-Datei konnte nicht zugeordnet werden.");
+              }
+              await writeApplicationPdf(app.id, pdfBytes);
+            }
+          }
+          await markArchived(app);
+        } catch (error) {
+          const message =
+            error instanceof QueueUnavailableError
+              ? error.message
+              : "Die Antragsdatenbank ist derzeit nicht erreichbar.";
+          return NextResponse.json(
+            {
+              error:
+                message +
+                " Der Antrag wurde noch nicht bestätigt. Bitte versuchen Sie es erneut.",
+            },
+            { status: 503 }
+          );
+        }
+      }
+
+      let emailSent = !!app.confirmationEmailSent;
+      let emailError: string | undefined;
+      if (!emailSent) {
+        const emailResult = await sendAdmissionConfirmationEmail(app);
+        emailSent = emailResult.ok;
+        if (emailResult.ok) {
+          await markConfirmationEmailSent(app);
+        } else {
+          emailError =
+            emailResult.reason === "missing_api_key"
+              ? "E-Mail-Versand ist derzeit nicht konfiguriert."
+              : emailResult.reason === "missing_email"
+                ? "Keine E-Mail-Adresse im Antrag."
+                : "Die Bestätigungs-E-Mail konnte nicht gesendet werden. Ihr Antrag ist vollständig gespeichert.";
+        }
+      }
+
+      return NextResponse.json({ ok: true, emailSent, emailError });
+    });
   } catch (err) {
-    console.error("[confirmation/store-pdf]", err);
+    console.error("[confirmation/store-pdf]", err instanceof Error ? err.name : "error");
     return NextResponse.json({ error: "Speichern fehlgeschlagen." }, { status: 500 });
   }
 }

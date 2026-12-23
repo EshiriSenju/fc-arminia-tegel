@@ -156,9 +156,8 @@ export function DateInput({
           aria-invalid={!!displayError}
           aria-describedby={displayError ? `${inputId}-error` : undefined}
           className={cn(
-            "w-full border border-black/10 bg-white py-3 pl-4 pr-12 text-navy placeholder:text-muted/50 transition-colors",
-            "focus:border-club-blue focus:outline-none focus:ring-1 focus:ring-club-blue",
-            displayError && "border-red-400 focus:border-red-400 focus:ring-red-400"
+            "field-control pr-14",
+            displayError && "border-red-600 focus:border-red-600"
           )}
         />
 
@@ -185,7 +184,7 @@ export function DateInput({
           onClick={openPicker}
           aria-label="Datum im Kalender auswählen"
           className={cn(
-            "absolute right-0 top-0 flex h-full w-11 items-center justify-center border-l border-black/10 text-club-blue transition-colors",
+            "absolute right-0 top-0 flex h-full w-11 items-center justify-center rounded-r-sm border-l border-field text-club-blue transition-colors",
             "hover:bg-club-tint/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-club-blue"
           )}
         >

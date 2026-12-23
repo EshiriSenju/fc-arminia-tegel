@@ -9,17 +9,17 @@ export function TeamStandingsTable({ rows }: { rows: FussballTableRow[] }) {
   if (rows.length === 0) return null;
 
   return (
-    <section className="relative overflow-hidden rounded-sm border border-white/10 bg-navy shadow-[0_24px_60px_-28px_rgba(8,24,47,0.55)]">
-      <div className="relative border-b border-club-blue/40 bg-gradient-to-r from-surface via-navy to-surface px-5 py-5 md:px-6">
-        <p className="text-label text-club-blue mb-1">Wettbewerb</p>
+    <section className="on-dark relative overflow-hidden rounded-sm border border-white/10 bg-navy">
+      <div className="relative border-b border-club-blue/40 bg-surface px-5 py-5 md:px-6">
+        <p className="text-label text-sky mb-1">Wettbewerb</p>
         <h2 className="font-display text-xl md:text-2xl font-bold uppercase text-white">Aktuelle Tabelle</h2>
-        <div className="mt-3 h-1 w-14 bg-club-blue" aria-hidden="true" />
+        <div className="mt-3 h-1 w-14 bg-light-blue" aria-hidden="true" />
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-sm">
           <thead>
-            <tr className="border-b border-white/10 text-left text-[0.65rem] uppercase tracking-widest text-white/50">
+            <tr className="border-b border-white/10 text-left font-display text-sm uppercase tracking-wide text-white/80">
               <th className="px-4 py-3 font-semibold w-10">Pl.</th>
               <th className="px-4 py-3 font-semibold">Mannschaft</th>
               <th className="px-3 py-3 font-semibold text-center">Sp.</th>
@@ -40,7 +40,7 @@ export function TeamStandingsTable({ rows }: { rows: FussballTableRow[] }) {
                   className={cn(
                     "border-b border-white/6 transition-colors",
                     highlight
-                      ? "bg-club-blue/20 text-white"
+                      ? "bg-club-blue/55 text-white font-semibold"
                       : "text-white/85 hover:bg-white/[0.03]"
                   )}
                 >

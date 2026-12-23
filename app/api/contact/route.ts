@@ -34,6 +34,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ errors }, { status: 400 });
     }
 
+    if (process.env.NODE_ENV === "development" || process.env.ADMISSIONS_LOCAL_MODE === "true") {
+      const { writeLocalMailSink } = await import("@/lib/email/localMailSink");
+      await writeLocalMailSink({
+        to: getContactEmail(),
+        subject: `[Kontaktformular] ${result.data.subject}`,
+        text: `${result.data.name} <${result.data.email}>\n\n${result.data.message}`,
+      });
+      return NextResponse.json({ success: true, id: "local-mail-sink" });
+    }
+
     const resendApiKey = process.env.RESEND_API_KEY;
     if (!resendApiKey) {
       console.error("Contact form: RESEND_API_KEY is not configured");

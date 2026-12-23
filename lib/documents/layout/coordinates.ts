@@ -10,9 +10,9 @@ export type PageBounds = {
 
 export const PAGE_BOUNDS: PageBounds = { width: A4.width, height: A4.height };
 
-/** jsPDF text() y is baseline; layout y is top of line box. */
+/** jsPDF text() y is baseline; layout y is top of line box. The document fonts have an ascent of 0.8 em. */
 export function textBaselineFromTop(topY: number, fontSizePt: number): number {
-  return topY + fontSizePt * PT_MM * 0.75;
+  return topY + fontSizePt * PT_MM * 0.8;
 }
 
 /**

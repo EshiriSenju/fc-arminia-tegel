@@ -9,6 +9,7 @@ const STYLED_PDF_SHARED_FILES = [
   "lib/documents/theme/a4.ts",
   "lib/documents/theme/tokens.ts",
   "lib/documents/theme/fonts.ts",
+  "lib/documents/theme/fontMetrics.ts",
   "lib/documents/layout/types.ts",
   "lib/documents/layout/measure.ts",
   "lib/documents/layout/engine.ts",
@@ -19,7 +20,15 @@ const STYLED_PDF_SHARED_FILES = [
   "lib/documents/generateDocument.ts",
   "lib/documents/registry.ts",
   "lib/documents/content/types.ts",
+  "lib/documents/layout/signatureLayout.ts",
+  "lib/documents/layout/coordinates.ts",
   "public/fonts/AlexBrush-Regular.ttf",
+  "public/fonts/documents/ClubText-Regular.ttf",
+  "public/fonts/documents/ClubText-Bold.ttf",
+  "public/fonts/documents/ClubText-Italic.ttf",
+  "public/fonts/documents/ClubDisplay-Regular.ttf",
+  "public/fonts/documents/ClubDisplay-Bold.ttf",
+  "public/fonts/documents/ClubSymbols-Regular.ttf",
 ] as const;
 
 const STYLED_DOC_FILES: Record<string, readonly string[]> = {

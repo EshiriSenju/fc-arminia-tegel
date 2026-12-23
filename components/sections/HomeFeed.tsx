@@ -27,7 +27,7 @@ export function HomeFeed({ posts }: { posts: Post[] }) {
           </div>
           <Link
             href="/aktuelles"
-            className="text-label text-club-blue hover:text-navy transition-colors shrink-0"
+            className="text-label text-club-blue underline-offset-4 hover:underline shrink-0 py-2"
           >
             Alle Beiträge →
           </Link>

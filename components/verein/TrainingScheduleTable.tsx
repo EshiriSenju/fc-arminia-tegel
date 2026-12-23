@@ -9,7 +9,7 @@ export function TrainingScheduleTable() {
   const trainingLocation = getTrainingLocation();
 
   return (
-    <div className="relative overflow-hidden rounded-sm border border-line bg-white shadow-[0_24px_60px_-28px_rgba(8,24,47,0.12)]">
+    <div className="relative overflow-hidden rounded-sm border border-line bg-white">
       <div className="border-b border-line bg-club-tint/40 px-5 py-5 md:px-6">
         <p className="text-label text-club-blue mb-1">Trainingsplan</p>
         <h2 className="font-display text-2xl font-bold uppercase text-navy">Alle Mannschaften</h2>
@@ -20,10 +20,10 @@ export function TrainingScheduleTable() {
         <table className="w-full min-w-[640px] text-sm">
           <thead>
             <tr className="border-b border-line bg-navy/5 text-left">
-              <th className="px-4 py-3 font-display text-xs font-bold uppercase text-navy">Tag</th>
-              <th className="px-4 py-3 font-display text-xs font-bold uppercase text-navy">Zeit</th>
-              <th className="px-4 py-3 font-display text-xs font-bold uppercase text-navy">Team</th>
-              <th className="px-4 py-3 font-display text-xs font-bold uppercase text-navy">Feld</th>
+              <th className="px-4 py-3 font-display text-sm font-semibold uppercase tracking-wide text-navy">Tag</th>
+              <th className="px-4 py-3 font-display text-sm font-semibold uppercase tracking-wide text-navy">Zeit</th>
+              <th className="px-4 py-3 font-display text-sm font-semibold uppercase tracking-wide text-navy">Team</th>
+              <th className="px-4 py-3 font-display text-sm font-semibold uppercase tracking-wide text-navy">Feld</th>
             </tr>
           </thead>
           <tbody>
@@ -52,7 +52,7 @@ export function TrainingScheduleTable() {
       </div>
 
       <div className="border-t border-line px-5 py-4 md:px-6 bg-club-tint/20">
-        <p className="text-xs text-muted">
+        <p className="text-sm text-muted">
           {Object.entries(getTrainingFieldInfo())
             .map(([key, label]) => `${key}: ${label}`)
             .join(" · ")}

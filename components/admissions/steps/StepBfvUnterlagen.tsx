@@ -79,11 +79,11 @@ export function StepBfvUnterlagen({ app, update, fieldErrors }: StepFormProps) {
                   )}
                 >
                   {c.label}
-                  {c.required && <span className="text-red-500 ml-1">*</span>}
+                  {c.required && <span className="text-red-600 ml-1">*</span>}
                 </p>
-                <div className="flex gap-4">
+                <div className="flex flex-wrap gap-3">
                   {(["ja", "nein"] as const).map((o) => (
-                    <label key={o} className="flex items-center gap-2 text-sm cursor-pointer">
+                    <label key={o} className="choice-row items-center py-3 pr-5 text-base">
                       <input
                         type="radio"
                         name={c.id}
@@ -110,17 +110,17 @@ export function StepBfvUnterlagen({ app, update, fieldErrors }: StepFormProps) {
       {BFV_FALLBACK_TEMPLATES.filter((t) => t.id !== "bfv_spielberechtigung").map((tpl) => (
         <FormSection key={tpl.id} title={tpl.name}>
           {tpl.fields.length > 0 && (
-            <div className="space-y-2 rounded-lg bg-club-tint/30 p-4">
-              <p className="text-xs font-semibold uppercase text-club-blue mb-2">
+            <div className="space-y-1 rounded-sm border border-line bg-cool-white p-4 md:p-5">
+              <p className="text-label text-club-blue mb-2">
                 Übernommene Angaben
               </p>
               {tpl.fields.map((field) => (
                 <div
                   key={field.key}
-                  className="flex justify-between gap-4 text-sm py-1 border-b border-line/40 last:border-0"
+                  className="flex justify-between gap-6 text-[0.9375rem] py-2 border-b border-line/70 last:border-0"
                 >
                   <span className="text-muted">{field.label}</span>
-                  <span className="text-navy text-right">
+                  <span className="min-w-0 break-words text-right font-semibold text-navy">
                     {resolveFieldValue(app, field.sourcePath) || "—"}
                   </span>
                 </div>
@@ -129,7 +129,7 @@ export function StepBfvUnterlagen({ app, update, fieldErrors }: StepFormProps) {
           )}
 
           <div className="space-y-3 border-t border-line pt-4">
-            <p className="text-label text-club-blue text-xs">Unterschriften</p>
+            <p className="text-label text-club-blue">Unterschriften</p>
             {resolveSignatureRequirements(tpl.signatureRequirements, app).map((req) => (
               <SignatureInput
                 key={`${tpl.id}-${req.key}`}

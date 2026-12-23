@@ -1,7 +1,6 @@
 import { ClubImage } from "@/components/ui/ClubImage";
 import { Container } from "@/components/ui/Container";
 import { SponsorCard, SponsorCtaCard } from "@/components/ui/SponsorCard";
-import { CrestWatermark } from "@/components/graphics/CrestWatermark";
 import { assets } from "@/lib/assets";
 import { sponsors } from "@/lib/data/sponsors";
 
@@ -10,7 +9,7 @@ export function SponsorsSection() {
   const partners = sponsors.filter((s) => s.tier === "partner");
 
   return (
-    <section className="relative overflow-hidden border-t-2 border-club-blue bg-navy text-white">
+    <section className="on-dark relative overflow-hidden border-t-2 border-club-blue bg-navy text-white">
       <div className="absolute inset-0" aria-hidden="true">
         <ClubImage src={assets.fabric} alt="" fill className="object-cover opacity-25" sizes="100vw" />
       </div>
@@ -18,47 +17,33 @@ export function SponsorsSection() {
         className="absolute inset-0 bg-gradient-to-br from-navy via-surface/95 to-navy"
         aria-hidden="true"
       />
-      <CrestWatermark className="left-[-15%] top-1/2 h-[520px] w-[520px] -translate-y-1/2 opacity-60" />
-
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
-        aria-hidden="true"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-        }}
-      />
-
-      <Container className="relative section-padding">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-14">
-          <div className="lg:sticky lg:top-24">
-            <p className="text-label text-club-blue mb-3">Unterstützer</p>
-            <h2 className="text-display-lg font-display font-bold uppercase text-white leading-none">
+      <Container className="relative py-12 md:py-14">
+        <div className="space-y-8">
+          <div className="grid gap-x-12 gap-y-4 md:grid-cols-[auto_1fr] md:items-end">
+            <div>
+            <p className="text-label text-sky mb-2">Unterstützer</p>
+            <h2 className="text-display-md font-display font-bold uppercase text-white">
               Unsere{" "}
-              <span className="text-club-blue">Sponsoren</span>
+              <span className="text-sky">Sponsoren</span>
             </h2>
-            <p className="mt-5 max-w-md text-white/75 leading-relaxed">
+            </div>
+            <p className="max-w-md text-white/80 leading-relaxed">
               Danke an unsere Sponsoren und Partner für ihre Unterstützung.
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-[repeat(4,1fr)_1.35fr]">
             {featuredSponsors.map((sponsor) => (
-              <SponsorCard key={sponsor.id} sponsor={sponsor} featured hero />
+              <SponsorCard key={sponsor.id} sponsor={sponsor} />
             ))}
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {partners.map((sponsor) => (
-                <SponsorCard key={sponsor.id} sponsor={sponsor} featured />
-              ))}
-              <SponsorCtaCard />
-            </div>
+            {partners.map((sponsor) => (
+              <SponsorCard key={sponsor.id} sponsor={sponsor} />
+            ))}
+            <SponsorCtaCard />
           </div>
         </div>
       </Container>
 
-      <div className="relative h-1.5 bg-gradient-to-r from-navy via-club-blue to-navy" aria-hidden="true" />
     </section>
   );
 }

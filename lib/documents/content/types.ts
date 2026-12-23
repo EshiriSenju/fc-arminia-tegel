@@ -1,6 +1,6 @@
 import type { AdmissionApplication, SignatureEntry } from "@/lib/admissions/types";
 
-export type TextStyle = "body" | "bodyBold" | "bodyItalic" | "titleLg" | "titleMd" | "titleSm" | "subtitle" | "sectionBar" | "beitragHeading" | "formLabel" | "signatureLabel";
+export type TextStyle = "body" | "bodyBold" | "bodyItalic" | "titleLg" | "titleMd" | "titleSm" | "subtitle" | "sectionBar" | "beitragHeading" | "formLabel" | "signatureLabel" | "choices";
 
 export type DocumentBlock =
   | { type: "title"; text: string; style?: "titleLg" | "titleMd" | "titleSm"; underline?: boolean; align?: "left" | "center" }

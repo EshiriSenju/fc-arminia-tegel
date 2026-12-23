@@ -46,7 +46,7 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 
 function ContactBox({ title, lines }: { title: string; lines: string[] }) {
   return (
-    <div className="border border-line bg-white p-4 space-y-2">
+    <div className="rounded-sm border border-line bg-cool-white p-4 space-y-2">
       <p className="text-sm font-semibold text-navy">{title}</p>
       {lines.map((line) => (
         <p key={line} className="text-sm text-muted leading-relaxed">
@@ -58,7 +58,7 @@ function ContactBox({ title, lines }: { title: string; lines: string[] }) {
 }
 
 function BodyText({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <p className={`text-sm text-muted leading-relaxed whitespace-pre-line ${className ?? ""}`}>{children}</p>;
+  return <p className={`text-[0.9375rem] text-ink/80 leading-relaxed whitespace-pre-line ${className ?? ""}`}>{children}</p>;
 }
 
 function ConsentCheckbox({
@@ -81,8 +81,8 @@ function ConsentCheckbox({
       data-field-key={fieldKey}
       data-field-error={error ? "true" : undefined}
       className={cn(
-        "flex gap-3 items-start cursor-pointer border bg-white p-4 hover:bg-club-tint/20 transition-colors scroll-mt-28",
-        error ? "border-red-400 ring-2 ring-red-400 ring-offset-2" : "border-line"
+        "choice-row p-4 scroll-mt-28",
+        error && "border-red-400 ring-2 ring-red-400 ring-offset-2"
       )}
     >
       <input
@@ -91,10 +91,10 @@ function ConsentCheckbox({
         onChange={(e) => onChange(e.target.checked)}
         className="mt-1 accent-club-blue shrink-0"
       />
-      <span className={cn("text-sm leading-relaxed", error ? "text-red-700" : "text-navy")}>
+      <span className={cn("text-[0.9375rem] leading-relaxed", error ? "text-red-700" : "text-navy")}>
         {label}
-        {required && <span className="text-red-500 ml-1">*</span>}
-        {error && <span className="block text-red-600 mt-1">{error}</span>}
+        {required && <span className="text-red-600 ml-1">*</span>}
+        {error && <span className="block text-red-700 mt-1">{error}</span>}
       </span>
     </label>
   );
@@ -226,7 +226,7 @@ export function StepDatenschutz({ app, update, fieldErrors }: StepFormProps) {
         <BodyText>{DSGVO_FERNMELDE.intro}</BodyText>
         <ul className="list-disc pl-6 space-y-2">
           {DSGVO_FERNMELDE.bullets.map((b) => (
-            <li key={b} className="text-sm text-muted leading-relaxed">
+            <li key={b} className="text-[0.9375rem] text-ink/80 leading-relaxed">
               {b}
             </li>
           ))}

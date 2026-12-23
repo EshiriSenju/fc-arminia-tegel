@@ -81,7 +81,10 @@ export function AdmissionWizardProvider({ children }: { children: React.ReactNod
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ id, currentStep: step, ...patch }),
         });
-        return res.ok;
+        // 409: an earlier attempt already submitted this draft but its answer was lost.
+        return res.ok || res.status === 409;
+      } catch {
+        return false;
       } finally {
         setSaving(false);
       }
@@ -122,15 +125,11 @@ export function AdmissionWizardProvider({ children }: { children: React.ReactNod
 
   useEffect(() => {
     if (!initialized || !applicationId) return;
-    saveSession();
-  }, [applicationId, currentStep, app, initialized]);
-
-  function saveSession() {
     sessionStorage.setItem(
       SESSION_KEY,
       JSON.stringify({ applicationId, currentStep, app })
     );
-  }
+  }, [applicationId, currentStep, app, initialized]);
 
   const initDraft = useCallback(async () => {
     if (applicationId) return;
@@ -212,7 +211,7 @@ export function AdmissionWizardProvider({ children }: { children: React.ReactNod
     const saved = await flushSave(applicationId, appToDraftPatch(app));
     if (!saved) {
       setSubmitError(
-        "Ihre Angaben konnten nicht gespeichert werden (Sitzung abgelaufen?). Bitte laden Sie die Seite neu und füllen Sie den Antrag erneut aus."
+        "Ihre Angaben konnten nicht gespeichert werden. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut. Ihre Eingaben bleiben in diesem Fenster erhalten."
       );
       return null;
     }
@@ -221,10 +220,16 @@ export function AdmissionWizardProvider({ children }: { children: React.ReactNod
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: applicationId }),
-    });
-    const result = await res.json();
+    }).catch(() => null);
+    const result = await res?.json().catch(() => null);
+    if (!res || !result) {
+      setSubmitError(
+        "Die Verbindung wurde unterbrochen. Der Antrag wurde nicht bestätigt. Bitte klicken Sie erneut auf Einreichen – es entsteht kein doppelter Antrag."
+      );
+      return null;
+    }
     if (!res.ok) {
-      const msg = result.errors?._form ?? "Einreichen fehlgeschlagen.";
+      const msg = result.errors?._form ?? result.error ?? "Einreichen fehlgeschlagen.";
       setSubmitError(msg);
       return null;
     }

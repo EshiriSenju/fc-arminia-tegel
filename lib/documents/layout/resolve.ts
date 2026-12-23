@@ -44,7 +44,7 @@ export function resolveEintrittsformularBlocks(
       ],
     },
     { type: "formLine", label: "E-Mail:", value: app.email },
-    { type: "paragraph", text: `Mannschaft ${mannschaft ?? "-"} | aktiv X | passiv -`, style: "body" },
+    { type: "paragraph", text: `Mannschaft ${mannschaft ?? "-"} | aktiv X | passiv -`, style: "choices" },
     ...(app.istVereinswechsel
       ? ([
           { type: "paragraph", text: "Bei Vereinswechsel — bisheriger Verein:", style: "bodyBold" as const },
@@ -108,7 +108,7 @@ export function resolveBeitragszahlungBlocks(app?: Partial<AdmissionApplication>
     {
       type: "paragraph",
       text: `monatlich: ${paymentMark(z === "monatlich")}   ½ jährlich: ${paymentMark(z === "halbjaehrlich")}   jährlich: ${paymentMark(z === "jaehrlich")}`,
-      style: "body",
+      style: "choices",
     },
     { type: "formLine", label: "Geldinstitut:", value: app.geldinstitut },
     { type: "formLine", label: "BIC:", value: app.bic },

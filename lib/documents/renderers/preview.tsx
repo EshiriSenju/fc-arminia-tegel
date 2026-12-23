@@ -1,9 +1,15 @@
 "use client";
 
-import { boardRoleFontSize, signatureBoxTopY } from "@/lib/documents/layout/signatureLayout";
+import type { CSSProperties } from "react";
+import {
+  signatureCaptionLines,
+  signatureCaptionTop,
+  typedSignatureBaseline,
+  typedSignatureFontSize,
+} from "@/lib/documents/layout/signatureLayout";
 import type { LayoutDocument, LayoutItem } from "@/lib/documents/layout/types";
-import { A4 } from "@/lib/documents/theme/a4";
-import { colors, spacing } from "@/lib/documents/theme/tokens";
+import { A4, pageChrome, pageMargins, PT_MM } from "@/lib/documents/theme/a4";
+import { colors, fonts, signature as sigTokens } from "@/lib/documents/theme/tokens";
 
 type Props = {
   layout: LayoutDocument;
@@ -15,6 +21,26 @@ function mm(value: number): string {
   return `${value}mm`;
 }
 
+/** Same fallback order as splitFontRuns() uses for the PDF. */
+function fontStack(family: string): string {
+  return [...new Set([family, fonts.text, fonts.symbols]), "sans-serif"].join(", ");
+}
+
+/** The PDF is drawn without kerning or ligatures, the preview has to match its widths. */
+const lineStyle: CSSProperties = {
+  position: "absolute",
+  lineHeight: 1,
+  whiteSpace: "pre",
+  letterSpacing: "normal",
+  fontKerning: "none",
+  fontVariantLigatures: "none",
+};
+
+/** Top of a line box whose baseline sits at `baseline` (ascent 0.8 em). */
+function topFromBaseline(baseline: number, fontSize: number): number {
+  return baseline - fontSize * PT_MM * 0.8;
+}
+
 function TextItem({ item }: { item: Extract<LayoutItem, { type: "text" }> }) {
   return (
     <>
@@ -22,20 +48,17 @@ function TextItem({ item }: { item: Extract<LayoutItem, { type: "text" }> }) {
         <div
           key={`${item.x}-${item.y}-${i}`}
           style={{
-            position: "absolute",
+            ...lineStyle,
             left: mm(item.x),
             top: mm(item.y + i * item.lineHeight),
             width: mm(item.width),
             fontSize: `${item.fontSize}pt`,
-            fontFamily: item.fontFamily === "helvetica" ? "Helvetica, Arial, sans-serif" : item.fontFamily,
+            fontFamily: fontStack(item.fontFamily),
             fontWeight: item.fontWeight ?? "normal",
             fontStyle: item.fontStyle ?? "normal",
             color: item.color,
             textAlign: item.align ?? "left",
             textDecoration: item.underline ? "underline" : "none",
-            lineHeight: 1,
-            whiteSpace: "pre",
-            overflow: "hidden",
           }}
         >
           {line}
@@ -64,15 +87,15 @@ function RectItem({ item }: { item: Extract<LayoutItem, { type: "rect" }> }) {
 }
 
 function LineItem({ item }: { item: Extract<LayoutItem, { type: "line" }> }) {
-  const height = Math.abs(item.y2 - item.y1) || 0.2;
+  const lineWidth = item.lineWidth ?? 0.2;
   return (
     <div
       style={{
         position: "absolute",
         left: mm(Math.min(item.x1, item.x2)),
-        top: mm(Math.min(item.y1, item.y2)),
-        width: mm(Math.abs(item.x2 - item.x1) || 0.2),
-        height: mm(height),
+        top: mm(Math.min(item.y1, item.y2) - lineWidth / 2),
+        width: mm(Math.abs(item.x2 - item.x1)),
+        height: mm(lineWidth),
         backgroundColor: item.stroke,
       }}
     />
@@ -91,7 +114,9 @@ function ImageItem({ item }: { item: Extract<LayoutItem, { type: "image" }> }) {
         top: mm(item.y),
         width: mm(item.width),
         height: mm(item.height),
+        maxWidth: "none",
         objectFit: "contain",
+        objectPosition: item.position === "top" ? "center top" : "center",
       }}
     />
   );
@@ -107,31 +132,39 @@ function CheckboxItem({ item }: { item: Extract<LayoutItem, { type: "checkbox" }
           top: mm(item.y),
           width: mm(item.size),
           height: mm(item.size),
-          border: `0.4mm solid ${item.checked ? colors.clubBlue : colors.navy}`,
-          backgroundColor: item.checked ? colors.clubTint : colors.white,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: "8pt",
-          fontWeight: "bold",
-          color: colors.clubBlue,
+          border: `0.35mm solid ${item.checked ? colors.clubBlue : colors.navy}`,
+          backgroundColor: item.checked ? colors.clubBlue : colors.white,
+          boxSizing: "border-box",
         }}
-      >
-        {item.checked ? "X" : ""}
-      </div>
+      />
+      {item.checked && (
+        <div
+          style={{
+            ...lineStyle,
+            left: mm(item.x),
+            top: mm(topFromBaseline(item.y + item.size / 2 + 1.16, 10)),
+            width: mm(item.size),
+            fontSize: "10pt",
+            fontFamily: fontStack(fonts.text),
+            fontWeight: "bold",
+            color: colors.white,
+            textAlign: "center",
+          }}
+        >
+          X
+        </div>
+      )}
       {item.labelLines.map((line, i) => (
         <div
           key={`${item.labelX}-${i}`}
           style={{
-            position: "absolute",
+            ...lineStyle,
             left: mm(item.labelX),
             top: mm(item.labelY + i * item.lineHeight),
             width: mm(item.labelWidth),
             fontSize: `${item.fontSize}pt`,
-            fontFamily: "Helvetica, Arial, sans-serif",
+            fontFamily: fontStack(fonts.text),
             color: item.color,
-            lineHeight: 1,
-            whiteSpace: "pre",
           }}
         >
           {line}
@@ -147,74 +180,67 @@ function SignatureItem({ item }: { item: Extract<LayoutItem, { type: "signature"
     entry?.value &&
     (entry.method === "zeichnen" || entry.method === "hochladen") &&
     entry.value.startsWith("data:image");
-  const isBoardBlock = Boolean(item.roleLabel);
-  const boxTop = signatureBoxTopY(item);
-  const roleTop = boxTop + item.height + spacing.xs;
+  const typedSize = entry?.method === "getippt" && entry.value ? typedSignatureFontSize(entry.value, item.width) : 0;
 
   return (
     <>
+      {isImage ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={entry!.value}
+          alt=""
+          style={{
+            position: "absolute",
+            left: mm(item.x),
+            top: mm(item.y),
+            width: mm(item.width),
+            height: mm(item.height - 0.8),
+            maxWidth: "none",
+            objectFit: "contain",
+            objectPosition: "left bottom",
+          }}
+        />
+      ) : typedSize ? (
+        <div
+          style={{
+            ...lineStyle,
+            left: mm(item.x + 1),
+            // Alex Brush: ascent 0.825 em, descent 0.425 em, centred in a line box of 1 em.
+            top: mm(typedSignatureBaseline(item) - typedSize * PT_MM * 0.7),
+            fontSize: `${typedSize}pt`,
+            fontFamily: fontStack(fonts.signature),
+            color: colors.navy,
+          }}
+        >
+          {entry!.value}
+        </div>
+      ) : null}
       <div
         style={{
           position: "absolute",
           left: mm(item.x),
-          top: mm(boxTop),
+          top: mm(item.y + item.height - 0.15),
           width: mm(item.width),
-          height: mm(item.height),
-          borderBottom: `0.3mm solid ${colors.clubBlue}`,
+          height: mm(0.3),
+          backgroundColor: colors.navy,
         }}
-      >
-        {isImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={entry!.value}
-            alt=""
-            style={{ maxHeight: "100%", maxWidth: "100%", objectFit: "contain" }}
-          />
-        ) : entry?.method === "getippt" && entry.value ? (
-          <span
-            style={{
-              fontFamily: "AlexBrush, cursive",
-              fontSize: "22pt",
-              color: colors.navy,
-            }}
-          >
-            {entry.value}
-          </span>
-        ) : null}
-      </div>
-      {isBoardBlock && item.roleLabel ? (
+      />
+      {signatureCaptionLines(item).map((line, i) => (
         <div
+          key={i}
           style={{
-            position: "absolute",
+            ...lineStyle,
             left: mm(item.x),
-            top: mm(roleTop),
+            top: mm(signatureCaptionTop(item, i)),
             width: mm(item.width),
-            fontSize: `${boardRoleFontSize}pt`,
-            fontFamily: "Helvetica, Arial, sans-serif",
+            fontSize: `${sigTokens.captionSize}pt`,
+            fontFamily: fontStack(fonts.text),
             color: colors.muted,
-            textAlign: "left",
-            lineHeight: 1,
           }}
         >
-          {item.roleLabel}
+          {line}
         </div>
-      ) : item.label ? (
-        <div
-          style={{
-            position: "absolute",
-            left: mm(item.x),
-            top: mm(item.y + item.height + 1),
-            width: mm(item.width),
-            fontSize: "8pt",
-            fontFamily: "Helvetica, Arial, sans-serif",
-            color: colors.muted,
-            textAlign: "center",
-            lineHeight: 1,
-          }}
-        >
-          {item.label}
-        </div>
-      ) : null}
+      ))}
     </>
   );
 }
@@ -239,11 +265,18 @@ function LayoutItemView({ item }: { item: LayoutItem }) {
 }
 
 function LayoutPageView({ page }: { page: LayoutDocument["pages"][number] }) {
+  const footerStyle: CSSProperties = {
+    ...lineStyle,
+    top: mm(topFromBaseline(pageChrome.footerBaselineY, 8.5)),
+    fontSize: "8.5pt",
+    fontFamily: fontStack(fonts.text),
+  };
   return (
     <div
-      className="document-layout-page bg-white shadow-sm border border-neutral-200"
+      className="document-layout-page bg-white shadow-sm border border-line"
       style={{
         position: "relative",
+        boxSizing: "content-box",
         width: mm(A4.width),
         height: mm(A4.height),
         overflow: "hidden",
@@ -254,33 +287,10 @@ function LayoutPageView({ page }: { page: LayoutDocument["pages"][number] }) {
         <LayoutItemView key={`${page.pageNumber}-${i}`} item={item} />
       ))}
       {page.footerLeft && (
-        <div
-          style={{
-            position: "absolute",
-            left: mm(14.1),
-            bottom: mm(7.8),
-            fontSize: "7pt",
-            fontFamily: "Helvetica, Arial, sans-serif",
-            color: colors.muted,
-            maxWidth: mm(113),
-          }}
-        >
-          {page.footerLeft}
-        </div>
+        <div style={{ ...footerStyle, left: mm(pageMargins.horizontal), color: colors.muted }}>{page.footerLeft}</div>
       )}
       {page.footerRight && (
-        <div
-          style={{
-            position: "absolute",
-            right: mm(14.1),
-            bottom: mm(7.8),
-            fontSize: "8pt",
-            fontFamily: "Helvetica, Arial, sans-serif",
-            color: colors.muted,
-          }}
-        >
-          {page.footerRight}
-        </div>
+        <div style={{ ...footerStyle, right: mm(pageMargins.horizontal), color: colors.navy }}>{page.footerRight}</div>
       )}
     </div>
   );

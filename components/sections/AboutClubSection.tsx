@@ -26,7 +26,7 @@ export function AboutClubSection() {
             />
           </div>
           <div>
-            <p className="text-label text-club-blue mb-3">Unsere Geschichte</p>
+            <p className="text-label text-sky mb-3">Unsere Geschichte</p>
             <h2 className="text-display-lg font-display font-bold uppercase text-white">
               Seit 1977
               <br />

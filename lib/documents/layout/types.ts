@@ -45,6 +45,8 @@ export type LayoutImageItem = {
   width: number;
   height: number;
   src: string;
+  /** Images keep their aspect ratio inside the box. */
+  position?: "center" | "top";
 };
 
 export type LayoutCheckboxItem = {

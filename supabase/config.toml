@@ -1,0 +1,19 @@
+project_id = "yzfxlyqogmqgwobgorlw"
+
+[api]
+enabled = true
+
+[db]
+major_version = 17
+
+[functions.admissions-submit]
+verify_jwt = false
+
+[functions.admissions-admin]
+verify_jwt = false
+
+[functions.admissions-health]
+verify_jwt = false
+
+[functions.admissions-missing-docs]
+verify_jwt = false
